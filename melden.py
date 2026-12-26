@@ -19,11 +19,11 @@ from zoneinfo import ZoneInfo
 import requests
 
 DATEN = Path(os.environ.get("DATEN_ORDNER", Path(__file__).parent / "docs" / "data"))
-ADRESSE = "https://api.onesignal.com/notifications?c=push"
-# Alle Abonnenten: Der Name der Standardgruppe hat sich bei OneSignal geändert, zur Not geht es über einen Filter
-AN_ALLE = [{"included_segments": ["Subscribed Users"]}, {"included_segments": ["Total Subscriptions"]},
+API = "https://api.onesignal.com"
+ADRESSE = API + "/notifications?c=push"
+# Alle Abonnenten: Die Standardgruppen heißen je nach Alter des OneSignal-Kontos anders, zur Not geht es über einen Filter
+AN_ALLE = [{"included_segments": ["Total Subscriptions"]}, {"included_segments": ["Subscribed Users"]}, {"included_segments": ["All"]},
            {"filters": [{"field": "session_count", "relation": ">", "value": "0"}]}]
-
 
 def app_id():
     try:
@@ -44,25 +44,43 @@ def nachricht(index, heute):
     return titel, woche["schlagzeile"], str(uuid.uuid5(uuid.NAMESPACE_URL, f"fantasy-report/{index['saison']}/{w['nr']}"))
 
 
+def kopf():
+    return {"Authorization": f"Key {os.environ['ONESIGNAL_KEY'].strip()}"}
+
+
+def diagnose():
+    """Schreibt ins Protokoll, welche Gruppen es bei OneSignal gibt und wie viele Geräte darin sind."""
+    antwort = requests.get(f"{API}/apps/{app_id()}/segments", headers=kopf(), timeout=30)
+    print("Gruppen:", antwort.status_code, [g.get("name") for g in antwort.json().get("segments", [])] or antwort.text[:300])
+    for ziel in AN_ALLE:
+        frage = {"app_id": app_id(), "target_channel": "push", "included_segments": ["All"]} | ziel
+        antwort = requests.post(API + "/notifications/count-unsaved", json=frage, headers=kopf(), timeout=30)
+        print("Empfänger", json.dumps(ziel), antwort.status_code, antwort.text[:300])
+
+
 def sende(titel, text, kennung, seite):
-    kopf = {"Authorization": f"Key {os.environ['ONESIGNAL_KEY'].strip()}"}
-    inhalt = {"app_id": app_id(), "headings": {"en": titel, "de": titel}, "contents": {"en": text, "de": text},
+    inhalt = {"app_id": app_id(), "target_channel": "push", "headings": {"en": titel, "de": titel}, "contents": {"en": text, "de": text},
               "url": seite, "chrome_web_icon": seite + "icons/icon-192.png", "chrome_web_badge": seite + "icons/badge-96.png",
               "idempotency_key": kennung}
-    fehler = ""
+    fehler, leer = "", False
     for ziel in AN_ALLE:
-        antwort = requests.post(ADRESSE, json=inhalt | ziel, headers=kopf, timeout=30)
+        antwort = requests.post(ADRESSE, json=inhalt | ziel, headers=kopf(), timeout=30)
         try:
             daten = antwort.json()
         except ValueError:
             daten = {}
         if antwort.ok and daten.get("id"):
             return "Nachricht verschickt."
-        fehler = str(daten.get("errors") or f"HTTP {antwort.status_code}")
-        if "not subscribed" in fehler:
-            return "Noch hat niemand die Glocke eingeschaltet."
+        meldung = str(daten.get("errors") or f"HTTP {antwort.status_code}")
+        print("Versuch", json.dumps(ziel), antwort.status_code, meldung[:300])
+        if "not subscribed" in meldung:
+            leer = True  # Gruppe ist leer oder unbekannt, die nächste probieren
+            continue
+        fehler = meldung
         if antwort.status_code in (401, 403):
             break
+    if leer:
+        return "Noch hat niemand die Glocke eingeschaltet."
     raise RuntimeError(fehler)
 
 
@@ -72,6 +90,7 @@ def main():
         return
     seite = os.environ.get("SEITE", "").rstrip("/") + "/"
     if "--test" in sys.argv:
+        diagnose()
         was = "Test: Die Glocke funktioniert", "So meldet sich ab jetzt jeden Montag der neue Report.", str(uuid.uuid4())
     else:
         index = json.loads((DATEN / "index.json").read_text(encoding="utf-8"))
