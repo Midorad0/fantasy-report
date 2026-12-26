@@ -113,10 +113,40 @@ details[open]>summary::before{transform:rotate(45deg)}
 </div></section>
 
 <style>
+#power{list-style:none;margin:22px 0 0;padding:0}
+#power li{display:grid;grid-template-columns:52px 46px 1fr 300px;gap:0 14px;align-items:center;border-top:1px solid var(--linie);padding:14px 0}
+#power li:first-child{border-top:2px solid var(--ink)}
+#power .rang{font-size:48px}
+#power h3{font-size:20px}
+#power .urteil{margin-top:3px;max-width:58ch}
+#power .daten{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px;color:var(--leise);margin-top:3px}
+.zug{display:inline-flex;align-items:center;gap:5px;font-weight:750;font-size:16px;white-space:nowrap}
+.zug::before{content:"";width:12px;height:10px;background:currentColor}
+.zug.auf{color:light-dark(#2145cf,#9fb2ff)}.zug.auf::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.zug.ab{color:var(--rot)}.zug.ab::before{clip-path:polygon(0 0,100% 0,50% 100%)}
+.zug.gleich{color:var(--leise)}.zug.gleich::before{height:3px}
+#power .glueck{grid-template-columns:1fr 1fr 66px}
+#power .glueck b{font:800 34px/1 SofiaEng,sans-serif}
+#power .glueck .l,#power .glueck .r{height:20px}
+#ueberraschung{margin-top:14px}
+@media(max-width:820px){#power li{grid-template-columns:44px 1fr;grid-template-rows:auto 1fr;align-items:start;gap:0 12px}#power .rang{grid-row:1;font-size:42px}#power .zug{grid-area:2/1/3/2;font-size:15px;gap:3px;margin-top:-4px}#power .haupt{grid-area:1/2/3/3}#power .glueck{grid-column:2;margin-top:8px}}
+</style>
+<section id="powerteil"><div class="innen">
+  <h2>Power-Ranking</h2>
+  <p class="vor" id="powerVor"></p>
+  <p id="ueberraschung" hidden></p>
+  <ol id="power"></ol>
+  <details class="erklaer"><summary>So entsteht das Ranking</summary>
+    <p><b>Zur Hälfte zählt der Kader:</b> Wie viele Punkte pro Woche sind mit den heutigen Spielern zu erwarten? Dafür werden die NBA-Leistungen jedes Spielers, Verletzungen und Ausfälle und die besten Aufstellungen für jeden Tag der nächsten drei Wochen durchgerechnet. Trades wirken also sofort.</p>
+    <p><b>Zur Hälfte zählen die Ergebnisse</b> der letzten drei Wochen, verglichen mit dem Ligaschnitt der jeweiligen Woche. Die neueste Woche zählt dreifach, die davor doppelt.</p>
+    <p>Diese Mischung hat in den Wochen 1 bis 9 die Punkte der jeweils nächsten Woche besser vorhergesagt als nur die letzte Woche oder nur der Kader. Heiße Phasen einzelner Spieler halfen dagegen nicht, deshalb zählt bei Spielern der Saisonschnitt.</p>
+  </details>
+</div></section>
+
+<style>
+#check{background:var(--ball);color:var(--dunkel);--leise:#121b3f;--linie:#121b3f2e;--ink:#121b3f;--platz:#2145cf;--bg:var(--ball)}
 #check .raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 64px;align-items:end}
 #prozent{font-size:clamp(120px,24vw,230px);line-height:.8;color:var(--platz)}
-:root[data-theme=dark] #prozent{color:#8fa6ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #prozent{color:#8fa6ff}}
 #prozentText{font-size:20px;line-height:1.35;margin-top:20px;max-width:26ch;font-weight:650}
 .stufe{margin-top:18px}
 .stufe p{display:flex;justify-content:space-between;gap:12px;font-size:16px}
@@ -192,7 +222,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 #tab td:first-child{width:36px;font:800 26px/1 SofiaEng,sans-serif}
 #tab .team{font-weight:650}
 #tab .bil{white-space:nowrap}
-#tab .gl{width:38%}
+#tab .gl{width:34%}
 #tab .playoff td{border-top-color:var(--ink)}
 .glueck{display:grid;grid-template-columns:1fr 1fr 48px;align-items:center}
 .glueck .l,.glueck .r{height:16px;position:relative}
@@ -203,12 +233,13 @@ details[open]>summary::before{transform:rotate(45deg)}
 .glueck b{font-weight:650;text-align:right}
 footer{background:var(--platz);color:#fff;font-size:16px}
 footer .innen{padding-block:26px}
-@media(max-width:560px){#tab{font-size:16px}#tab td,#tab th{padding-right:8px}#tab .gl{width:36%}#tab td:first-child{width:26px}.glueck{grid-template-columns:1fr 1fr 40px}}
+@media(max-width:560px){#tab{font-size:16px}#tab td,#tab th{padding-right:8px}#tab .gl{width:30%}#tab td:first-child{width:26px}.glueck{grid-template-columns:1fr 1fr 40px}}
 </style>
 <section id="tabelle"><div class="innen">
   <h2>Tabelle und Glück</h2>
-  <p class="vor">Glück heißt: so viele Siege mehr (oder weniger), als ein Team hätte, wenn es jede Woche gegen alle anderen gespielt hätte.</p>
-  <table id="tab" class="num"><thead><tr><th></th><th>Team</th><th>Bilanz</th><th>Glück in Siegen</th></tr></thead><tbody></tbody></table>
+  <p class="vor" id="glueckVor"></p>
+  <p class="vor" id="glueckBeispiel"></p>
+  <table id="tab" class="num"><thead><tr><th></th><th>Team</th><th>Siege</th><th>verdient</th><th>Glück</th></tr></thead><tbody></tbody></table>
 </div></section>
 <footer><div class="innen"><p id="stand"></p></div></footer>
 
@@ -315,12 +346,41 @@ function trades(w) {
   $('mehrTrades').textContent = `Alle ${T.length} Trades anzeigen`;
 }
 
+/* ---- Power-Ranking */
+function powerRanking(w) {
+  const P = w.power?.liste;
+  $('powerteil').hidden = !P;
+  if (!P) return;
+  const letzte = w.nr === I.wochen.at(-1).nr;
+  $('powerVor').textContent = `Wer ist gerade wirklich stark, egal was die Tabelle sagt? 100 ist der Schnitt der Liga, 110 heißt 10 % stärker. Stand ${kurz(w.power.stand)}, mit allen Trades und Verletzungen bis dahin.`;
+  const platz = id => I.tabelle.find(t => t.id === id)?.platz;
+  const auf = letzte ? P.map(z => ({z, d: platz(z.id) - z.platz})).sort((x, y) => Math.abs(y.d) - Math.abs(x.d))[0] : null;
+  $('ueberraschung').hidden = !(auf && Math.abs(auf.d) >= 3);
+  if (auf) $('ueberraschung').innerHTML = `<span class="marke">Größter Unterschied zur Tabelle: ${esc(team(auf.z.id))}, dort Platz ${platz(auf.z.id)}, hier Platz ${auf.z.platz}</span>`;
+  const max = Math.max(5, ...P.map(z => Math.abs(z.power - 100)));
+  $('power').innerHTML = P.map(z => {
+    const d = z.vorher ? z.vorher - z.platz : 0, b = Math.abs(z.power - 100) / max * 100;
+    const zug = !z.vorher ? '<span class="zug"></span>' : `<span class="zug ${d > 0 ? 'auf' : d < 0 ? 'ab' : 'gleich'}" role="img" aria-label="${d ? Math.abs(d) + (Math.abs(d) === 1 ? ' Platz ' : ' Plätze ') + (d > 0 ? 'hoch' : 'runter') : 'unverändert'}">${d ? Math.abs(d) : ''}</span>`;
+    return `<li><span class="rang eng num">${z.platz}</span>${zug}<div class="haupt"><h3>${esc(team(z.id))}</h3><p class="urteil">${esc(z.urteil)}</p>
+      <p class="daten num"><span>Kader Platz ${z.kaderPlatz}</span><span>Ergebnisse Platz ${z.formPlatz}</span>${z.stuetze ? `<span>Bester Spieler: ${esc(z.stuetze.name)}, Ø ${zahl(z.stuetze.schnitt, 1)}</span>` : ''}</p></div>
+      <div class="glueck num"><span class="l">${z.power < 99.5 ? `<i style="width:${b}%"></i>` : ''}</span><span class="r">${z.power > 100.5 ? `<i style="width:${b}%"></i>` : ''}</span><b>${Math.round(z.power)}</b></div></li>`;
+  }).join('');
+}
+
 /* ---- Tabelle */
+function glueckErklaeren(w) {
+  const andere = I.tabelle.length - 1;
+  $('glueckVor').textContent = `Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
+  const verlierer = w.matchups.filter(m => !m.unentschieden).map(m => m.b).sort((x, y) => w.alle[y.id].siege - w.alle[x.id].siege)[0];
+  if (!verlierer) { $('glueckBeispiel').textContent = ''; return; }
+  const r = w.alle[verlierer.id], n = r.siege + r.niederlagen + r.unentschieden, v = r.siege + r.unentschieden / 2;
+  $('glueckBeispiel').innerHTML = `<b>Beispiel aus Woche ${w.nr}:</b> ${esc(team(verlierer.id))} hätte ${zahl(v)} der ${n} anderen Teams geschlagen, das sind ${zahl(v / n, 2, 2)} verdiente Siege. Das eigene Matchup ging trotzdem verloren, also 0 echte Siege. Für diese Woche heißt das: ${zahl(v / n, 2, 2)} Siege Pech.`;
+}
 function tabelle() {
   const max = Math.max(1, ...I.tabelle.map(z => Math.abs(z.glueck)));
   $('tab').tBodies[0].innerHTML = I.tabelle.map(z => {
     const b = Math.abs(z.glueck) / max * 100;
-    return `<tr><td>${z.platz}</td><td class="team">${esc(team(z.id))}</td><td class="bil">${z.siege}:${z.niederlagen}${z.unentschieden ? ':' + z.unentschieden : ''}</td>
+    return `<tr><td>${z.platz}</td><td class="team">${esc(team(z.id))}</td><td class="bil">${zahl(z.ist)}</td><td class="bil">${zahl(z.soll, 1)}</td>
       <td class="gl"><div class="glueck"><span class="l">${z.glueck < -.05 ? `<i style="width:${b}%"></i>` : ''}</span><span class="r">${z.glueck > .05 ? `<i style="width:${b}%"></i>` : ''}</span><b>${z.glueck > .05 ? '+' : ''}${zahl(z.glueck, 1)}</b></div></td></tr>`;
   }).join('');
 }
@@ -337,7 +397,7 @@ async function zeige(nr) {
   feld(w.matchups[w.hauptspiel ?? 0]);
   $('duelle').innerHTML = w.matchups.map(duell).join('');
   $('titel').innerHTML = w.titel.map(t => `<div><h3>${esc(t.titel)}</h3><p class="wert eng num">${esc(t.wert)}</p><p class="wer">${esc(t.wer)}</p><p class="was">${esc(t.text)}</p></div>`).join('');
-  check(w); trades(w);
+  powerRanking(w); check(w); trades(w); glueckErklaeren(w);
   document.title = `Woche ${nr}, ${I.liga}`;
 }
 const ausHash = () => { const n = +(location.hash.match(/^#woche-(\d+)$/)?.[1] ?? 0); return I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr; };
@@ -353,7 +413,7 @@ const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').va
     if (!I.wochen.length) {
       $('schlagzeile').textContent = 'Noch ist keine Woche fertig';
       $('text').textContent = 'Der erste Report erscheint, sobald das erste Matchup vorbei ist.';
-      ['matchups', 'titelteil', 'check', 'tradeteil', 'tabelle', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
+      ['matchups', 'titelteil', 'powerteil', 'check', 'tradeteil', 'tabelle', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
       document.querySelector('.wahl').hidden = true;
       return;
     }

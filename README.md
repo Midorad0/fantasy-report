@@ -27,6 +27,7 @@ Ab dann läuft alles von selbst.
 ## Was wo steht
 
 - `report.py` holt und rechnet. Die Grenzen für die Trade-Noten stehen oben bei `NOTEN`.
+- `power.py` berechnet das Power-Ranking (halb Kader, halb Ergebnisse der letzten drei Wochen).
 - `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
 - `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
 - Die Schrift Sofia Sans liegt mit im Repo (Lizenz: SIL Open Font License), damit die Seite nichts von fremden Servern lädt.

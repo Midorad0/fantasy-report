@@ -209,7 +209,8 @@ class BeispielESPN:
     def _eintrag(self, pid, slot, stats):
         p = self.spieler[pid]
         return {"playerId": pid, "lineupSlotId": slot, "playerPoolEntry": {"id": pid, "player": {
-            "id": pid, "fullName": p["name"], "proTeamId": p["club"], "defaultPositionId": 1, "stats": stats}}}
+            "id": pid, "fullName": p["name"], "proTeamId": p["club"], "defaultPositionId": 1, "stats": stats,
+            "injuryStatus": "OUT" if self.heute in p["raus"] else "ACTIVE"}}}
 
     def _match(self, i, woche, paar, tag=None):
         heim, gast = self._seite(paar[0], woche, tag), self._seite(paar[1], woche, tag)
@@ -257,6 +258,8 @@ class BeispielESPN:
             "settings": {
                 "name": "Beispiel-Liga",
                 "scheduleSettings": {"matchupPeriods": {str(w): [w] for w in range(1, 25)}, "periodTypeId": 2},
+                "rosterSettings": {"lineupSlotCounts": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "11": 3, "12": 3, "13": 1},
+                                   "lineupSlotStatLimits": {"15": {"limitValue": 5.714285714285714, "statId": 42}}},
                 "scoringSettings": {
                     "scoringType": "H2H_MOST_CATEGORIES" if self.kategorien else "H2H_POINTS",
                     "scoringItems": [{"statId": s, "isReverseItem": s == 11, "points": 1.0}
@@ -264,7 +267,7 @@ class BeispielESPN:
             "teams": [{"id": i, "name": n, "abbrev": k, "playoffSeed": folge.index(i) + 1,
                        "record": {"overall": {"wins": rekord[i][0], "losses": rekord[i][1], "ties": 0}},
                        "transactionCounter": {"trades": sum(any(i in w[:2] for w in wege) for _, wege in self.trades)},
-                       "roster": {"entries": [{"playerId": p} for p in self.kader_tag[self.heute][i]]}}
+                       "roster": {"entries": [self._eintrag(p, 0, []) for p in self.kader_tag[self.heute][i]]}}
                       for i, (n, k) in enumerate(TEAMS, 1)],
         }
 
@@ -281,7 +284,8 @@ class BeispielESPN:
                       "stats": {"0": 1500.0, "42": 60.0}, "appliedAverage": self.spieler[pid]["staerke"],
                       "appliedTotal": self.spieler[pid]["staerke"] * 60})
         stats += [self._stat(pid, t) for t in range(1, self.heute) if t in self.spielplan[self.spieler[pid]["club"]]]
-        return {"id": pid, "player": {"id": pid, "fullName": self.spieler[pid]["name"], "stats": stats}}
+        return {"id": pid, "player": {"id": pid, "fullName": self.spieler[pid]["name"], "stats": stats,
+                                      "proTeamId": self.spieler[pid]["club"], "eligibleSlots": [pid % 5, 5 if pid % 5 < 2 else 6, 11, 12, 13]}}
 
     def get_player_card(self, ids, _):
         return {"players": [self._karte(p) for p in ids]}
