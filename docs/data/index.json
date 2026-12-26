@@ -2,7 +2,7 @@
  "beispiel": false,
  "liga": "NBA Fantasy",
  "saison": 2027,
- "stand": "2026-12-26T19:25+00:00",
+ "stand": "2026-12-26T19:46+00:00",
  "typ": "punkte",
  "teams": {
   "1": {
@@ -94,5 +94,5 @@
   }
  ],
  "tradeFehler": false,
- "push": null
+ "push": "4a99f2f0-0e9d-436b-a1ca-714f92508f0c"
 }
