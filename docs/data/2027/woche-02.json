@@ -422,5 +422,191 @@
  ],
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen Oskar's Otherworldly Team, 1.155,1 zu 819,9",
  "text": "Am engsten war es bei Collecting Hoopers gegen David's Loser trupp mit 44,7 Punkten Unterschied. 2 von 5 Matchups wären bei gleicher Spielzahl andersherum ausgegangen.",
- "hauptspiel": 4
+ "hauptspiel": 4,
+ "power": {
+  "stand": "2026-11-01",
+  "liste": [
+   {
+    "id": 10,
+    "power": 116.1,
+    "kader": 114.0,
+    "form": 118.3,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Jayson Tatum",
+     "schnitt": 36.6
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 1,
+    "platz": 1,
+    "urteil": "Bester Kader, beste Ergebnisse: die klare Nummer 1.",
+    "vorher": 3
+   },
+   {
+    "id": 5,
+    "power": 104.2,
+    "kader": 101.4,
+    "form": 107.1,
+    "fehlt": [
+     "Paolo Banchero"
+    ],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 50.3
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 2,
+    "platz": 2,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Paolo Banchero.",
+    "vorher": 2
+   },
+   {
+    "id": 3,
+    "power": 103.9,
+    "kader": 102.7,
+    "form": 105.1,
+    "fehlt": [
+     "Jalen Duren"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 48.3
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 3,
+    "platz": 3,
+    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlt Jalen Duren.",
+    "vorher": 1
+   },
+   {
+    "id": 2,
+    "power": 101.3,
+    "kader": 98.1,
+    "form": 104.6,
+    "fehlt": [
+     "Tyrese Haliburton",
+     "Kawhi Leonard",
+     "Jalen Williams"
+    ],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 48.5
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 4,
+    "platz": 4,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Tyrese Haliburton, Kawhi Leonard und ein weiterer.",
+    "vorher": 4
+   },
+   {
+    "id": 4,
+    "power": 99.6,
+    "kader": 102.1,
+    "form": 97.1,
+    "fehlt": [
+     "Brandon Ingram"
+    ],
+    "stuetze": {
+     "name": "Shai Gilgeous-Alexander",
+     "schnitt": 38.0
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 6,
+    "platz": 5,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Brandon Ingram.",
+    "vorher": 5
+   },
+   {
+    "id": 7,
+    "power": 97.2,
+    "kader": 104.2,
+    "form": 90.3,
+    "fehlt": [
+     "Kristaps Porzingis"
+    ],
+    "stuetze": {
+     "name": "Cooper Flagg",
+     "schnitt": 37.7
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 10,
+    "platz": 6,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Kristaps Porzingis.",
+    "vorher": 6
+   },
+   {
+    "id": 11,
+    "power": 95.6,
+    "kader": 100.4,
+    "form": 90.8,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 36.3
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 9,
+    "platz": 7,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen.",
+    "vorher": 8
+   },
+   {
+    "id": 6,
+    "power": 95.1,
+    "kader": 95.2,
+    "form": 95.0,
+    "fehlt": [
+     "Michael Porter Jr.",
+     "Coby White"
+    ],
+    "stuetze": {
+     "name": "Domantas Sabonis",
+     "schnitt": 40.9
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 7,
+    "platz": 8,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Michael Porter Jr. und Coby White.",
+    "vorher": 7
+   },
+   {
+    "id": 9,
+    "power": 94.4,
+    "kader": 94.6,
+    "form": 94.3,
+    "fehlt": [
+     "Ivica Zubac"
+    ],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 44.6
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 8,
+    "platz": 9,
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlt Ivica Zubac.",
+    "vorher": 9
+   },
+   {
+    "id": 1,
+    "power": 92.5,
+    "kader": 87.4,
+    "form": 97.5,
+    "fehlt": [
+     "Anthony Edwards",
+     "Chet Holmgren",
+     "Kon Knueppel"
+    ],
+    "stuetze": {
+     "name": "Jamal Murray",
+     "schnitt": 33.5
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 5,
+    "platz": 10,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Anthony Edwards, Chet Holmgren und ein weiterer.",
+    "vorher": 10
+   }
+  ]
+ }
 }

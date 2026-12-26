@@ -422,5 +422,191 @@
  ],
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen LeShaqs Hodensack, 1.230,4 zu 852,3",
  "text": "Am engsten war es bei 13 Angry Men gegen Julius verfickter burger mit 131,6 Punkten Unterschied. Bei gleicher Spielzahl hätte Felix Curry gegen Oskar's Otherworldly Team gewonnen.",
- "hauptspiel": 4
+ "hauptspiel": 4,
+ "power": {
+  "stand": "2026-11-22",
+  "liste": [
+   {
+    "id": 10,
+    "power": 120.1,
+    "kader": 120.0,
+    "form": 120.2,
+    "fehlt": [
+     "Austin Reaves"
+    ],
+    "stuetze": {
+     "name": "Domantas Sabonis",
+     "schnitt": 36.0
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 1,
+    "platz": 1,
+    "urteil": "Bester Kader, beste Ergebnisse: die klare Nummer 1. Es fehlt Austin Reaves.",
+    "vorher": 1
+   },
+   {
+    "id": 9,
+    "power": 106.0,
+    "kader": 99.6,
+    "form": 112.3,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 45.2
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 2,
+    "platz": 2,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt.",
+    "vorher": 4
+   },
+   {
+    "id": 7,
+    "power": 104.5,
+    "kader": 109.7,
+    "form": 99.3,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Anthony Davis",
+     "schnitt": 37.5
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 4,
+    "platz": 3,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
+    "vorher": 8
+   },
+   {
+    "id": 2,
+    "power": 102.6,
+    "kader": 100.5,
+    "form": 104.7,
+    "fehlt": [
+     "Tyrese Haliburton",
+     "Kawhi Leonard"
+    ],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 51.3
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 3,
+    "platz": 4,
+    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
+    "vorher": 5
+   },
+   {
+    "id": 4,
+    "power": 98.3,
+    "kader": 97.9,
+    "form": 98.7,
+    "fehlt": [
+     "Evan Mobley",
+     "Ja Morant"
+    ],
+    "stuetze": {
+     "name": "Shai Gilgeous-Alexander",
+     "schnitt": 37.4
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 5,
+    "platz": 5,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Evan Mobley und Ja Morant.",
+    "vorher": 3
+   },
+   {
+    "id": 5,
+    "power": 96.8,
+    "kader": 95.0,
+    "form": 98.6,
+    "fehlt": [
+     "Paolo Banchero",
+     "Caleb Wilson"
+    ],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 50.4
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 6,
+    "platz": 6,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Paolo Banchero und Caleb Wilson.",
+    "vorher": 2
+   },
+   {
+    "id": 11,
+    "power": 95.0,
+    "kader": 97.0,
+    "form": 93.1,
+    "fehlt": [
+     "Tobias Harris"
+    ],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 37.1
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 8,
+    "platz": 7,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Tobias Harris.",
+    "vorher": 10
+   },
+   {
+    "id": 6,
+    "power": 94.9,
+    "kader": 100.1,
+    "form": 89.7,
+    "fehlt": [
+     "Brandon Ingram"
+    ],
+    "stuetze": {
+     "name": "Scottie Barnes",
+     "schnitt": 33.7
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 9,
+    "platz": 8,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Brandon Ingram.",
+    "vorher": 7
+   },
+   {
+    "id": 3,
+    "power": 92.1,
+    "kader": 94.9,
+    "form": 89.2,
+    "fehlt": [
+     "Jalen Duren"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 46.9
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 10,
+    "platz": 9,
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlt Jalen Duren.",
+    "vorher": 9
+   },
+   {
+    "id": 1,
+    "power": 89.8,
+    "kader": 85.4,
+    "form": 94.2,
+    "fehlt": [
+     "Anthony Edwards",
+     "Stephen Curry",
+     "Chet Holmgren"
+    ],
+    "stuetze": {
+     "name": "Zion Williamson",
+     "schnitt": 30.8
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 7,
+    "platz": 10,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Anthony Edwards, Stephen Curry und ein weiterer.",
+    "vorher": 6
+   }
+  ]
+ }
 }

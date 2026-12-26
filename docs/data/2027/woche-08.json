@@ -422,5 +422,188 @@
  ],
  "schlagzeile": "Zweitstärkstes Team der Woche und trotzdem verloren: Fabian's Fantastic Team",
  "text": "Einzig WINsanity Monkeys war noch stärker, und genau das war der Gegner. Am deutlichsten wurde es bei David's Loser trupp gegen LeShaqs Hodensack mit 288,2 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Collecting Hoopers gewonnen.",
- "hauptspiel": 0
+ "hauptspiel": 0,
+ "power": {
+  "stand": "2026-12-13",
+  "liste": [
+   {
+    "id": 10,
+    "power": 122.9,
+    "kader": 116.3,
+    "form": 129.5,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Jayson Tatum",
+     "schnitt": 36.2
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 1,
+    "platz": 1,
+    "urteil": "Bester Kader, beste Ergebnisse: die klare Nummer 1.",
+    "vorher": 1
+   },
+   {
+    "id": 4,
+    "power": 111.2,
+    "kader": 104.2,
+    "form": 118.1,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Alperen Sengun",
+     "schnitt": 37.4
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 2,
+    "platz": 2,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
+    "vorher": 4
+   },
+   {
+    "id": 2,
+    "power": 110.8,
+    "kader": 107.7,
+    "form": 113.8,
+    "fehlt": [
+     "Kawhi Leonard",
+     "Jaren Jackson Jr."
+    ],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 52.5
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 3,
+    "platz": 3,
+    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlen Kawhi Leonard und Jaren Jackson Jr.",
+    "vorher": 2
+   },
+   {
+    "id": 9,
+    "power": 106.1,
+    "kader": 105.8,
+    "form": 106.4,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 44.5
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 5,
+    "platz": 4,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
+    "vorher": 3
+   },
+   {
+    "id": 6,
+    "power": 104.8,
+    "kader": 100.2,
+    "form": 109.5,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Scottie Barnes",
+     "schnitt": 37.3
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 4,
+    "platz": 5,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
+    "vorher": 6
+   },
+   {
+    "id": 1,
+    "power": 92.5,
+    "kader": 88.6,
+    "form": 96.4,
+    "fehlt": [
+     "Anthony Edwards",
+     "Chet Holmgren"
+    ],
+    "stuetze": {
+     "name": "Stephen Curry",
+     "schnitt": 33.0
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 6,
+    "platz": 6,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Anthony Edwards und Chet Holmgren.",
+    "vorher": 9
+   },
+   {
+    "id": 7,
+    "power": 89.8,
+    "kader": 92.4,
+    "form": 87.2,
+    "fehlt": [
+     "LaMelo Ball"
+    ],
+    "stuetze": {
+     "name": "Anthony Davis",
+     "schnitt": 38.9
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 7,
+    "platz": 7,
+    "urteil": "Im Moment klar unter dem Schnitt der Liga. Es fehlt LaMelo Ball.",
+    "vorher": 5
+   },
+   {
+    "id": 5,
+    "power": 88.0,
+    "kader": 91.3,
+    "form": 84.7,
+    "fehlt": [
+     "Paolo Banchero",
+     "Caleb Wilson",
+     "Damian Lillard"
+    ],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 48.1
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 8,
+    "platz": 8,
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Paolo Banchero, Caleb Wilson und ein weiterer.",
+    "vorher": 7
+   },
+   {
+    "id": 3,
+    "power": 87.2,
+    "kader": 97.3,
+    "form": 77.1,
+    "fehlt": [
+     "Jalen Duren",
+     "Jaylen Brown"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 45.9
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 10,
+    "platz": 9,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlen Jalen Duren und Jaylen Brown.",
+    "vorher": 8
+   },
+   {
+    "id": 11,
+    "power": 86.7,
+    "kader": 96.2,
+    "form": 77.3,
+    "fehlt": [
+     "Cade Cunningham",
+     "Cameron Boozer"
+    ],
+    "stuetze": {
+     "name": "Donovan Mitchell",
+     "schnitt": 32.9
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 9,
+    "platz": 10,
+    "urteil": "Im Moment klar unter dem Schnitt der Liga. Es fehlen Cade Cunningham und Cameron Boozer.",
+    "vorher": 10
+   }
+  ]
+ }
 }

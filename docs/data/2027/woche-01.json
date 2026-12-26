@@ -422,5 +422,180 @@
  ],
  "schlagzeile": "Zweitstärkstes Team der Woche und trotzdem verloren: LeShaqs Hodensack",
  "text": "Einzig Valentin's Spirited Team war noch stärker, und genau das war der Gegner. Am deutlichsten wurde es bei Collecting Hoopers gegen 13 Angry Men mit 169,2 Punkten Unterschied. Bei gleicher Spielzahl hätte LeShaqs Hodensack gegen Valentin's Spirited Team gewonnen.",
- "hauptspiel": 0
+ "hauptspiel": 0,
+ "power": {
+  "stand": "2026-10-25",
+  "liste": [
+   {
+    "id": 3,
+    "power": 109.4,
+    "kader": 104.5,
+    "form": 114.2,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 46.1
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 2,
+    "platz": 1,
+    "urteil": "Die Nummer 1, vor allem dank der Ergebnisse.",
+    "vorher": null
+   },
+   {
+    "id": 5,
+    "power": 108.3,
+    "kader": 100.3,
+    "form": 116.4,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 52.3
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 1,
+    "platz": 2,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt.",
+    "vorher": null
+   },
+   {
+    "id": 10,
+    "power": 105.4,
+    "kader": 97.4,
+    "form": 113.4,
+    "fehlt": [
+     "AJ Dybantsa"
+    ],
+    "stuetze": {
+     "name": "Jayson Tatum",
+     "schnitt": 36.8
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 3,
+    "platz": 3,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt AJ Dybantsa.",
+    "vorher": null
+   },
+   {
+    "id": 2,
+    "power": 104.6,
+    "kader": 104.4,
+    "form": 104.7,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 45.8
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 4,
+    "platz": 4,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
+    "vorher": null
+   },
+   {
+    "id": 4,
+    "power": 98.3,
+    "kader": 104.7,
+    "form": 92.0,
+    "fehlt": [
+     "Nic Claxton"
+    ],
+    "stuetze": {
+     "name": "Shai Gilgeous-Alexander",
+     "schnitt": 40.9
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 8,
+    "platz": 5,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Nic Claxton.",
+    "vorher": null
+   },
+   {
+    "id": 7,
+    "power": 98.2,
+    "kader": 100.1,
+    "form": 96.2,
+    "fehlt": [
+     "Kristaps Porzingis"
+    ],
+    "stuetze": {
+     "name": "Jalen Johnson",
+     "schnitt": 40.7
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 7,
+    "platz": 6,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Kristaps Porzingis.",
+    "vorher": null
+   },
+   {
+    "id": 6,
+    "power": 97.1,
+    "kader": 98.1,
+    "form": 96.2,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Domantas Sabonis",
+     "schnitt": 41.6
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 6,
+    "platz": 7,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga.",
+    "vorher": null
+   },
+   {
+    "id": 11,
+    "power": 96.5,
+    "kader": 96.5,
+    "form": 96.5,
+    "fehlt": [
+     "Tobias Harris"
+    ],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 37.6
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 5,
+    "platz": 8,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Tobias Harris.",
+    "vorher": null
+   },
+   {
+    "id": 9,
+    "power": 91.9,
+    "kader": 97.6,
+    "form": 86.1,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 43.2
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 9,
+    "platz": 9,
+    "urteil": "Im Moment klar unter dem Schnitt der Liga.",
+    "vorher": null
+   },
+   {
+    "id": 1,
+    "power": 90.4,
+    "kader": 96.3,
+    "form": 84.4,
+    "fehlt": [
+     "Brandon Ingram"
+    ],
+    "stuetze": {
+     "name": "Anthony Edwards",
+     "schnitt": 34.2
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 10,
+    "platz": 10,
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlt Brandon Ingram.",
+    "vorher": null
+   }
+  ]
+ }
 }

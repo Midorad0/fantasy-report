@@ -422,5 +422,188 @@
  ],
  "schlagzeile": "Nur 4,5 Punkte zwischen Valentin's Spirited Team und WINsanity Monkeys",
  "text": "Am Ende steht es 1.068,0 zu 1.063,5. Am deutlichsten wurde es bei David's Loser trupp gegen 13 Angry Men mit 148,6 Punkten Unterschied. Bei gleicher Spielzahl hätte Julius verfickter burger gegen Fabian's Fantastic Team gewonnen.",
- "hauptspiel": 0
+ "hauptspiel": 0,
+ "power": {
+  "stand": "2026-11-15",
+  "liste": [
+   {
+    "id": 10,
+    "power": 110.5,
+    "kader": 104.4,
+    "form": 116.6,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Domantas Sabonis",
+     "schnitt": 36.6
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 1,
+    "platz": 1,
+    "urteil": "Die Nummer 1, vor allem dank der Ergebnisse.",
+    "vorher": 1
+   },
+   {
+    "id": 5,
+    "power": 107.6,
+    "kader": 107.9,
+    "form": 107.2,
+    "fehlt": [
+     "Paolo Banchero"
+    ],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 50.5
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 2,
+    "platz": 2,
+    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlt Paolo Banchero.",
+    "vorher": 2
+   },
+   {
+    "id": 4,
+    "power": 102.0,
+    "kader": 102.3,
+    "form": 101.7,
+    "fehlt": [
+     "Ja Morant"
+    ],
+    "stuetze": {
+     "name": "Alperen Sengun",
+     "schnitt": 38.2
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 4,
+    "platz": 3,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück. Es fehlt Ja Morant.",
+    "vorher": 4
+   },
+   {
+    "id": 9,
+    "power": 99.6,
+    "kader": 96.7,
+    "form": 102.6,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 44.6
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 3,
+    "platz": 4,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt.",
+    "vorher": 9
+   },
+   {
+    "id": 2,
+    "power": 98.9,
+    "kader": 97.0,
+    "form": 100.8,
+    "fehlt": [
+     "Tyrese Haliburton",
+     "Kawhi Leonard"
+    ],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 50.5
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 5,
+    "platz": 5,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
+    "vorher": 3
+   },
+   {
+    "id": 1,
+    "power": 96.9,
+    "kader": 98.2,
+    "form": 95.6,
+    "fehlt": [
+     "Anthony Edwards",
+     "Chet Holmgren"
+    ],
+    "stuetze": {
+     "name": "Stephen Curry",
+     "schnitt": 32.7
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 7,
+    "platz": 6,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Anthony Edwards und Chet Holmgren.",
+    "vorher": 5
+   },
+   {
+    "id": 6,
+    "power": 96.4,
+    "kader": 95.8,
+    "form": 97.0,
+    "fehlt": [
+     "Brandon Ingram"
+    ],
+    "stuetze": {
+     "name": "Scottie Barnes",
+     "schnitt": 34.1
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 6,
+    "platz": 7,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Brandon Ingram.",
+    "vorher": 8
+   },
+   {
+    "id": 7,
+    "power": 96.2,
+    "kader": 101.8,
+    "form": 90.7,
+    "fehlt": [
+     "Kristaps Porzingis"
+    ],
+    "stuetze": {
+     "name": "Anthony Davis",
+     "schnitt": 37.9
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 10,
+    "platz": 8,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Kristaps Porzingis.",
+    "vorher": 10
+   },
+   {
+    "id": 3,
+    "power": 96.0,
+    "kader": 98.4,
+    "form": 93.6,
+    "fehlt": [
+     "Jalen Duren"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 49.0
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 9,
+    "platz": 9,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Jalen Duren.",
+    "vorher": 6
+   },
+   {
+    "id": 11,
+    "power": 95.9,
+    "kader": 97.5,
+    "form": 94.3,
+    "fehlt": [
+     "Tobias Harris"
+    ],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 38.4
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 8,
+    "platz": 10,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Tobias Harris.",
+    "vorher": 7
+   }
+  ]
+ }
 }

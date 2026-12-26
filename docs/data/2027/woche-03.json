@@ -408,5 +408,186 @@
  ],
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen 13 Angry Men, 1.189,5 zu 874,1",
  "text": "Am engsten war es bei Collecting Hoopers gegen Julius verfickter burger mit 60,8 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Valentin's Spirited Team gewonnen.",
- "hauptspiel": 4
+ "hauptspiel": 4,
+ "power": {
+  "stand": "2026-11-08",
+  "liste": [
+   {
+    "id": 10,
+    "power": 118.1,
+    "kader": 114.5,
+    "form": 121.6,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Jayson Tatum",
+     "schnitt": 36.7
+    },
+    "kaderPlatz": 1,
+    "formPlatz": 1,
+    "platz": 1,
+    "urteil": "Bester Kader, beste Ergebnisse: die klare Nummer 1.",
+    "vorher": 1
+   },
+   {
+    "id": 5,
+    "power": 106.9,
+    "kader": 107.8,
+    "form": 106.0,
+    "fehlt": [
+     "Paolo Banchero"
+    ],
+    "stuetze": {
+     "name": "Nikola Jokic",
+     "schnitt": 50.3
+    },
+    "kaderPlatz": 2,
+    "formPlatz": 2,
+    "platz": 2,
+    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlt Paolo Banchero.",
+    "vorher": 2
+   },
+   {
+    "id": 2,
+    "power": 101.9,
+    "kader": 102.0,
+    "form": 101.9,
+    "fehlt": [
+     "Tyrese Haliburton",
+     "Kawhi Leonard"
+    ],
+    "stuetze": {
+     "name": "Victor Wembanyama",
+     "schnitt": 49.4
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 4,
+    "platz": 3,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
+    "vorher": 4
+   },
+   {
+    "id": 4,
+    "power": 101.0,
+    "kader": 102.1,
+    "form": 99.9,
+    "fehlt": [
+     "Ja Morant"
+    ],
+    "stuetze": {
+     "name": "Shai Gilgeous-Alexander",
+     "schnitt": 38.2
+    },
+    "kaderPlatz": 4,
+    "formPlatz": 5,
+    "platz": 4,
+    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück. Es fehlt Ja Morant.",
+    "vorher": 5
+   },
+   {
+    "id": 1,
+    "power": 97.7,
+    "kader": 100.1,
+    "form": 95.2,
+    "fehlt": [
+     "Anthony Edwards",
+     "Chet Holmgren"
+    ],
+    "stuetze": {
+     "name": "Jamal Murray",
+     "schnitt": 33.4
+    },
+    "kaderPlatz": 6,
+    "formPlatz": 6,
+    "platz": 5,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Anthony Edwards und Chet Holmgren.",
+    "vorher": 10
+   },
+   {
+    "id": 3,
+    "power": 97.7,
+    "kader": 91.8,
+    "form": 103.5,
+    "fehlt": [
+     "Jalen Duren"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 49.4
+    },
+    "kaderPlatz": 9,
+    "formPlatz": 3,
+    "platz": 6,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Jalen Duren.",
+    "vorher": 3
+   },
+   {
+    "id": 11,
+    "power": 97.6,
+    "kader": 102.6,
+    "form": 92.6,
+    "fehlt": [
+     "Tobias Harris"
+    ],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 37.0
+    },
+    "kaderPlatz": 3,
+    "formPlatz": 9,
+    "platz": 7,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Tobias Harris.",
+    "vorher": 7
+   },
+   {
+    "id": 6,
+    "power": 94.6,
+    "kader": 95.3,
+    "form": 93.9,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Domantas Sabonis",
+     "schnitt": 38.8
+    },
+    "kaderPlatz": 7,
+    "formPlatz": 8,
+    "platz": 8,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga.",
+    "vorher": 8
+   },
+   {
+    "id": 9,
+    "power": 93.2,
+    "kader": 92.5,
+    "form": 93.9,
+    "fehlt": [],
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 44.2
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 7,
+    "platz": 9,
+    "urteil": "Im Moment etwas unter dem Schnitt der Liga.",
+    "vorher": 9
+   },
+   {
+    "id": 7,
+    "power": 91.4,
+    "kader": 91.3,
+    "form": 91.6,
+    "fehlt": [
+     "Kristaps Porzingis"
+    ],
+    "stuetze": {
+     "name": "Jalen Johnson",
+     "schnitt": 37.6
+    },
+    "kaderPlatz": 10,
+    "formPlatz": 10,
+    "platz": 10,
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlt Kristaps Porzingis.",
+    "vorher": 6
+   }
+  ]
+ }
 }
