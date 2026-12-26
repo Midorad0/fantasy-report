@@ -1,0 +1,28 @@
+name: Generalprobe
+
+# Rechnet mit echten Daten durch, wie der nächste Montag aussehen würde. Verändert die Website nicht.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install -r requirements.txt
+
+      - run: python -u tests/generalprobe.py
+        env:
+          LEAGUE_ID: ${{ secrets.LEAGUE_ID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          SEASON: ${{ vars.SEASON }}
+          NACHSEHEN: "1"
