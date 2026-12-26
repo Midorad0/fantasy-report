@@ -107,10 +107,57 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
   <a data-b="woche" href="#">Woche</a><a data-b="ranking" href="#">Ranking</a><a data-b="trades" href="#">Trades</a><a data-b="teams" href="#">Teams</a><a data-b="saison" href="#">Saison</a>
 </div></nav>
 <main>
+<style>
+#nochmal{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;padding:0;border:0;background:none;color:inherit;font:650 16px Sofia,sans-serif;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:.25em;cursor:pointer}
+#nochmal[hidden]{display:none}
+/* Intro: Der Ball springt von Stat zu Stat. Wo er aufkommt, wird das Feld gestrichen. Zuletzt trifft er den Knopf. */
+#intro{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--platz);color:#fff;overflow:hidden auto;overscroll-behavior:contain;outline:0;transition:transform .42s cubic-bezier(.6,0,.8,.3)}
+#intro::backdrop{background:none}
+#intro.weg{transform:translateY(-100%)}
+#intro>.linien{position:fixed;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none}
+#intro .innen{position:relative;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + clamp(16px,3.6vh,52px)) 18px 0}
+#introKopf{font-size:clamp(64px,min(24vw,13vh),170px);font-weight:900;line-height:.86}
+#introDatum{margin-top:8px;font-size:17px}
+#introStats{list-style:none;margin:auto 0;padding:clamp(16px,3vh,40px) 0 0;display:grid;gap:12px}
+#introStats li{outline:2px solid #ffffff59;outline-offset:-2px;border-radius:8px}
+#introStats li.da{animation:druck .38s ease-out}
+@keyframes druck{30%{transform:translateY(7px)}}
+#introStats .farbe{height:100%;border-radius:8px;padding:11px 16px 13px;background:var(--f);color:var(--dunkel);clip-path:circle(0 at var(--x) 0);container-type:inline-size}
+#introStats .da .farbe{clip-path:circle(150% at var(--x) 0);transition:clip-path .55s cubic-bezier(.2,.6,.3,1)}
+#introStats h3{font-size:17px}
+/* Zahl und Text nebeneinander, bei sehr langen Ständen rutscht der Text darunter */
+#introStats .inhalt{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:2px}
+#introStats .inhalt div{flex:1 1 112px}
+#introStats .zahl{font-size:min(clamp(50px,7.4vh,66px),calc(100cqw/(var(--z)*.45)));font-weight:850;line-height:1;white-space:nowrap}
+#introStats .wer{font-weight:750;font-size:18px;line-height:1.2}
+#introStats .was{font-size:15.5px;line-height:1.25;margin-top:2px}
+#intro .fuss{position:sticky;bottom:0;margin-top:auto;padding:22px 0 calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+#introSpruch{font-size:34px;opacity:0;transition:opacity .4s}
+.fertig #introSpruch{opacity:1}
+#introWeiter{flex:1 1 240px;max-width:420px;min-height:56px;padding:0 26px;border:2px solid #fff;border-radius:28px;background:linear-gradient(var(--ball),var(--ball)) 50% 0/0 100% no-repeat var(--platz);color:#fff;font:750 19px Sofia,sans-serif;cursor:pointer;transition:background-size .3s ease-out,color .15s,border-color .3s}
+.fertig #introWeiter{background-size:100% 100%;color:var(--dunkel);border-color:var(--ball)}
+@media(max-height:640px){#intro .fuss{background:linear-gradient(#0000,var(--platz) 20px)}}
+@media(max-width:819px){#introWeiter{flex-basis:100%;max-width:none}#introSpruch{width:100%}}
+@media(max-width:819px) and (max-height:740px){#introSpruch{display:none}}
+@media(min-width:820px){#introStats{grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;margin-block:auto}#introKopf{font-size:min(180px,19vh)}#introDatum{font-size:20px}#introStats li:nth-child(2){margin-top:44px}#introStats li:nth-child(3){margin-top:88px}#introStats .farbe{padding:20px 22px 24px;min-height:min(250px,34vh)}#introStats .inhalt{display:block}#introStats .zahl{font-size:min(104px,calc(100cqw/(var(--z)*.45)));margin:8px 0}#introStats .wer{font-size:21px}#introStats .was{font-size:17px}#introSpruch{font-size:46px}}
+@media(min-width:820px) and (max-height:560px){#introKopf{font-size:52px}#introDatum{margin-top:2px}#introStats{padding-top:12px}#introStats li:nth-child(n){margin-top:0}#introStats .farbe{padding:10px 16px 12px;min-height:0}#introStats .zahl{font-size:min(48px,calc(100cqw/(var(--z)*.45)));margin:0}#introSpruch{font-size:30px}#intro .fuss{padding-top:12px}}
+#introBall{position:fixed;left:0;top:0;width:60px;height:60px;pointer-events:none;visibility:hidden}
+</style>
+<dialog id="intro" aria-labelledby="introKopf" autofocus>
+  <svg class="linien" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--linienfarbe)" stroke-width=".7" aria-hidden="true"><path d="M-50 62H150"/><circle cx="50" cy="62" r="24"/></svg>
+  <div class="innen">
+    <h2 id="introKopf"></h2>
+    <p id="introDatum"></p>
+    <ol id="introStats" class="num"></ol>
+    <div class="fuss"><p id="introSpruch" class="eng"></p><button id="introWeiter">Weiter zum Report</button></div>
+  </div>
+  <svg id="introBall" viewBox="-108 -108 216 216" aria-hidden="true"><circle r="100" fill="var(--ball)"/><g fill="none" stroke="var(--dunkel)" stroke-width="11"><path d="M0-100V100M-100 0H100M-70-71Q-20 0-70 71M70-71Q20 0 70 71"/></g><circle r="100" fill="none" stroke="var(--dunkel)" stroke-width="13"/></svg>
+</dialog>
 <div class="bereich" id="b-woche">
 <section id="heldteil"><div class="innen">
   <h1 id="schlagzeile">Der Report wird geladen</h1>
   <p id="text"></p>
+  <button id="nochmal" hidden><svg width="13" height="15" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M0 0 13 7.5 0 15z"/></svg>In drei Stats ansehen</button>
   <div class="gegner" id="gegner"></div>
   <svg id="feld" viewBox="0 0 1000 505" role="img" aria-label=""></svg>
 </div></section>
@@ -984,13 +1031,102 @@ async function wechsle() {
   const oben = $('kopf').offsetHeight;
   if (zuletzt && zuletzt !== bereich && scrollY > oben) scrollTo(0, oben);
   zuletzt = bereich;
+  $('nochmal').hidden = false;
+  $('nochmal').onclick = () => intro(W);
+  // Eine neue Woche fängt mit dem Intro an, aber nur beim ersten Mal
+  if (haupt === 'woche' && nr === I.wochen.at(-1).nr && ![undefined, `${I.saison}-${nr}`].includes(speicher.lies('intro'))) intro(W);
+}
+
+/* ---- Intro: die drei wichtigsten Stats, beim ersten Öffnen einer neuen Woche */
+const speicher = {
+  lies(k) { try { return localStorage.getItem(k); } catch { return undefined; } },  // undefined: kein Speicher
+  setze(k, x) { try { localStorage.setItem(k, x); } catch { /* ohne Speicher geht es auch */ } },
+};
+function dreiStats(w) {
+  const m = w.matchups[w.hauptspiel ?? 0], t = Object.fromEntries(w.titel.map(x => [x.art, x])), paar = `${team(m.a.id)} gegen ${team(m.b.id)}`;
+  const stelle = punkte() ? 0 : 1, finale = m.name === 'Finale';
+  const titel = finale ? 'Meister' : m.name ?? (m.unentschieden ? 'Unentschieden' : t.klatsche?.wer === paar ? 'Klatsche der Woche' : t.krimi?.wer === paar ? 'Krimi der Woche' : 'Matchup der Woche');
+  const aus = x => ({titel: x.titel, wert: x.wert, wer: x.wer, was: x.text});
+  const stats = [{titel, wert: `${zahl(m.a.score, 0, stelle)}:${zahl(m.b.score, 0, stelle)}`, wer: team(m.a.id), was: `${finale ? 'gewinnt das Finale ' : ''}gegen ${team(m.b.id)}`}];
+  const held = t.mvp ?? t.spieler;
+  if (held) stats.push(aus(held));
+  // Drittens das, womit keiner gerechnet hat: ein Breakout, eine Überraschung oder der größte Sprung im Ranking
+  const u = w.tipps?.duelle[0], auf = w.power.liste.filter(z => z.vorher).sort((a, b) => (b.vorher - b.platz) - (a.vorher - a.platz))[0], plus = auf ? auf.vorher - auf.platz : 0;
+  if (t.breakout) stats.push(aus(t.breakout));
+  else if (u && u.chance < .5 && u.sieger !== m.a.id) stats.push({titel: 'Überraschung der Woche', wert: `${Math.round(u.chance * 100)} %`, wer: team(u.sieger), was: `Siegchance vorher, trotzdem Sieg gegen ${team(u.verlierer)}`});
+  else if (plus > 1) stats.push({titel: 'Aufsteiger der Woche', wert: `+${plus}`, wer: team(auf.id), was: `Plätze im Power-Ranking, jetzt auf Platz ${auf.platz}`});
+  else for (const x of [t.team, t.spiel, t.bank]) if (x && stats.length < 3 && x.wer !== team(m.a.id) && x.wer !== held?.wer) stats.push(aus(x));
+  return stats.slice(0, 3);
+}
+function intro(w) {
+  const D = $('intro'), ball = $('introBall'), name = runde(w.nr);
+  $('introKopf').textContent = woche(w.nr);
+  $('introDatum').textContent = `${kurz(w.von)} bis ${kurz(w.bis)}`;
+  $('introSpruch').textContent = name === 'Finale' ? 'Was für eine Saison.' : name ? `Was für ein ${name}.` : 'Was für eine Woche.';
+  const farben = ['var(--zone)', 'var(--ball)', '#fff'], seite = [.8, .66, .84];
+  $('introStats').innerHTML = dreiStats(w).map((x, i) => `<li style="--f:${farben[i]};--x:${seite[i] * 100}%"><div class="farbe"><h3>${esc(x.titel)}</h3><div class="inhalt"><p class="zahl eng" role="img" style="--z:${x.wert.length}" aria-label="${esc(x.wert.replace(':', ' zu '))}" data-wert="${esc(x.wert)}">${esc(x.wert)}</p><div><p class="wer">${esc(x.wer)}</p><p class="was">${esc(x.was)}</p></div></div></div></li>`).join('');
+  const felder = [...$('introStats').children], ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let lauf = 0, fertig = false;
+  D.classList.remove('weg', 'fertig');
+  // Zahlen zählen hoch, Trennzeichen und Nachkommastellen bleiben wie im Original
+  const zaehle = p => {
+    const ziel = p.dataset.wert, start = performance.now();
+    const bild = jetzt => {
+      const f = fertig === 'sofort' ? 1 : 1 - (1 - Math.min(1, (jetzt - start) / 650)) ** 3;
+      p.textContent = f >= 1 ? ziel : ziel.replace(/\d[\d.]*(?:,(\d+))?/g, (z, nach) => zahl(parseFloat(z.replaceAll('.', '').replace(',', '.')) * f, nach?.length ?? 0, nach?.length ?? 0));
+      if (f < 1) requestAnimationFrame(bild);
+    };
+    requestAnimationFrame(bild);
+  };
+  const treffe = i => { if (felder[i].classList.contains('da')) return; felder[i].classList.add('da'); if (!ruhig && fertig !== 'sofort') zaehle(felder[i].querySelector('.zahl')); };
+  const ende = wie => { if (fertig) return; fertig = wie; cancelAnimationFrame(lauf); ball.style.visibility = 'hidden'; felder.forEach((_, i) => treffe(i)); D.classList.add('fertig'); };
+  const schliesse = () => {
+    ende('sofort');
+    if (D.classList.contains('weg')) return;
+    if (w.nr === I.wochen.at(-1).nr) speicher.setze('intro', `${I.saison}-${w.nr}`);
+    document.documentElement.style.overflow = '';
+    scrollTo(0, 0);
+    D.classList.add('weg');
+    setTimeout(() => D.close(), ruhig ? 0 : 430);
+  };
+  $('introWeiter').onclick = e => { e.stopPropagation(); schliesse(); };
+  D.oncancel = e => { e.preventDefault(); schliesse(); };
+  D.onclick = () => ende('sofort');  // ungeduldig: Tippen zeigt sofort alles
+  document.documentElement.style.overflow = 'hidden';
+  D.showModal();
+  D.tabIndex = -1;
+  D.focus({focusVisible: false});  // sonst trägt der Knopf von Anfang an den Tastaturrahmen
+  D.onkeydown = e => { if (e.key === 'Enter' && e.target === D) schliesse(); };
+  D.scrollTop = 0;
+  if (ruhig) return ende('sofort');
+
+  // Ballweg: Ziele werden in jedem Bild neu gemessen, damit Drehen und Nachladen der Schrift nichts verschieben
+  const R = 30, ziele = [...felder.map((f, i) => () => { const b = f.getBoundingClientRect(); return [b.left + b.width * seite[i], b.top - R]; }),
+    () => { const b = $('introWeiter').getBoundingClientRect(); return [b.left + b.width / 2, b.top - R]; }];
+  let etappe = 0, seit = 0;
+  const bild = jetzt => {
+    seit ||= jetzt;
+    const dauer = etappe ? 760 : 620, f = Math.min(1, (jetzt - seit) / dauer), [x1, y1] = ziele[etappe]();
+    let x = x1, y;
+    if (etappe) {
+      const [x0, y0] = ziele[etappe - 1](), hoch = Math.max(100, innerHeight * .17);
+      x = x0 + (x1 - x0) * f;
+      y = y0 + (y1 - y0) * f - 4 * hoch * f * (1 - f);
+    } else y = -80 + (y1 + 80) * f * f;
+    const platt = etappe && f < .1 ? 1 - f * 10 : f > .94 ? (f - .94) / .06 : 0;
+    ball.style.visibility = 'visible';
+    ball.style.transform = `translate(${x - R}px,${y - R + platt * 6}px) scale(${1 + platt * .14},${1 - platt * .2}) rotate(${(etappe + f) * 150}deg)`;
+    if (f >= 1) {
+      if (etappe === felder.length) return ende('gespielt');
+      treffe(etappe++);
+      seit = jetzt;
+    }
+    lauf = requestAnimationFrame(bild);
+  };
+  Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 700))]).then(() => { if (!fertig) lauf = requestAnimationFrame(bild); });
 }
 
 /* ---- Glocke: Bescheid geben, wenn ein neuer Report da ist. OneSignal wird erst geladen, wenn jemand sie einschaltet. */
-const merke = {
-  lies() { try { return localStorage.getItem('glocke'); } catch { return null; } },
-  setze(x) { try { localStorage.setItem('glocke', x); } catch { /* ohne Speicher geht es auch */ } },
-};
 let sdk;
 const onesignal = () => sdk ??= new Promise((ok, nein) => {
   const ordner = new URL('push/', location.origin + location.pathname).pathname;
@@ -1010,9 +1146,9 @@ function glocke() {
   $('pushHinweis').hidden = G.hidden;
   if (G.hidden) return;
   const sage = t => { $('glockeText').textContent = t; $('glockeText').hidden = !t; };
-  const stelle = an => { G.setAttribute('aria-pressed', an); G.setAttribute('aria-label', an ? 'Benachrichtigungen ausschalten' : 'Bei neuem Report benachrichtigen'); merke.setze(an ? 'an' : 'aus'); };
+  const stelle = an => { G.setAttribute('aria-pressed', an); G.setAttribute('aria-label', an ? 'Benachrichtigungen ausschalten' : 'Bei neuem Report benachrichtigen'); speicher.setze('glocke', an ? 'an' : 'aus'); };
   const an = () => G.getAttribute('aria-pressed') === 'true';
-  stelle(kann && Notification.permission === 'granted' && merke.lies() === 'an');
+  stelle(kann && Notification.permission === 'granted' && speicher.lies('glocke') === 'an');
   if (an()) onesignal().catch(() => {});  // hält das Abo frisch
   G.onclick = async () => {
     if (!kann) return sage('Auf dem iPhone geht das nur in der App: Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach die App öffnen und dort auf die Glocke tippen.');

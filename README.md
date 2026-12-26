@@ -30,6 +30,8 @@ Jede Woche wird so gerechnet, als wäre es der Montag danach, und bleibt dann so
 
 Auch die Tipps der Vorschau bleiben so, wie sie zuerst online standen, selbst wenn sich die Formel später ändert.
 
+Eine neue Woche beginnt beim ersten Öffnen mit einem kurzen Intro: Der Ball springt über die drei wichtigsten Stats, dann geht es mit „Weiter zum Report“ zum ganzen Bericht. Pro Gerät kommt es einmal pro Woche, danach nur noch über „In drei Stats ansehen“.
+
 ## Benachrichtigungen
 
 Die Glocke auf der Website läuft über [OneSignal](https://onesignal.com). Einmalig einrichten:
