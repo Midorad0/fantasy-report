@@ -423,13 +423,652 @@
  "schlagzeile": "Klatsche der Woche: Collecting Hoopers gegen LeShaqs Hodensack, 953,9 zu 705,6",
  "text": "Am engsten war es bei Oskar's Otherworldly Team gegen 13 Angry Men mit 50,8 Punkten Unterschied. 2 von 5 Matchups wären bei gleicher Spielzahl andersherum ausgegangen.",
  "hauptspiel": 4,
+ "version": 3,
+ "check": {
+  "gesamt": 31,
+  "gewonnen": 22,
+  "stufen": [
+   {
+    "name": "1 bis 2 Spiele mehr",
+    "gesamt": 8,
+    "gewonnen": 5
+   },
+   {
+    "name": "3 bis 4 Spiele mehr",
+    "gesamt": 11,
+    "gewonnen": 6
+   },
+   {
+    "name": "5 oder mehr",
+    "gesamt": 12,
+    "gewonnen": 11
+   }
+  ]
+ },
+ "trades": [
+  {
+   "datum": "2026-12-01",
+   "woche": 7,
+   "vorlaeufig": true,
+   "groesse": 122.82,
+   "seiten": [
+    {
+     "id": 2,
+     "note": 2,
+     "anteil": 0.561,
+     "bilanz": 42.06,
+     "bekommt": [
+      {
+       "name": "Dejounte Murray",
+       "vorher": 23.36,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0,
+       "moeglich": 2
+      },
+      {
+       "name": "Derrick White",
+       "vorher": 21.19,
+       "prognose": false,
+       "seit": 31.8,
+       "spiele": 2,
+       "moeglich": 2
+      },
+      {
+       "name": "Ace Bailey",
+       "vorher": 21.83,
+       "prognose": false,
+       "seit": 33.55,
+       "spiele": 2,
+       "moeglich": 2
+      },
+      {
+       "name": "Shai Gilgeous-Alexander",
+       "vorher": 33.96,
+       "prognose": false,
+       "seit": 42.7,
+       "spiele": 2,
+       "moeglich": 2
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "note": 4,
+     "anteil": 0.439,
+     "bilanz": -42.06,
+     "bekommt": [
+      {
+       "name": "Tyrese Haliburton",
+       "vorher": 34.6,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0,
+       "moeglich": 1
+      },
+      {
+       "name": "Trey Murphy III",
+       "vorher": 25.62,
+       "prognose": false,
+       "seit": 19.2,
+       "spiele": 1,
+       "moeglich": 1
+      },
+      {
+       "name": "Stephon Castle",
+       "vorher": 28.39,
+       "prognose": false,
+       "seit": 30.3,
+       "spiele": 1,
+       "moeglich": 2
+      }
+     ]
+    }
+   ],
+   "text": "Noch zu früh für ein Urteil. Bisher zählen vor allem die Leistungen vor dem Trade.",
+   "blockbuster": true
+  },
+  {
+   "datum": "2026-11-29",
+   "woche": 6,
+   "vorlaeufig": true,
+   "groesse": 66.81,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 3,
+     "anteil": 0.531,
+     "bilanz": 12.27,
+     "bekommt": [
+      {
+       "name": "Pascal Siakam",
+       "vorher": 26.56,
+       "prognose": false,
+       "seit": 38.0,
+       "spiele": 2,
+       "moeglich": 2
+      },
+      {
+       "name": "Josh Giddey",
+       "vorher": 25.86,
+       "prognose": false,
+       "seit": 24.85,
+       "spiele": 2,
+       "moeglich": 2
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 3,
+     "anteil": 0.469,
+     "bilanz": -12.27,
+     "bekommt": [
+      {
+       "name": "Alex Sarr",
+       "vorher": 21.81,
+       "prognose": false,
+       "seit": 13.07,
+       "spiele": 3,
+       "moeglich": 3
+      },
+      {
+       "name": "Zion Williamson",
+       "vorher": 30.37,
+       "prognose": false,
+       "seit": 44.7,
+       "spiele": 2,
+       "moeglich": 2
+      }
+     ]
+    }
+   ],
+   "text": "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
+  },
+  {
+   "datum": "2026-11-21",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 70.07,
+   "seiten": [
+    {
+     "id": 11,
+     "note": 2,
+     "anteil": 0.583,
+     "bilanz": 32.76,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 27.23,
+       "prognose": false,
+       "seit": 28.05,
+       "spiele": 6,
+       "moeglich": 6
+      },
+      {
+       "name": "Kyrie Irving",
+       "vorher": 28.62,
+       "prognose": false,
+       "seit": 21.88,
+       "spiele": 5,
+       "moeglich": 6
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 4,
+     "anteil": 0.417,
+     "bilanz": -32.76,
+     "bekommt": [
+      {
+       "name": "Pascal Siakam",
+       "vorher": 28.63,
+       "prognose": false,
+       "seit": 25.2,
+       "spiele": 6,
+       "moeglich": 6
+      },
+      {
+       "name": "De'Aaron Fox",
+       "vorher": 23.38,
+       "prognose": false,
+       "seit": 20.28,
+       "spiele": 5,
+       "moeglich": 7
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für Felix Curry, aber WINsanity Monkeys kann das noch drehen."
+  },
+  {
+   "datum": "2026-11-17",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 63.14,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 2,
+     "anteil": 0.561,
+     "bilanz": 32.88,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 26.82,
+       "prognose": false,
+       "seit": 28.51,
+       "spiele": 8,
+       "moeglich": 8
+      },
+      {
+       "name": "Josh Giddey",
+       "vorher": 23.05,
+       "prognose": false,
+       "seit": 30.8,
+       "spiele": 7,
+       "moeglich": 8
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 4,
+     "anteil": 0.439,
+     "bilanz": -32.88,
+     "bekommt": [
+      {
+       "name": "Miles Bridges",
+       "vorher": 26.02,
+       "prognose": false,
+       "seit": 24.42,
+       "spiele": 9,
+       "moeglich": 9
+      },
+      {
+       "name": "Wendell Carter Jr.",
+       "vorher": 25.04,
+       "prognose": false,
+       "seit": 25.76,
+       "spiele": 8,
+       "moeglich": 8
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für WINsanity Monkeys, aber 13 Angry Men kann das noch drehen."
+  },
+  {
+   "datum": "2026-11-17",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 41.51,
+   "seiten": [
+    {
+     "id": 5,
+     "note": 2,
+     "anteil": 0.575,
+     "bilanz": 24.09,
+     "bekommt": [
+      {
+       "name": "Davion Mitchell",
+       "vorher": 31.52,
+       "prognose": false,
+       "seit": 28.53,
+       "spiele": 7,
+       "moeglich": 7
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 4,
+     "anteil": 0.425,
+     "bilanz": -24.09,
+     "bekommt": [
+      {
+       "name": "Yaxel Lendeborg",
+       "vorher": 28.88,
+       "prognose": false,
+       "seit": 25.56,
+       "spiele": 7,
+       "moeglich": 7
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für Valentin's Spirited Team, aber WINsanity Monkeys kann das noch drehen."
+  },
+  {
+   "datum": "2026-11-16",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 86.09,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 3,
+     "anteil": 0.509,
+     "bilanz": 6.6,
+     "bekommt": [
+      {
+       "name": "Domantas Sabonis",
+       "vorher": 33.72,
+       "prognose": false,
+       "seit": 30.73,
+       "spiele": 9,
+       "moeglich": 9
+      },
+      {
+       "name": "James Harden",
+       "vorher": 25.82,
+       "prognose": false,
+       "seit": 29.66,
+       "spiele": 7,
+       "moeglich": 8
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "note": 3,
+     "anteil": 0.491,
+     "bilanz": -6.6,
+     "bekommt": [
+      {
+       "name": "Scottie Barnes",
+       "vorher": 33.72,
+       "prognose": false,
+       "seit": 42.13,
+       "spiele": 6,
+       "moeglich": 8
+      },
+      {
+       "name": "Paul George",
+       "vorher": 30.62,
+       "prognose": false,
+       "seit": 22.73,
+       "spiele": 7,
+       "moeglich": 9
+      }
+     ]
+    }
+   ],
+   "text": "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
+  },
+  {
+   "datum": "2026-11-11",
+   "woche": 4,
+   "vorlaeufig": false,
+   "groesse": 51.4,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 0.958,
+     "bilanz": 160.43,
+     "bekommt": [
+      {
+       "name": "Jamal Murray",
+       "vorher": 36.85,
+       "prognose": false,
+       "seit": 35.07,
+       "spiele": 10,
+       "moeglich": 11
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 6,
+     "anteil": 0.042,
+     "bilanz": -160.43,
+     "bekommt": [
+      {
+       "name": "Stephen Curry",
+       "vorher": 33.44,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0,
+       "moeglich": 9
+      }
+     ]
+    }
+   ],
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Stephen Curry stand seitdem nicht auf dem Feld."
+  },
+  {
+   "datum": "2026-10-31",
+   "woche": 2,
+   "vorlaeufig": false,
+   "groesse": 50.67,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.657,
+     "bilanz": 140.54,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 27.32,
+       "prognose": false,
+       "seit": 27.51,
+       "spiele": 16,
+       "moeglich": 16
+      },
+      {
+       "name": "Cedric Coward",
+       "vorher": 26.62,
+       "prognose": false,
+       "seit": 27.93,
+       "spiele": 18,
+       "moeglich": 18
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "note": 5,
+     "anteil": 0.343,
+     "bilanz": -140.54,
+     "bekommt": [
+      {
+       "name": "Jalen Brunson",
+       "vorher": 25.07,
+       "prognose": false,
+       "seit": 28.81,
+       "spiele": 17,
+       "moeglich": 17
+      }
+     ]
+    }
+   ],
+   "text": "Klarer Gewinner: 13 Angry Men. Für Collecting Hoopers hat sich der Deal bisher nicht gelohnt."
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 26.46,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.752,
+     "bilanz": 102.45,
+     "bekommt": [
+      {
+       "name": "Isaiah Hartenstein",
+       "vorher": 23.83,
+       "prognose": true,
+       "seit": 26.72,
+       "spiele": 21,
+       "moeglich": 21
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 6,
+     "anteil": 0.248,
+     "bilanz": -102.45,
+     "bekommt": [
+      {
+       "name": "Myles Turner",
+       "vorher": 21.53,
+       "prognose": true,
+       "seit": 21.95,
+       "spiele": 17,
+       "moeglich": 22
+      }
+     ]
+    }
+   ],
+   "text": "Das war Diebstahl bei Tageslicht. 13 Angry Men sagt danke, WINsanity Monkeys sollte die Trade-Anfragen erst mal stummschalten."
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 46.34,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 1.0,
+     "bilanz": 198.44,
+     "bekommt": [
+      {
+       "name": "Kevin Durant",
+       "vorher": 33.4,
+       "prognose": true,
+       "seit": 27.14,
+       "spiele": 21,
+       "moeglich": 21
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 6,
+     "anteil": 0.0,
+     "bilanz": -198.44,
+     "bekommt": [
+      {
+       "name": "Paolo Banchero",
+       "vorher": 31.83,
+       "prognose": true,
+       "seit": null,
+       "spiele": 0,
+       "moeglich": 19
+      }
+     ]
+    }
+   ],
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
+  }
+ ],
+ "tabelle": [
+  {
+   "id": 2,
+   "ist": 7,
+   "niederlagen": 0,
+   "soll": 5.28,
+   "glueck": 1.72,
+   "punkte": 6834.8,
+   "platz": 1
+  },
+  {
+   "id": 10,
+   "ist": 5,
+   "niederlagen": 2,
+   "soll": 6.22,
+   "glueck": -1.22,
+   "punkte": 7476.8,
+   "platz": 2
+  },
+  {
+   "id": 5,
+   "ist": 4,
+   "niederlagen": 3,
+   "soll": 4.56,
+   "glueck": -0.56,
+   "punkte": 6475.7,
+   "platz": 3
+  },
+  {
+   "id": 4,
+   "ist": 4,
+   "niederlagen": 3,
+   "soll": 4.33,
+   "glueck": -0.33,
+   "punkte": 6411.5,
+   "platz": 4
+  },
+  {
+   "id": 7,
+   "ist": 4,
+   "niederlagen": 3,
+   "soll": 2.11,
+   "glueck": 1.89,
+   "punkte": 5918.2,
+   "platz": 5
+  },
+  {
+   "id": 9,
+   "ist": 3,
+   "niederlagen": 4,
+   "soll": 3.67,
+   "glueck": -0.67,
+   "punkte": 6491.0,
+   "platz": 6
+  },
+  {
+   "id": 3,
+   "ist": 3,
+   "niederlagen": 4,
+   "soll": 2.89,
+   "glueck": 0.11,
+   "punkte": 6077.2,
+   "platz": 7
+  },
+  {
+   "id": 6,
+   "ist": 3,
+   "niederlagen": 4,
+   "soll": 2.39,
+   "glueck": 0.61,
+   "punkte": 5919.2,
+   "platz": 8
+  },
+  {
+   "id": 1,
+   "ist": 2,
+   "niederlagen": 5,
+   "soll": 1.78,
+   "glueck": 0.22,
+   "punkte": 5848.1,
+   "platz": 9
+  },
+  {
+   "id": 11,
+   "ist": 0,
+   "niederlagen": 7,
+   "soll": 1.78,
+   "glueck": -1.78,
+   "punkte": 5622.3,
+   "platz": 10
+  }
+ ],
  "power": {
   "stand": "2026-12-06",
   "liste": [
    {
     "id": 10,
-    "power": 116.7,
-    "kader": 114.5,
+    "power": 116.8,
+    "kader": 114.6,
     "form": 118.9,
     "fehlt": [],
     "stuetze": {
@@ -444,8 +1083,8 @@
    },
    {
     "id": 2,
-    "power": 112.3,
-    "kader": 103.9,
+    "power": 111.9,
+    "kader": 103.2,
     "form": 120.6,
     "fehlt": [
      "Kawhi Leonard",
@@ -453,23 +1092,23 @@
     ],
     "stuetze": {
      "name": "Victor Wembanyama",
-     "schnitt": 52.1
+     "schnitt": 50.8
     },
-    "kaderPlatz": 4,
+    "kaderPlatz": 5,
     "formPlatz": 1,
     "platz": 2,
     "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Kawhi Leonard und Dejounte Murray.",
-    "vorher": 3
+    "vorher": 4
    },
    {
     "id": 9,
-    "power": 106.9,
-    "kader": 107.6,
+    "power": 106.6,
+    "kader": 106.9,
     "form": 106.3,
     "fehlt": [],
     "stuetze": {
      "name": "Giannis Antetokounmpo",
-     "schnitt": 44.8
+     "schnitt": 42.6
     },
     "kaderPlatz": 2,
     "formPlatz": 4,
@@ -479,62 +1118,62 @@
    },
    {
     "id": 4,
-    "power": 106.3,
-    "kader": 105.9,
+    "power": 106.5,
+    "kader": 106.3,
     "form": 106.6,
     "fehlt": [
      "Evan Mobley"
     ],
     "stuetze": {
      "name": "Alperen Sengun",
-     "schnitt": 37.5
+     "schnitt": 37.6
     },
     "kaderPlatz": 3,
     "formPlatz": 3,
     "platz": 4,
     "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlt Evan Mobley.",
-    "vorher": 4
+    "vorher": 3
    },
    {
     "id": 7,
-    "power": 98.5,
-    "kader": 102.4,
+    "power": 100.2,
+    "kader": 105.9,
     "form": 94.6,
     "fehlt": [
      "LaMelo Ball"
     ],
     "stuetze": {
      "name": "Anthony Davis",
-     "schnitt": 38.7
+     "schnitt": 36.9
     },
-    "kaderPlatz": 5,
+    "kaderPlatz": 4,
     "formPlatz": 7,
     "platz": 5,
-    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt LaMelo Ball.",
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt LaMelo Ball.",
     "vorher": 5
    },
    {
     "id": 6,
-    "power": 97.2,
-    "kader": 99.5,
+    "power": 97.7,
+    "kader": 100.6,
     "form": 94.8,
     "fehlt": [
      "Lauri Markkanen"
     ],
     "stuetze": {
      "name": "Scottie Barnes",
-     "schnitt": 36.0
+     "schnitt": 36.2
     },
     "kaderPlatz": 6,
     "formPlatz": 6,
     "platz": 6,
     "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Lauri Markkanen.",
-    "vorher": 8
+    "vorher": 7
    },
    {
     "id": 5,
-    "power": 97.1,
-    "kader": 98.6,
+    "power": 97.0,
+    "kader": 98.4,
     "form": 95.6,
     "fehlt": [
      "Paolo Banchero",
@@ -553,8 +1192,8 @@
    },
    {
     "id": 3,
-    "power": 93.2,
-    "kader": 93.9,
+    "power": 93.1,
+    "kader": 93.6,
     "form": 92.5,
     "fehlt": [
      "Jalen Duren",
@@ -563,18 +1202,18 @@
     ],
     "stuetze": {
      "name": "Luka Doncic",
-     "schnitt": 45.9
+     "schnitt": 45.5
     },
     "kaderPlatz": 8,
     "formPlatz": 8,
     "platz": 8,
     "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Jalen Duren, Jaylen Brown und ein weiterer.",
-    "vorher": 7
+    "vorher": 8
    },
    {
     "id": 1,
-    "power": 88.5,
-    "kader": 88.3,
+    "power": 87.8,
+    "kader": 86.8,
     "form": 88.8,
     "fehlt": [
      "Anthony Edwards",
@@ -583,7 +1222,7 @@
     ],
     "stuetze": {
      "name": "Josh Giddey",
-     "schnitt": 29.7
+     "schnitt": 28.6
     },
     "kaderPlatz": 9,
     "formPlatz": 9,
@@ -593,8 +1232,8 @@
    },
    {
     "id": 11,
-    "power": 83.3,
-    "kader": 85.3,
+    "power": 82.5,
+    "kader": 83.8,
     "form": 81.2,
     "fehlt": [
      "Cade Cunningham",
@@ -603,13 +1242,155 @@
     ],
     "stuetze": {
      "name": "Donovan Mitchell",
-     "schnitt": 32.9
+     "schnitt": 33.0
     },
     "kaderPlatz": 10,
     "formPlatz": 10,
     "platz": 10,
     "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Cade Cunningham, Cameron Boozer und ein weiterer.",
     "vorher": 10
+   }
+  ]
+ },
+ "vorschau": {
+  "nr": 8,
+  "von": "2026-12-07",
+  "bis": "2026-12-13",
+  "duelle": [
+   {
+    "chance": 0.585,
+    "a": {
+     "id": 5,
+     "spiele": 21,
+     "punkte": 562
+    },
+    "b": {
+     "id": 1,
+     "spiele": 22,
+     "punkte": 542
+    }
+   },
+   {
+    "chance": 0.699,
+    "a": {
+     "id": 10,
+     "spiele": 24,
+     "punkte": 709
+    },
+    "b": {
+     "id": 4,
+     "spiele": 25,
+     "punkte": 660
+    }
+   },
+   {
+    "chance": 0.826,
+    "a": {
+     "id": 2,
+     "spiele": 23,
+     "punkte": 680
+    },
+    "b": {
+     "id": 7,
+     "spiele": 24,
+     "punkte": 592
+    }
+   },
+   {
+    "chance": 0.91,
+    "a": {
+     "id": 6,
+     "spiele": 25,
+     "punkte": 616
+    },
+    "b": {
+     "id": 11,
+     "spiele": 20,
+     "punkte": 490
+    }
+   },
+   {
+    "chance": 0.93,
+    "a": {
+     "id": 9,
+     "spiele": 25,
+     "punkte": 664
+    },
+    "b": {
+     "id": 3,
+     "spiele": 19,
+     "punkte": 525
+    }
+   }
+  ],
+  "bilanz": {
+   "richtig": 21,
+   "gesamt": 30
+  }
+ },
+ "playoffs_chancen": {
+  "plaetze": 6,
+  "restwochen": 12,
+  "liste": [
+   {
+    "id": 2,
+    "playoffs": 0.9938,
+    "titel": 0.2624,
+    "vorher": 0.976
+   },
+   {
+    "id": 10,
+    "playoffs": 0.9936,
+    "titel": 0.3936,
+    "vorher": 0.9868
+   },
+   {
+    "id": 4,
+    "playoffs": 0.874,
+    "titel": 0.1062,
+    "vorher": 0.8994
+   },
+   {
+    "id": 9,
+    "playoffs": 0.8278,
+    "titel": 0.1144,
+    "vorher": 0.8892
+   },
+   {
+    "id": 7,
+    "playoffs": 0.6512,
+    "titel": 0.0484,
+    "vorher": 0.5422
+   },
+   {
+    "id": 5,
+    "playoffs": 0.6334,
+    "titel": 0.0312,
+    "vorher": 0.7072
+   },
+   {
+    "id": 6,
+    "playoffs": 0.534,
+    "titel": 0.0252,
+    "vorher": 0.3736
+   },
+   {
+    "id": 3,
+    "playoffs": 0.3362,
+    "titel": 0.0136,
+    "vorher": 0.4198
+   },
+   {
+    "id": 1,
+    "playoffs": 0.1346,
+    "titel": 0.0046,
+    "vorher": 0.1978
+   },
+   {
+    "id": 11,
+    "playoffs": 0.0214,
+    "titel": 0.0004,
+    "vorher": 0.008
    }
   ]
  }

@@ -409,13 +409,261 @@
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen 13 Angry Men, 1.189,5 zu 874,1",
  "text": "Am engsten war es bei Collecting Hoopers gegen Julius verfickter burger mit 60,8 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Valentin's Spirited Team gewonnen.",
  "hauptspiel": 4,
+ "version": 3,
+ "check": {
+  "gesamt": 15,
+  "gewonnen": 11,
+  "stufen": [
+   {
+    "name": "1 bis 2 Spiele mehr",
+    "gesamt": 4,
+    "gewonnen": 3
+   },
+   {
+    "name": "3 bis 4 Spiele mehr",
+    "gesamt": 8,
+    "gewonnen": 5
+   },
+   {
+    "name": "5 oder mehr",
+    "gesamt": 3,
+    "gewonnen": 3
+   }
+  ]
+ },
+ "trades": [
+  {
+   "datum": "2026-10-31",
+   "woche": 2,
+   "vorlaeufig": true,
+   "groesse": 50.52,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.653,
+     "bilanz": 47.03,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 27.32,
+       "prognose": false,
+       "seit": 24.46,
+       "spiele": 5,
+       "moeglich": 5
+      },
+      {
+       "name": "Cedric Coward",
+       "vorher": 26.62,
+       "prognose": false,
+       "seit": 26.3,
+       "spiele": 3,
+       "moeglich": 3
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "note": 5,
+     "anteil": 0.347,
+     "bilanz": -47.03,
+     "bekommt": [
+      {
+       "name": "Jalen Brunson",
+       "vorher": 25.07,
+       "prognose": false,
+       "seit": 30.83,
+       "spiele": 3,
+       "moeglich": 3
+      }
+     ]
+    }
+   ],
+   "text": "Klarer Gewinner: 13 Angry Men. Für Collecting Hoopers hat sich der Deal bisher nicht gelohnt.",
+   "blockbuster": true
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 26.37,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.752,
+     "bilanz": 37.45,
+     "bekommt": [
+      {
+       "name": "Isaiah Hartenstein",
+       "vorher": 23.83,
+       "prognose": true,
+       "seit": 26.05,
+       "spiele": 8,
+       "moeglich": 8
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 6,
+     "anteil": 0.248,
+     "bilanz": -37.45,
+     "bekommt": [
+      {
+       "name": "Myles Turner",
+       "vorher": 21.53,
+       "prognose": true,
+       "seit": 20.73,
+       "spiele": 8,
+       "moeglich": 8
+      }
+     ]
+    }
+   ],
+   "text": "Das war Diebstahl bei Tageslicht. 13 Angry Men sagt danke, WINsanity Monkeys sollte die Trade-Anfragen erst mal stummschalten."
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 46.24,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 0.837,
+     "bilanz": 79.7,
+     "bekommt": [
+      {
+       "name": "Kevin Durant",
+       "vorher": 33.4,
+       "prognose": true,
+       "seit": 27.85,
+       "spiele": 8,
+       "moeglich": 8
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 6,
+     "anteil": 0.163,
+     "bilanz": -79.7,
+     "bekommt": [
+      {
+       "name": "Paolo Banchero",
+       "vorher": 31.83,
+       "prognose": true,
+       "seit": null,
+       "spiele": 0,
+       "moeglich": 7
+      }
+     ]
+    }
+   ],
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
+  }
+ ],
+ "tabelle": [
+  {
+   "id": 10,
+   "ist": 3,
+   "niederlagen": 0,
+   "soll": 2.78,
+   "glueck": 0.22,
+   "punkte": 3291.2,
+   "platz": 1
+  },
+  {
+   "id": 5,
+   "ist": 3,
+   "niederlagen": 0,
+   "soll": 2.56,
+   "glueck": 0.44,
+   "punkte": 2942.7,
+   "platz": 2
+  },
+  {
+   "id": 2,
+   "ist": 3,
+   "niederlagen": 0,
+   "soll": 2.0,
+   "glueck": 1.0,
+   "punkte": 2815.3,
+   "platz": 3
+  },
+  {
+   "id": 3,
+   "ist": 2,
+   "niederlagen": 1,
+   "soll": 2.0,
+   "glueck": 0.0,
+   "punkte": 2877.9,
+   "platz": 4
+  },
+  {
+   "id": 4,
+   "ist": 1,
+   "niederlagen": 2,
+   "soll": 1.44,
+   "glueck": -0.44,
+   "punkte": 2699.9,
+   "platz": 5
+  },
+  {
+   "id": 1,
+   "ist": 1,
+   "niederlagen": 2,
+   "soll": 0.89,
+   "glueck": 0.11,
+   "punkte": 2588.0,
+   "platz": 6
+  },
+  {
+   "id": 6,
+   "ist": 1,
+   "niederlagen": 2,
+   "soll": 0.89,
+   "glueck": 0.11,
+   "punkte": 2586.7,
+   "platz": 7
+  },
+  {
+   "id": 7,
+   "ist": 1,
+   "niederlagen": 2,
+   "soll": 0.67,
+   "glueck": 0.33,
+   "punkte": 2518.6,
+   "platz": 8
+  },
+  {
+   "id": 9,
+   "ist": 0,
+   "niederlagen": 3,
+   "soll": 0.67,
+   "glueck": -0.67,
+   "punkte": 2552.5,
+   "platz": 9
+  },
+  {
+   "id": 11,
+   "ist": 0,
+   "niederlagen": 3,
+   "soll": 1.11,
+   "glueck": -1.11,
+   "punkte": 2540.3,
+   "platz": 10
+  }
+ ],
  "power": {
   "stand": "2026-11-08",
   "liste": [
    {
     "id": 10,
-    "power": 118.1,
-    "kader": 114.5,
+    "power": 118.3,
+    "kader": 115.0,
     "form": 121.6,
     "fehlt": [],
     "stuetze": {
@@ -430,8 +678,8 @@
    },
    {
     "id": 5,
-    "power": 106.9,
-    "kader": 107.8,
+    "power": 106.4,
+    "kader": 106.8,
     "form": 106.0,
     "fehlt": [
      "Paolo Banchero"
@@ -449,7 +697,7 @@
    {
     "id": 2,
     "power": 101.9,
-    "kader": 102.0,
+    "kader": 101.9,
     "form": 101.9,
     "fehlt": [
      "Tyrese Haliburton",
@@ -457,9 +705,9 @@
     ],
     "stuetze": {
      "name": "Victor Wembanyama",
-     "schnitt": 49.4
+     "schnitt": 47.4
     },
-    "kaderPlatz": 5,
+    "kaderPlatz": 4,
     "formPlatz": 4,
     "platz": 3,
     "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
@@ -467,26 +715,62 @@
    },
    {
     "id": 4,
-    "power": 101.0,
-    "kader": 102.1,
+    "power": 101.3,
+    "kader": 102.8,
     "form": 99.9,
     "fehlt": [
      "Ja Morant"
     ],
     "stuetze": {
      "name": "Shai Gilgeous-Alexander",
-     "schnitt": 38.2
+     "schnitt": 37.7
     },
-    "kaderPlatz": 4,
+    "kaderPlatz": 3,
     "formPlatz": 5,
     "platz": 4,
     "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück. Es fehlt Ja Morant.",
     "vorher": 5
    },
    {
+    "id": 3,
+    "power": 98.4,
+    "kader": 93.3,
+    "form": 103.5,
+    "fehlt": [
+     "Jalen Duren"
+    ],
+    "stuetze": {
+     "name": "Luka Doncic",
+     "schnitt": 48.7
+    },
+    "kaderPlatz": 8,
+    "formPlatz": 3,
+    "platz": 5,
+    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Jalen Duren.",
+    "vorher": 3
+   },
+   {
+    "id": 11,
+    "power": 97.1,
+    "kader": 101.7,
+    "form": 92.6,
+    "fehlt": [
+     "Tobias Harris"
+    ],
+    "stuetze": {
+     "name": "Cade Cunningham",
+     "schnitt": 37.1
+    },
+    "kaderPlatz": 5,
+    "formPlatz": 9,
+    "platz": 6,
+    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Tobias Harris.",
+    "vorher": 8
+   },
+   {
     "id": 1,
-    "power": 97.7,
-    "kader": 100.1,
+    "power": 97.0,
+    "kader": 98.8,
     "form": 95.2,
     "fehlt": [
      "Anthony Edwards",
@@ -494,54 +778,18 @@
     ],
     "stuetze": {
      "name": "Jamal Murray",
-     "schnitt": 33.4
+     "schnitt": 34.6
     },
     "kaderPlatz": 6,
     "formPlatz": 6,
-    "platz": 5,
+    "platz": 7,
     "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Anthony Edwards und Chet Holmgren.",
     "vorher": 10
    },
    {
-    "id": 3,
-    "power": 97.7,
-    "kader": 91.8,
-    "form": 103.5,
-    "fehlt": [
-     "Jalen Duren"
-    ],
-    "stuetze": {
-     "name": "Luka Doncic",
-     "schnitt": 49.4
-    },
-    "kaderPlatz": 9,
-    "formPlatz": 3,
-    "platz": 6,
-    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlt Jalen Duren.",
-    "vorher": 3
-   },
-   {
-    "id": 11,
-    "power": 97.6,
-    "kader": 102.6,
-    "form": 92.6,
-    "fehlt": [
-     "Tobias Harris"
-    ],
-    "stuetze": {
-     "name": "Cade Cunningham",
-     "schnitt": 37.0
-    },
-    "kaderPlatz": 3,
-    "formPlatz": 9,
-    "platz": 7,
-    "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt Tobias Harris.",
-    "vorher": 7
-   },
-   {
     "id": 6,
-    "power": 94.6,
-    "kader": 95.3,
+    "power": 95.9,
+    "kader": 97.9,
     "form": 93.9,
     "fehlt": [],
     "stuetze": {
@@ -549,44 +797,184 @@
      "schnitt": 38.8
     },
     "kaderPlatz": 7,
-    "formPlatz": 8,
+    "formPlatz": 7,
     "platz": 8,
     "urteil": "Im Moment etwas unter dem Schnitt der Liga.",
-    "vorher": 8
+    "vorher": 6
    },
    {
     "id": 9,
-    "power": 93.2,
-    "kader": 92.5,
+    "power": 93.1,
+    "kader": 92.2,
     "form": 93.9,
     "fehlt": [],
     "stuetze": {
      "name": "Giannis Antetokounmpo",
-     "schnitt": 44.2
+     "schnitt": 40.9
     },
-    "kaderPlatz": 8,
-    "formPlatz": 7,
+    "kaderPlatz": 9,
+    "formPlatz": 8,
     "platz": 9,
-    "urteil": "Im Moment etwas unter dem Schnitt der Liga.",
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten.",
     "vorher": 9
    },
    {
     "id": 7,
-    "power": 91.4,
-    "kader": 91.3,
+    "power": 90.6,
+    "kader": 89.5,
     "form": 91.6,
-    "fehlt": [
-     "Kristaps Porzingis"
-    ],
+    "fehlt": [],
     "stuetze": {
      "name": "Jalen Johnson",
-     "schnitt": 37.6
+     "schnitt": 36.9
     },
     "kaderPlatz": 10,
     "formPlatz": 10,
     "platz": 10,
-    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlt Kristaps Porzingis.",
-    "vorher": 6
+    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten.",
+    "vorher": 7
+   }
+  ]
+ },
+ "vorschau": {
+  "nr": 4,
+  "von": "2026-11-09",
+  "bis": "2026-11-15",
+  "duelle": [
+   {
+    "chance": 0.545,
+    "a": {
+     "id": 9,
+     "spiele": 37,
+     "punkte": 959
+    },
+    "b": {
+     "id": 1,
+     "spiele": 36,
+     "punkte": 942
+    }
+   },
+   {
+    "chance": 0.566,
+    "a": {
+     "id": 2,
+     "spiele": 36,
+     "punkte": 1009
+    },
+    "b": {
+     "id": 11,
+     "spiele": 41,
+     "punkte": 983
+    }
+   },
+   {
+    "chance": 0.729,
+    "a": {
+     "id": 4,
+     "spiele": 40,
+     "punkte": 1046
+    },
+    "b": {
+     "id": 6,
+     "spiele": 36,
+     "punkte": 951
+    }
+   },
+   {
+    "chance": 0.754,
+    "a": {
+     "id": 3,
+     "spiele": 36,
+     "punkte": 996
+    },
+    "b": {
+     "id": 7,
+     "spiele": 30,
+     "punkte": 890
+    }
+   },
+   {
+    "chance": 0.87,
+    "a": {
+     "id": 10,
+     "spiele": 42,
+     "punkte": 1200
+    },
+    "b": {
+     "id": 5,
+     "spiele": 38,
+     "punkte": 1025
+    }
+   }
+  ],
+  "bilanz": {
+   "richtig": 9,
+   "gesamt": 10
+  }
+ },
+ "playoffs_chancen": {
+  "plaetze": 6,
+  "restwochen": 16,
+  "liste": [
+   {
+    "id": 10,
+    "playoffs": 0.9912,
+    "titel": 0.5334,
+    "vorher": 0.984
+   },
+   {
+    "id": 5,
+    "playoffs": 0.9074,
+    "titel": 0.1528,
+    "vorher": 0.8402
+   },
+   {
+    "id": 2,
+    "playoffs": 0.7974,
+    "titel": 0.0778,
+    "vorher": 0.7476
+   },
+   {
+    "id": 3,
+    "playoffs": 0.659,
+    "titel": 0.0402,
+    "vorher": 0.7672
+   },
+   {
+    "id": 4,
+    "playoffs": 0.655,
+    "titel": 0.07,
+    "vorher": 0.5206
+   },
+   {
+    "id": 1,
+    "playoffs": 0.5106,
+    "titel": 0.0374,
+    "vorher": 0.282
+   },
+   {
+    "id": 6,
+    "playoffs": 0.4546,
+    "titel": 0.033,
+    "vorher": 0.6178
+   },
+   {
+    "id": 11,
+    "playoffs": 0.4464,
+    "titel": 0.0272,
+    "vorher": 0.4044
+   },
+   {
+    "id": 7,
+    "playoffs": 0.3098,
+    "titel": 0.0124,
+    "vorher": 0.4884
+   },
+   {
+    "id": 9,
+    "playoffs": 0.2686,
+    "titel": 0.0158,
+    "vorher": 0.3478
    }
   ]
  }
