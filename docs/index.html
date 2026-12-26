@@ -1127,18 +1127,52 @@ function intro(w) {
 }
 
 /* ---- Glocke: Bescheid geben, wenn ein neuer Report da ist. OneSignal wird erst geladen, wenn jemand sie einschaltet. */
+const pushOrdner = new URL('push/', location.origin + location.pathname).pathname, pushSkript = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
 let sdk;
 const onesignal = () => sdk ??= new Promise((ok, nein) => {
-  const ordner = new URL('push/', location.origin + location.pathname).pathname;
   (window.OneSignalDeferred ??= []).push(O => O.init({
-    appId: I.push, serviceWorkerPath: ordner.slice(1) + 'OneSignalSDKWorker.js', serviceWorkerParam: {scope: ordner},
-    welcomeNotification: {title: 'Die Glocke ist an', message: 'Ab jetzt bekommst du Bescheid, sobald der neue Report da ist.'},
+    appId: I.push, serviceWorkerPath: pushOrdner.slice(1) + 'OneSignalSDKWorker.js', serviceWorkerParam: {scope: pushOrdner},
+    welcomeNotification: {disable: true},
   }).then(() => ok(O), nein));
   const s = document.createElement('script');
-  s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-  s.onerror = () => nein(Error('nicht geladen'));
+  s.src = pushSkript;
+  s.onerror = () => nein(Error('Skript nicht geladen'));
   document.head.append(s);
-}).catch(f => { sdk = undefined; throw f; });
+  setTimeout(() => nein(Error('Start dauert zu lange')), 25000);
+});
+async function glockeAn() {
+  const O = await onesignal(), abo = O.User.PushSubscription;
+  await abo.optIn();
+  // Eigentlich meldet OneSignal das Gerät schon beim Start an. Hat das nicht geklappt, folgt hier der zweite Versuch.
+  if (!abo.id && !await O.Notifications.requestPermission()) throw Error('Anmeldung abgelehnt');
+  for (let i = 0; i < 30 && !(abo.optedIn && abo.id); i++) await new Promise(r => setTimeout(r, 500));
+  if (!abo.optedIn || !abo.id) throw Error('kein Abo erhalten');
+  const seite = location.origin + location.pathname, worker = await navigator.serviceWorker.getRegistration(pushOrdner);
+  worker?.showNotification('Die Glocke ist an', {body: 'Ab jetzt bekommst du Bescheid, sobald der neue Report da ist.', icon: seite + 'icons/icon-192.png', badge: seite + 'icons/badge-96.png', data: {launchURL: seite + '?_osp=do_not_open'}}).catch(() => {});
+}
+// Sucht nach einem Fehler die wirkliche Ursache, damit die Seite einen brauchbaren Tipp geben kann
+async function glockeFehler(fehler) {
+  const einstellungen = `https://api.onesignal.com/sync/${I.push}/web`, da = u => fetch(u, {mode: 'no-cors', cache: 'no-store'}).then(() => true, () => false);
+  const mit = (text, code) => `${text} (Fehler: ${code})`;
+  if (!navigator.onLine) return 'Du bist gerade offline. Versuch es noch einmal, sobald du wieder Internet hast.';
+  if ((await Promise.all([da(pushSkript), da(einstellungen)])).includes(false)) return mit(/Firefox/.test(navigator.userAgent)
+    ? 'Firefox blockiert OneSignal, den Dienst hinter den Nachrichten. Meist ist das sein eigener Schutz vor Aktivitätenverfolgung, auch ohne Werbeblocker. Klick links neben der Adresse auf das Schild und schalte den Schutz für diese Seite aus. In einem privaten Fenster geht es nicht.'
+    : 'Etwas blockiert OneSignal, den Dienst hinter den Nachrichten. Das kann ein Werbeblocker sein, aber auch der Browser selbst, ein VPN oder das WLAN. Gib diese Seite dort frei oder probier es in Chrome.', 'blockiert');
+  try {
+    const worker = await navigator.serviceWorker.getRegistration(pushOrdner) ?? await navigator.serviceWorker.register(`${pushOrdner}OneSignalSDKWorker.js?appId=${I.push}`, {scope: pushOrdner});
+    for (let i = 0; i < 20 && !worker.active; i++) await new Promise(r => setTimeout(r, 250));
+    if (!await worker.pushManager.getSubscription()) {
+      const schluessel = (await (await fetch(einstellungen)).json()).config.vapid_public_key;
+      await (await worker.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: schluessel})).unsubscribe();
+    }
+  } catch (f) {
+    if (f.name === 'AbortError') return mit(navigator.brave
+      ? 'In Brave sind Push-Nachrichten oft ausgeschaltet. Öffne brave://settings/privacy, erlaube dort Google-Dienste für Push-Nachrichten und starte Brave neu.'
+      : 'Dein Browser erreicht seinen Push-Dienst nicht. Das liegt meist an einem VPN, einer Firewall oder dem WLAN. Probier es in einem anderen Netz oder in einem anderen Browser.', 'Push-Dienst');
+    fehler = f;
+  }
+  return mit('Das hat nicht geklappt. Tippe noch einmal auf die Glocke.', String(fehler?.message ?? fehler).slice(0, 140));
+}
 function glocke() {
   const G = $('glocke'), kann = 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator;
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1147,30 +1181,39 @@ function glocke() {
   if (G.hidden) return;
   const sage = t => { $('glockeText').textContent = t; $('glockeText').hidden = !t; };
   const stelle = an => { G.setAttribute('aria-pressed', an); G.setAttribute('aria-label', an ? 'Benachrichtigungen ausschalten' : 'Bei neuem Report benachrichtigen'); speicher.setze('glocke', an ? 'an' : 'aus'); };
-  const an = () => G.getAttribute('aria-pressed') === 'true';
-  stelle(kann && Notification.permission === 'granted' && speicher.lies('glocke') === 'an');
+  const an = () => G.getAttribute('aria-pressed') === 'true', erlaubt = kann && Notification.permission === 'granted';
+  const nochmal = erlaubt && speicher.lies('glocke') === 'nochmal';
+  let kaputt = false;
+  stelle(erlaubt && speicher.lies('glocke') === 'an');
   if (an()) onesignal().catch(() => {});  // hält das Abo frisch
-  G.onclick = async () => {
-    if (!kann) return sage('Auf dem iPhone geht das nur in der App: Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach die App öffnen und dort auf die Glocke tippen.');
+  const schalte = async (vonSelbst = false) => {
     G.disabled = true;
+    const war = an();
     try {
-      if (an()) {
+      if (war) {
         await (await onesignal()).User.PushSubscription.optOut();
         stelle(false);
         return sage('Benachrichtigungen sind aus.');
       }
       if (await Notification.requestPermission() !== 'granted') return sage('Dein Browser blockiert Benachrichtigungen für diese Seite. In den Einstellungen des Browsers kannst du sie wieder erlauben.');
       sage('Einen Moment …');
-      const abo = (await onesignal()).User.PushSubscription;
-      await abo.optIn();
-      for (let i = 0; i < 40 && !(abo.optedIn && abo.id); i++) await new Promise(r => setTimeout(r, 500));
-      if (!abo.optedIn || !abo.id) throw Error('kein Abo');
+      await glockeAn();
       stelle(true);
       sage('Eingeschaltet. Du bekommst Bescheid, sobald der nächste Report da ist.');
-    } catch {
-      sage('Das hat nicht geklappt. Falls du einen Werbeblocker hast, schalte ihn für diese Seite aus und tippe noch einmal auf die Glocke.');
+    } catch (f) {
+      kaputt = true;
+      sage(await glockeFehler(f));
+      // Wird die Seite danach neu geladen, etwa weil jemand sie in Firefox freigibt, geht es einmal von selbst weiter.
+      if (!war && !vonSelbst) speicher.setze('glocke', 'nochmal');
     } finally { G.disabled = false; }
   };
+  G.onclick = () => {
+    if (!kann) return sage('Auf dem iPhone geht das nur in der App: Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach die App öffnen und dort auf die Glocke tippen.');
+    if (!kaputt) return schalte();
+    if (!an()) speicher.setze('glocke', 'nochmal');  // OneSignal startet pro Seitenaufruf nur einmal, also neu laden
+    location.reload();
+  };
+  if (nochmal) schalte(true);
 }
 
 (async () => {
