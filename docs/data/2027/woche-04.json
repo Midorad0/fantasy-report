@@ -423,7 +423,7 @@
  "schlagzeile": "Nur 4,5 Punkte zwischen Valentin's Spirited Team und WINsanity Monkeys",
  "text": "Am Ende steht es 1.068,0 zu 1.063,5. Am deutlichsten wurde es bei David's Loser trupp gegen 13 Angry Men mit 148,6 Punkten Unterschied. Bei gleicher Spielzahl hätte Julius verfickter burger gegen Fabian's Fantastic Team gewonnen.",
  "hauptspiel": 0,
- "version": 3,
+ "version": 4,
  "check": {
   "gesamt": 19,
   "gewonnen": 12,
@@ -455,8 +455,8 @@
     {
      "id": 10,
      "note": 2,
-     "anteil": 0.608,
-     "bilanz": 34.58,
+     "anteil": 0.614,
+     "bilanz": 33.04,
      "bekommt": [
       {
        "name": "Jamal Murray",
@@ -471,8 +471,8 @@
     {
      "id": 1,
      "note": 4,
-     "anteil": 0.392,
-     "bilanz": -34.58,
+     "anteil": 0.386,
+     "bilanz": -33.04,
      "bekommt": [
       {
        "name": "Stephen Curry",
@@ -497,8 +497,8 @@
     {
      "id": 1,
      "note": 2,
-     "anteil": 0.611,
-     "bilanz": 44.35,
+     "anteil": 0.544,
+     "bilanz": 15.73,
      "bekommt": [
       {
        "name": "Julius Randle",
@@ -521,8 +521,8 @@
     {
      "id": 2,
      "note": 4,
-     "anteil": 0.389,
-     "bilanz": -44.35,
+     "anteil": 0.456,
+     "bilanz": -15.73,
      "bekommt": [
       {
        "name": "Jalen Brunson",
@@ -546,8 +546,8 @@
     {
      "id": 1,
      "note": 1,
-     "anteil": 0.884,
-     "bilanz": 76.05,
+     "anteil": 0.94,
+     "bilanz": 95.8,
      "bekommt": [
       {
        "name": "Isaiah Hartenstein",
@@ -562,8 +562,8 @@
     {
      "id": 10,
      "note": 6,
-     "anteil": 0.116,
-     "bilanz": -76.05,
+     "anteil": 0.06,
+     "bilanz": -95.8,
      "bekommt": [
       {
        "name": "Myles Turner",
@@ -588,7 +588,7 @@
      "id": 10,
      "note": 1,
      "anteil": 1.0,
-     "bilanz": 123.5,
+     "bilanz": 105.44,
      "bekommt": [
       {
        "name": "Kevin Durant",
@@ -604,7 +604,7 @@
      "id": 5,
      "note": 6,
      "anteil": 0.0,
-     "bilanz": -123.5,
+     "bilanz": -105.44,
      "bekommt": [
       {
        "name": "Paolo Banchero",
@@ -617,7 +617,7 @@
      ]
     }
    ],
-   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero war seitdem in keinem einzigen Spiel dabei."
   }
  ],
  "tabelle": [

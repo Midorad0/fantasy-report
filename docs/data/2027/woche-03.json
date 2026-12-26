@@ -409,7 +409,7 @@
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen 13 Angry Men, 1.189,5 zu 874,1",
  "text": "Am engsten war es bei Collecting Hoopers gegen Julius verfickter burger mit 60,8 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Valentin's Spirited Team gewonnen.",
  "hauptspiel": 4,
- "version": 3,
+ "version": 4,
  "check": {
   "gesamt": 15,
   "gewonnen": 11,
@@ -440,9 +440,9 @@
    "seiten": [
     {
      "id": 1,
-     "note": 1,
-     "anteil": 0.653,
-     "bilanz": 47.03,
+     "note": 2,
+     "anteil": 0.575,
+     "bilanz": 16.87,
      "bekommt": [
       {
        "name": "Julius Randle",
@@ -464,9 +464,9 @@
     },
     {
      "id": 2,
-     "note": 5,
-     "anteil": 0.347,
-     "bilanz": -47.03,
+     "note": 4,
+     "anteil": 0.425,
+     "bilanz": -16.87,
      "bekommt": [
       {
        "name": "Jalen Brunson",
@@ -479,7 +479,7 @@
      ]
     }
    ],
-   "text": "Klarer Gewinner: 13 Angry Men. Für Collecting Hoopers hat sich der Deal bisher nicht gelohnt.",
+   "text": "Leichter Vorteil für 13 Angry Men, aber Collecting Hoopers kann das noch drehen.",
    "blockbuster": true
   },
   {
@@ -491,8 +491,8 @@
     {
      "id": 1,
      "note": 1,
-     "anteil": 0.752,
-     "bilanz": 37.45,
+     "anteil": 0.803,
+     "bilanz": 42.6,
      "bekommt": [
       {
        "name": "Isaiah Hartenstein",
@@ -507,8 +507,8 @@
     {
      "id": 10,
      "note": 6,
-     "anteil": 0.248,
-     "bilanz": -37.45,
+     "anteil": 0.197,
+     "bilanz": -42.6,
      "bekommt": [
       {
        "name": "Myles Turner",
@@ -532,8 +532,8 @@
     {
      "id": 10,
      "note": 1,
-     "anteil": 0.837,
-     "bilanz": 79.7,
+     "anteil": 1.0,
+     "bilanz": 70.9,
      "bekommt": [
       {
        "name": "Kevin Durant",
@@ -548,8 +548,8 @@
     {
      "id": 5,
      "note": 6,
-     "anteil": 0.163,
-     "bilanz": -79.7,
+     "anteil": 0.0,
+     "bilanz": -70.9,
      "bekommt": [
       {
        "name": "Paolo Banchero",
@@ -562,7 +562,7 @@
      ]
     }
    ],
-   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero war seitdem in keinem einzigen Spiel dabei."
   }
  ],
  "tabelle": [

@@ -423,7 +423,7 @@
  "schlagzeile": "Zweitstärkstes Team der Woche und trotzdem verloren: LeShaqs Hodensack",
  "text": "Einzig Valentin's Spirited Team war noch stärker, und genau das war der Gegner. Am deutlichsten wurde es bei Collecting Hoopers gegen 13 Angry Men mit 169,2 Punkten Unterschied. Bei gleicher Spielzahl hätte LeShaqs Hodensack gegen Valentin's Spirited Team gewonnen.",
  "hauptspiel": 0,
- "version": 3,
+ "version": 4,
  "check": {
   "gesamt": 5,
   "gewonnen": 3,
@@ -456,7 +456,7 @@
      "id": 1,
      "note": 1,
      "anteil": 1.0,
-     "bilanz": 22.87,
+     "bilanz": 20.97,
      "bekommt": [
       {
        "name": "Isaiah Hartenstein",
@@ -472,7 +472,7 @@
      "id": 10,
      "note": 6,
      "anteil": 0.0,
-     "bilanz": -22.87,
+     "bilanz": -20.97,
      "bekommt": [
       {
        "name": "Myles Turner",
@@ -497,7 +497,7 @@
      "id": 10,
      "note": 2,
      "anteil": 0.554,
-     "bilanz": 13.18,
+     "bilanz": 11.72,
      "bekommt": [
       {
        "name": "Kevin Durant",
@@ -513,7 +513,7 @@
      "id": 5,
      "note": 4,
      "anteil": 0.446,
-     "bilanz": -13.18,
+     "bilanz": -11.72,
      "bekommt": [
       {
        "name": "Paolo Banchero",

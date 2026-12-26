@@ -423,7 +423,7 @@
  "schlagzeile": "Klatsche der Woche: Collecting Hoopers gegen LeShaqs Hodensack, 953,9 zu 705,6",
  "text": "Am engsten war es bei Oskar's Otherworldly Team gegen 13 Angry Men mit 50,8 Punkten Unterschied. 2 von 5 Matchups wären bei gleicher Spielzahl andersherum ausgegangen.",
  "hauptspiel": 4,
- "version": 3,
+ "version": 4,
  "check": {
   "gesamt": 31,
   "gewonnen": 22,
@@ -455,8 +455,8 @@
     {
      "id": 2,
      "note": 2,
-     "anteil": 0.561,
-     "bilanz": 42.06,
+     "anteil": 0.577,
+     "bilanz": 47.1,
      "bekommt": [
       {
        "name": "Dejounte Murray",
@@ -495,8 +495,8 @@
     {
      "id": 4,
      "note": 4,
-     "anteil": 0.439,
-     "bilanz": -42.06,
+     "anteil": 0.423,
+     "bilanz": -47.1,
      "bekommt": [
       {
        "name": "Tyrese Haliburton",
@@ -537,8 +537,8 @@
     {
      "id": 1,
      "note": 3,
-     "anteil": 0.531,
-     "bilanz": 12.27,
+     "anteil": 0.522,
+     "bilanz": 7.99,
      "bekommt": [
       {
        "name": "Pascal Siakam",
@@ -561,8 +561,8 @@
     {
      "id": 10,
      "note": 3,
-     "anteil": 0.469,
-     "bilanz": -12.27,
+     "anteil": 0.478,
+     "bilanz": -7.99,
      "bekommt": [
       {
        "name": "Alex Sarr",
@@ -594,8 +594,8 @@
     {
      "id": 11,
      "note": 2,
-     "anteil": 0.583,
-     "bilanz": 32.76,
+     "anteil": 0.609,
+     "bilanz": 25.1,
      "bekommt": [
       {
        "name": "Julius Randle",
@@ -618,8 +618,8 @@
     {
      "id": 10,
      "note": 4,
-     "anteil": 0.417,
-     "bilanz": -32.76,
+     "anteil": 0.391,
+     "bilanz": -25.1,
      "bekommt": [
       {
        "name": "Pascal Siakam",
@@ -651,8 +651,8 @@
     {
      "id": 10,
      "note": 2,
-     "anteil": 0.561,
-     "bilanz": 32.88,
+     "anteil": 0.605,
+     "bilanz": 55.59,
      "bekommt": [
       {
        "name": "Julius Randle",
@@ -675,8 +675,8 @@
     {
      "id": 1,
      "note": 4,
-     "anteil": 0.439,
-     "bilanz": -32.88,
+     "anteil": 0.395,
+     "bilanz": -55.59,
      "bekommt": [
       {
        "name": "Miles Bridges",
@@ -708,8 +708,8 @@
     {
      "id": 5,
      "note": 2,
-     "anteil": 0.575,
-     "bilanz": 24.09,
+     "anteil": 0.591,
+     "bilanz": 20.8,
      "bekommt": [
       {
        "name": "Davion Mitchell",
@@ -724,8 +724,8 @@
     {
      "id": 10,
      "note": 4,
-     "anteil": 0.425,
-     "bilanz": -24.09,
+     "anteil": 0.409,
+     "bilanz": -20.8,
      "bekommt": [
       {
        "name": "Yaxel Lendeborg",
@@ -749,8 +749,8 @@
     {
      "id": 10,
      "note": 3,
-     "anteil": 0.509,
-     "bilanz": 6.6,
+     "anteil": 0.522,
+     "bilanz": 15.62,
      "bekommt": [
       {
        "name": "Domantas Sabonis",
@@ -773,8 +773,8 @@
     {
      "id": 6,
      "note": 3,
-     "anteil": 0.491,
-     "bilanz": -6.6,
+     "anteil": 0.478,
+     "bilanz": -15.62,
      "bekommt": [
       {
        "name": "Scottie Barnes",
@@ -806,8 +806,8 @@
     {
      "id": 10,
      "note": 1,
-     "anteil": 0.958,
-     "bilanz": 160.43,
+     "anteil": 1.0,
+     "bilanz": 161.77,
      "bekommt": [
       {
        "name": "Jamal Murray",
@@ -822,8 +822,8 @@
     {
      "id": 1,
      "note": 6,
-     "anteil": 0.042,
-     "bilanz": -160.43,
+     "anteil": 0.0,
+     "bilanz": -161.77,
      "bekommt": [
       {
        "name": "Stephen Curry",
@@ -836,7 +836,7 @@
      ]
     }
    ],
-   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Stephen Curry stand seitdem nicht auf dem Feld."
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Stephen Curry war seitdem in keinem einzigen Spiel dabei."
   },
   {
    "datum": "2026-10-31",
@@ -846,9 +846,9 @@
    "seiten": [
     {
      "id": 1,
-     "note": 1,
-     "anteil": 0.657,
-     "bilanz": 140.54,
+     "note": 2,
+     "anteil": 0.641,
+     "bilanz": 131.92,
      "bekommt": [
       {
        "name": "Julius Randle",
@@ -871,8 +871,8 @@
     {
      "id": 2,
      "note": 5,
-     "anteil": 0.343,
-     "bilanz": -140.54,
+     "anteil": 0.359,
+     "bilanz": -131.92,
      "bekommt": [
       {
        "name": "Jalen Brunson",
@@ -885,7 +885,7 @@
      ]
     }
    ],
-   "text": "Klarer Gewinner: 13 Angry Men. Für Collecting Hoopers hat sich der Deal bisher nicht gelohnt."
+   "text": "Vorteil 13 Angry Men. Collecting Hoopers braucht von den neuen Spielern deutlich mehr."
   },
   {
    "datum": "2026-10-23",
@@ -896,8 +896,8 @@
     {
      "id": 1,
      "note": 1,
-     "anteil": 0.752,
-     "bilanz": 102.45,
+     "anteil": 0.76,
+     "bilanz": 112.53,
      "bekommt": [
       {
        "name": "Isaiah Hartenstein",
@@ -912,8 +912,8 @@
     {
      "id": 10,
      "note": 6,
-     "anteil": 0.248,
-     "bilanz": -102.45,
+     "anteil": 0.24,
+     "bilanz": -112.53,
      "bekommt": [
       {
        "name": "Myles Turner",
@@ -938,7 +938,7 @@
      "id": 10,
      "note": 1,
      "anteil": 1.0,
-     "bilanz": 198.44,
+     "bilanz": 173.15,
      "bekommt": [
       {
        "name": "Kevin Durant",
@@ -954,7 +954,7 @@
      "id": 5,
      "note": 6,
      "anteil": 0.0,
-     "bilanz": -198.44,
+     "bilanz": -173.15,
      "bekommt": [
       {
        "name": "Paolo Banchero",
@@ -967,7 +967,7 @@
      ]
     }
    ],
-   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero war seitdem in keinem einzigen Spiel dabei."
   }
  ],
  "tabelle": [
