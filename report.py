@@ -54,7 +54,7 @@ GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
 
 # Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
 NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
-VERSION = 5  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
+VERSION = 6  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
 
 VORLAUF = 5  # Bis zu so vielen möglichen Spielen hilft der Schnitt von vor dem Trade aus
 ERSATZ = 0.85  # Vergleichswert: dieser Anteil vom Schnitt der zehn besten freien Spieler

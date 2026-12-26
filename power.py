@@ -217,7 +217,7 @@ def urteil(z, n):
     elif z["platz"] == 1:
         satz = f"Die Nummer 1, vor allem dank {'des Kaders' if k < f else 'der Ergebnisse'}."
     elif k - g >= 3 and z["gesund"] - z["kader"] >= 4:
-        satz = f"Gesund wäre das der Kader auf Platz {g}, im Moment bremsen die Ausfälle."
+        satz = f"Gesund wäre dieser Kader {'einer der besten' if g <= oben else 'deutlich stärker'}, im Moment bremsen die Ausfälle."
     elif k <= oben and f <= oben:
         satz = "Stark besetzt, und die Ergebnisse stimmen auch."
     elif k > unten and f > unten:
