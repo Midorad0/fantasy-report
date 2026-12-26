@@ -56,6 +56,15 @@ section>.innen{padding-block:52px}
 .wahl button{width:44px;display:grid;place-items:center;padding:0}
 .wahl button:disabled{opacity:.35;cursor:default}
 .wahl select{padding:0 14px}
+#glocke{margin-left:auto;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--ball);color:var(--dunkel);font:700 16px Sofia,sans-serif;cursor:pointer}
+#glocke[hidden]{display:none}
+#glocke svg{width:20px;height:20px;flex:none}
+#glocke[aria-pressed=true]{padding:0;border:2px solid #fff;background:transparent;color:var(--ball)}
+#glocke[aria-pressed=true] span{display:none}
+#glocke[aria-pressed=true] svg path:first-child{fill:currentColor}
+#glocke:disabled{opacity:.6;cursor:default}
+#glockeText{margin-top:12px;max-width:62ch;font-size:16px}
+@media(max-width:375px){.leiste{column-gap:8px}.marke1{gap:7px}.leiste strong{font-size:17px}#glocke{font-size:15px;gap:6px;padding:0 12px 0 9px}}
 .wahl option{color:#121b3f;background:#fff}
 h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wrap:break-word}
 #text{font-size:clamp(17px,2.2vw,20px);max-width:60ch;margin-top:14px}
@@ -85,12 +94,14 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
 <header id="kopf"><div class="innen">
   <div class="leiste">
     <div class="marke1"><svg viewBox="50 42 412 420" aria-hidden="true"><path d="M98 214 170 414 256 268 342 414 414 214" fill="none" stroke="#121b3f" stroke-width="86" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 214 170 414 256 268 342 414 414 214" fill="none" stroke="#ff9cc4" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(256 152) scale(0.96)"><circle r="100" fill="#ffd02e"/><g fill="none" stroke="#121b3f" stroke-width="11"><path d="M0-100V100M-100 0H100M-70-71Q-20 0-70 71M70-71Q20 0 70 71"/></g><circle r="100" fill="none" stroke="#121b3f" stroke-width="15"/></g></svg><strong id="liga">Weekly Report</strong></div>
+    <button id="glocke" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span>Benachrichtigen</span></button>
     <div class="wahl">
       <button id="zurueck" aria-label="Vorherige Woche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 5 9l7 7"/></svg></button>
       <select id="woche" aria-label="Woche wählen"></select>
       <button id="weiter" aria-label="Nächste Woche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 2 7 7-7 7"/></svg></button>
     </div>
   </div>
+  <p id="glockeText" role="status" hidden></p>
 </div></header>
 <nav id="reiter" aria-label="Bereiche"><div class="innen">
   <a data-b="woche" href="#">Woche</a><a data-b="ranking" href="#">Ranking</a><a data-b="trades" href="#">Trades</a><a data-b="teams" href="#">Teams</a><a data-b="saison" href="#">Saison</a>
@@ -553,6 +564,7 @@ footer details p{max-width:62ch;margin-top:6px}
 
 
 <footer><div class="innen"><p id="stand"></p><p style="margin-top:6px">Jede Woche zeigt nur, was am Ende dieser Woche bekannt war, auch bei Noten, Rankings und Chancen.</p>
+  <p id="pushHinweis" style="margin-top:6px" hidden>Für Benachrichtigungen nutzt die Seite den Dienst OneSignal. Er wird erst geladen, wenn du die Glocke einschaltest.</p>
   <details id="alsApp"><summary>Als App aufs Handy</summary>
     <p><b>iPhone:</b> Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
     <p><b>Android:</b> Seite in Chrome öffnen, im Drei-Punkte-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen.</p>
@@ -974,12 +986,64 @@ async function wechsle() {
   zuletzt = bereich;
 }
 
+/* ---- Glocke: Bescheid geben, wenn ein neuer Report da ist. OneSignal wird erst geladen, wenn jemand sie einschaltet. */
+const merke = {
+  lies() { try { return localStorage.getItem('glocke'); } catch { return null; } },
+  setze(x) { try { localStorage.setItem('glocke', x); } catch { /* ohne Speicher geht es auch */ } },
+};
+let sdk;
+const onesignal = () => sdk ??= new Promise((ok, nein) => {
+  const ordner = new URL('push/', location.origin + location.pathname).pathname;
+  (window.OneSignalDeferred ??= []).push(O => O.init({
+    appId: I.push, serviceWorkerPath: ordner.slice(1) + 'OneSignalSDKWorker.js', serviceWorkerParam: {scope: ordner},
+    welcomeNotification: {title: 'Die Glocke ist an', message: 'Ab jetzt bekommst du Bescheid, sobald der neue Report da ist.'},
+  }).then(() => ok(O), nein));
+  const s = document.createElement('script');
+  s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  s.onerror = () => nein(Error('nicht geladen'));
+  document.head.append(s);
+}).catch(f => { sdk = undefined; throw f; });
+function glocke() {
+  const G = $('glocke'), kann = 'Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator;
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  G.hidden = !I.push || !(kann || iphone);
+  $('pushHinweis').hidden = G.hidden;
+  if (G.hidden) return;
+  const sage = t => { $('glockeText').textContent = t; $('glockeText').hidden = !t; };
+  const stelle = an => { G.setAttribute('aria-pressed', an); G.setAttribute('aria-label', an ? 'Benachrichtigungen ausschalten' : 'Bei neuem Report benachrichtigen'); merke.setze(an ? 'an' : 'aus'); };
+  const an = () => G.getAttribute('aria-pressed') === 'true';
+  stelle(kann && Notification.permission === 'granted' && merke.lies() === 'an');
+  if (an()) onesignal().catch(() => {});  // hält das Abo frisch
+  G.onclick = async () => {
+    if (!kann) return sage('Auf dem iPhone geht das nur in der App: Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach die App öffnen und dort auf die Glocke tippen.');
+    G.disabled = true;
+    try {
+      if (an()) {
+        await (await onesignal()).User.PushSubscription.optOut();
+        stelle(false);
+        return sage('Benachrichtigungen sind aus.');
+      }
+      if (await Notification.requestPermission() !== 'granted') return sage('Dein Browser blockiert Benachrichtigungen für diese Seite. In den Einstellungen des Browsers kannst du sie wieder erlauben.');
+      sage('Einen Moment …');
+      const abo = (await onesignal()).User.PushSubscription;
+      await abo.optIn();
+      for (let i = 0; i < 40 && !(abo.optedIn && abo.id); i++) await new Promise(r => setTimeout(r, 500));
+      if (!abo.optedIn || !abo.id) throw Error('kein Abo');
+      stelle(true);
+      sage('Eingeschaltet. Du bekommst Bescheid, sobald der nächste Report da ist.');
+    } catch {
+      sage('Das hat nicht geklappt. Falls du einen Werbeblocker hast, schalte ihn für diese Seite aus und tippe noch einmal auf die Glocke.');
+    } finally { G.disabled = false; }
+  };
+}
+
 (async () => {
   try {
     I = await laden('data/index.json');
     $('liga').textContent = I.liga;
     $('beispiel').hidden = !I.beispiel;
     $('stand').textContent = 'Stand: ' + new Date(I.stand).toLocaleString('de-DE', {dateStyle: 'long', timeStyle: 'short'}) + ' Uhr. Daten von ESPN Fantasy.';
+    glocke();
     if (!I.wochen.length) {
       $('schlagzeile').textContent = 'Noch ist keine Woche fertig';
       $('text').textContent = 'Der erste Report erscheint, sobald das erste Matchup vorbei ist.';

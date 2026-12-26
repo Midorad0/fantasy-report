@@ -34,6 +34,7 @@ from espn_api.requests.espn_requests import (
 
 import ausblick
 import extras
+import melden
 import postseason
 import power
 
@@ -1047,6 +1048,7 @@ def main(beispiel=False):
         "wochen": [{"nr": w["nr"], "von": w["von"], "bis": w["bis"],
                     **({"runde": w["post"]["runde"]} if w["playoffs"] else {})} for w in wochen],
         "tradeFehler": trade_fehler,
+        "push": melden.app_id(),  # öffentlich, die Website braucht sie für die Glocke
     })
     bericht = f"Fertig: {len(wochen)} Wochen ({len(neu)} neu berechnet), {len(wochen[-1]['trades']) if wochen else 0} Trades."
     print(bericht)

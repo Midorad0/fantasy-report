@@ -30,6 +30,17 @@ Jede Woche wird so gerechnet, als wäre es der Montag danach, und bleibt dann so
 
 Auch die Tipps der Vorschau bleiben so, wie sie zuerst online standen, selbst wenn sich die Formel später ändert.
 
+## Benachrichtigungen
+
+Die Glocke auf der Website läuft über [OneSignal](https://onesignal.com). Einmalig einrichten:
+
+1. Konto anlegen, neue App erstellen, Plattform **Web**, Einbindung **Custom Code**.
+2. Site Name: `Weekly Report`, Site URL: die Adresse ohne Unterordner, also `https://<name>.github.io`. Code und Datei aus dem nächsten Schritt sind schon eingebaut.
+3. Unter Settings > API keys and IDs die App ID kopieren und einen Schlüssel anlegen (Allowlist leer lassen).
+4. Beides hier als Secrets speichern: `ONESIGNAL_APP_ID` und `ONESIGNAL_KEY`.
+
+Beim nächsten Lauf erscheint die Glocke. Eine Testnachricht verschickt der Weekly Report unter Actions mit dem Haken „Testnachricht“. Ohne die beiden Secrets bleibt alles aus.
+
 ## Wann der Report kommt
 
 ESPN schließt die Woche in der Nacht zum Montag ab, gegen 9:30 Uhr deutscher Zeit. Der Report startet montags um 12:17 Uhr und noch einmal um 15:47 Uhr, falls beim ersten Mal etwas hakt. Dienstags um 12:17 Uhr holt er Stat-Korrekturen nach. GitHub startet geplante Läufe manchmal mit Verspätung.
@@ -44,6 +55,7 @@ Welche Tage zu welcher Woche gehören, kommt von ESPN. Woche 18 (All-Star-Pause)
 - `extras.py` enthält Karussell, Spielplan-Tausch, Traumteam, Aufstellungs-Check, Draft-Rückblick, Conference-Duell und Rekordbuch.
 - `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
 - `postseason.py` kennt Runden, Freilose und Consolation Ladder. Sobald ESPN die Playoffs startet, schaltet die Website von selbst in den Postseason-Look.
+- `melden.py` verschickt die Push-Nachricht, sobald ein neuer Report online ist.
 - `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
 - `tests/test_ganze_saison.py` spielt damit jeden Montag und Dienstag der Saison durch, samt Playoffs und Sommerpause.
 - `tests/generalprobe.py` rechnet mit den echten Daten den nächsten Montag durch, ohne die Website zu ändern (unter Actions: „Generalprobe“).

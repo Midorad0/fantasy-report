@@ -15,6 +15,10 @@ on:
         description: "Alle Wochen neu berechnen"
         type: boolean
         default: false
+      testnachricht:
+        description: "Testnachricht an alle mit eingeschalteter Glocke"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,6 +52,7 @@ jobs:
           SWID: ${{ secrets.SWID }}
           SEASON: ${{ vars.SEASON }}
           ALLES_NEU: ${{ inputs.alles_neu && '1' || '' }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
 
       - name: Ergebnisse im Repo speichern
         run: |
@@ -65,3 +70,11 @@ jobs:
       - name: Website veröffentlichen
         id: seite
         uses: actions/deploy-pages@v5
+
+      # Erst wenn die Website steht. Klappt das Verschicken nicht, bleibt der Report trotzdem online.
+      - name: Bescheid geben
+        run: python melden.py ${{ inputs.testnachricht && '--test' || '' }}
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_KEY: ${{ secrets.ONESIGNAL_KEY }}
+          SEITE: ${{ steps.seite.outputs.page_url }}
