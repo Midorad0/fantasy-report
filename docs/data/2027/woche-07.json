@@ -423,7 +423,7 @@
  "schlagzeile": "Klatsche der Woche: Collecting Hoopers gegen LeShaqs Hodensack, 953,9 zu 705,6",
  "text": "Am engsten war es bei Oskar's Otherworldly Team gegen 13 Angry Men mit 50,8 Punkten Unterschied. 2 von 5 Matchups wären bei gleicher Spielzahl andersherum ausgegangen.",
  "hauptspiel": 4,
- "version": 4,
+ "version": 5,
  "check": {
   "gesamt": 31,
   "gewonnen": 22,
@@ -1067,15 +1067,19 @@
   "liste": [
    {
     "id": 10,
-    "power": 116.8,
-    "kader": 114.6,
-    "form": 118.9,
+    "power": 114.9,
+    "spaeter": 113.7,
+    "kader": 111.9,
+    "gesund": 101.3,
+    "form": 117.9,
     "fehlt": [],
+    "umbau": 2,
     "stuetze": {
      "name": "Jayson Tatum",
      "schnitt": 35.7
     },
     "kaderPlatz": 1,
+    "gesundPlatz": 2,
     "formPlatz": 2,
     "platz": 1,
     "urteil": "Die Nummer 1, vor allem dank des Kaders.",
@@ -1083,128 +1087,200 @@
    },
    {
     "id": 2,
-    "power": 111.9,
-    "kader": 103.2,
-    "form": 120.6,
+    "power": 111.5,
+    "spaeter": 114.6,
+    "kader": 103.6,
+    "gesund": 105.2,
+    "form": 119.3,
     "fehlt": [
-     "Kawhi Leonard",
-     "Dejounte Murray"
+     {
+      "name": "Kawhi Leonard",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Dejounte Murray",
+      "zurueck": null,
+      "seit": "2026-12-01"
+     }
     ],
+    "umbau": 4,
     "stuetze": {
      "name": "Victor Wembanyama",
      "schnitt": 50.8
     },
     "kaderPlatz": 5,
+    "gesundPlatz": 1,
     "formPlatz": 1,
     "platz": 2,
-    "urteil": "Zuletzt lief es besser, als der Kader erwarten lässt. Es fehlen Kawhi Leonard und Dejounte Murray.",
-    "vorher": 4
-   },
-   {
-    "id": 9,
-    "power": 106.6,
-    "kader": 106.9,
-    "form": 106.3,
-    "fehlt": [],
-    "stuetze": {
-     "name": "Giannis Antetokounmpo",
-     "schnitt": 42.6
-    },
-    "kaderPlatz": 2,
-    "formPlatz": 4,
-    "platz": 3,
-    "urteil": "Gut dabei, zur Spitze fehlt noch ein Stück.",
-    "vorher": 2
+    "urteil": "Frisch umgebaut: 4 neue Spieler per Trade in den letzten zwei Wochen, alte Ergebnisse sagen deshalb weniger aus. Es fehlt Kawhi Leonard. Dejounte Murray kam erst am 1. Dezember und fehlt noch.",
+    "vorher": 3
    },
    {
     "id": 4,
-    "power": 106.5,
-    "kader": 106.3,
-    "form": 106.6,
+    "power": 106.2,
+    "spaeter": 106.4,
+    "kader": 104.4,
+    "gesund": 100.7,
+    "form": 107.9,
     "fehlt": [
-     "Evan Mobley"
+     {
+      "name": "Evan Mobley",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 3,
     "stuetze": {
      "name": "Alperen Sengun",
      "schnitt": 37.6
     },
-    "kaderPlatz": 3,
+    "kaderPlatz": 4,
+    "gesundPlatz": 4,
     "formPlatz": 3,
+    "platz": 3,
+    "urteil": "Gehört zur Verfolgergruppe, zur Spitze fehlt noch ein Stück. Es fehlt Evan Mobley.",
+    "vorher": 4
+   },
+   {
+    "id": 9,
+    "power": 105.7,
+    "spaeter": 99.3,
+    "kader": 105.2,
+    "gesund": 97.1,
+    "form": 106.3,
+    "fehlt": [],
+    "umbau": 0,
+    "stuetze": {
+     "name": "Giannis Antetokounmpo",
+     "schnitt": 42.6
+    },
+    "kaderPlatz": 3,
+    "gesundPlatz": 10,
+    "formPlatz": 4,
     "platz": 4,
-    "urteil": "Stark besetzt, und die Ergebnisse stimmen auch. Es fehlt Evan Mobley.",
-    "vorher": 3
+    "urteil": "Gehört zur Verfolgergruppe, zur Spitze fehlt noch ein Stück.",
+    "vorher": 2
    },
    {
     "id": 7,
-    "power": 100.2,
-    "kader": 105.9,
+    "power": 99.9,
+    "spaeter": 93.4,
+    "kader": 105.2,
+    "gesund": 99.4,
     "form": 94.6,
     "fehlt": [
-     "LaMelo Ball"
+     {
+      "name": "LaMelo Ball",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 0,
     "stuetze": {
      "name": "Anthony Davis",
      "schnitt": 36.9
     },
-    "kaderPlatz": 4,
+    "kaderPlatz": 2,
+    "gesundPlatz": 6,
     "formPlatz": 7,
     "platz": 5,
     "urteil": "Der Kader kann mehr, als die letzten Wochen zeigen. Es fehlt LaMelo Ball.",
-    "vorher": 5
+    "vorher": 6
    },
    {
     "id": 6,
-    "power": 97.7,
-    "kader": 100.6,
+    "power": 98.0,
+    "spaeter": 95.8,
+    "kader": 101.2,
+    "gesund": 101.2,
     "form": 94.8,
     "fehlt": [
-     "Lauri Markkanen"
+     {
+      "name": "Lauri Markkanen",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 0,
     "stuetze": {
      "name": "Scottie Barnes",
      "schnitt": 36.2
     },
     "kaderPlatz": 6,
+    "gesundPlatz": 3,
     "formPlatz": 6,
     "platz": 6,
-    "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlt Lauri Markkanen.",
+    "urteil": "Solides Mittelfeld. Es fehlt Lauri Markkanen.",
     "vorher": 7
    },
    {
     "id": 5,
-    "power": 97.0,
-    "kader": 98.4,
+    "power": 96.5,
+    "spaeter": 99.3,
+    "kader": 97.5,
+    "gesund": 98.9,
     "form": 95.6,
     "fehlt": [
-     "Paolo Banchero",
-     "Caleb Wilson",
-     "Damian Lillard"
+     {
+      "name": "Paolo Banchero",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Caleb Wilson",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Damian Lillard",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 0,
     "stuetze": {
      "name": "Nikola Jokic",
      "schnitt": 49.1
     },
     "kaderPlatz": 7,
+    "gesundPlatz": 7,
     "formPlatz": 5,
     "platz": 7,
     "urteil": "Im Moment etwas unter dem Schnitt der Liga. Es fehlen Paolo Banchero, Caleb Wilson und ein weiterer.",
-    "vorher": 6
+    "vorher": 5
    },
    {
     "id": 3,
-    "power": 93.1,
-    "kader": 93.6,
+    "power": 93.8,
+    "spaeter": 97.3,
+    "kader": 95.1,
+    "gesund": 98.5,
     "form": 92.5,
     "fehlt": [
-     "Jalen Duren",
-     "Jaylen Brown",
-     "Zach LaVine"
+     {
+      "name": "Jalen Duren",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Jaylen Brown",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Zach LaVine",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 0,
     "stuetze": {
      "name": "Luka Doncic",
      "schnitt": 45.5
     },
     "kaderPlatz": 8,
+    "gesundPlatz": 8,
     "formPlatz": 8,
     "platz": 8,
     "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Jalen Duren, Jaylen Brown und ein weiterer.",
@@ -1212,39 +1288,71 @@
    },
    {
     "id": 1,
-    "power": 87.8,
-    "kader": 86.8,
-    "form": 88.8,
+    "power": 89.7,
+    "spaeter": 92.8,
+    "kader": 88.9,
+    "gesund": 100.1,
+    "form": 90.5,
     "fehlt": [
-     "Anthony Edwards",
-     "Stephen Curry",
-     "Chet Holmgren"
+     {
+      "name": "Anthony Edwards",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Stephen Curry",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Chet Holmgren",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 2,
     "stuetze": {
      "name": "Josh Giddey",
      "schnitt": 28.6
     },
     "kaderPlatz": 9,
+    "gesundPlatz": 5,
     "formPlatz": 9,
     "platz": 9,
-    "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Anthony Edwards, Stephen Curry und ein weiterer.",
+    "urteil": "Gesund wäre das der Kader auf Platz 5, im Moment bremsen die Ausfälle. Es fehlen Anthony Edwards, Stephen Curry und ein weiterer.",
     "vorher": 9
    },
    {
     "id": 11,
-    "power": 82.5,
-    "kader": 83.8,
-    "form": 81.2,
+    "power": 84.2,
+    "spaeter": 87.8,
+    "kader": 86.9,
+    "gesund": 97.6,
+    "form": 81.5,
     "fehlt": [
-     "Cade Cunningham",
-     "Cameron Boozer",
-     "RJ Barrett"
+     {
+      "name": "Cade Cunningham",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "Cameron Boozer",
+      "zurueck": null,
+      "seit": null
+     },
+     {
+      "name": "RJ Barrett",
+      "zurueck": null,
+      "seit": null
+     }
     ],
+    "umbau": 0,
     "stuetze": {
      "name": "Donovan Mitchell",
      "schnitt": 33.0
     },
     "kaderPlatz": 10,
+    "gesundPlatz": 9,
     "formPlatz": 10,
     "platz": 10,
     "urteil": "Kader und Ergebnisse gehören gerade beide zu den schwächsten. Es fehlen Cade Cunningham, Cameron Boozer und ein weiterer.",
@@ -1258,73 +1366,73 @@
   "bis": "2026-12-13",
   "duelle": [
    {
-    "chance": 0.585,
+    "chance": 0.53,
     "a": {
      "id": 5,
-     "spiele": 21,
-     "punkte": 562
-    },
-    "b": {
-     "id": 1,
-     "spiele": 22,
-     "punkte": 542
-    }
-   },
-   {
-    "chance": 0.699,
-    "a": {
-     "id": 10,
-     "spiele": 24,
-     "punkte": 709
-    },
-    "b": {
-     "id": 4,
-     "spiele": 25,
-     "punkte": 660
-    }
-   },
-   {
-    "chance": 0.826,
-    "a": {
-     "id": 2,
-     "spiele": 23,
-     "punkte": 680
-    },
-    "b": {
-     "id": 7,
-     "spiele": 24,
-     "punkte": 592
-    }
-   },
-   {
-    "chance": 0.91,
-    "a": {
-     "id": 6,
-     "spiele": 25,
-     "punkte": 616
-    },
-    "b": {
-     "id": 11,
-     "spiele": 20,
-     "punkte": 490
-    }
-   },
-   {
-    "chance": 0.93,
-    "a": {
-     "id": 9,
-     "spiele": 25,
+     "spiele": 26,
      "punkte": 664
     },
     "b": {
+     "id": 1,
+     "spiele": 28,
+     "punkte": 655
+    }
+   },
+   {
+    "chance": 0.666,
+    "a": {
+     "id": 10,
+     "spiele": 30,
+     "punkte": 829
+    },
+    "b": {
+     "id": 4,
+     "spiele": 31,
+     "punkte": 781
+    }
+   },
+   {
+    "chance": 0.833,
+    "a": {
+     "id": 2,
+     "spiele": 30,
+     "punkte": 810
+    },
+    "b": {
+     "id": 7,
+     "spiele": 30,
+     "punkte": 702
+    }
+   },
+   {
+    "chance": 0.883,
+    "a": {
+     "id": 6,
+     "spiele": 31,
+     "punkte": 726
+    },
+    "b": {
+     "id": 11,
+     "spiele": 26,
+     "punkte": 594
+    }
+   },
+   {
+    "chance": 0.905,
+    "a": {
+     "id": 9,
+     "spiele": 31,
+     "punkte": 781
+    },
+    "b": {
      "id": 3,
-     "spiele": 19,
-     "punkte": 525
+     "spiele": 25,
+     "punkte": 634
     }
    }
   ],
   "bilanz": {
-   "richtig": 21,
+   "richtig": 20,
    "gesamt": 30
   }
  },
@@ -1334,64 +1442,702 @@
   "liste": [
    {
     "id": 2,
-    "playoffs": 0.9938,
-    "titel": 0.2624,
-    "vorher": 0.976
+    "playoffs": 0.9956,
+    "titel": 0.3664,
+    "vorher": 0.9766
    },
    {
     "id": 10,
-    "playoffs": 0.9936,
-    "titel": 0.3936,
-    "vorher": 0.9868
+    "playoffs": 0.9858,
+    "titel": 0.3254,
+    "vorher": 0.9742
    },
    {
     "id": 4,
-    "playoffs": 0.874,
-    "titel": 0.1062,
-    "vorher": 0.8994
-   },
-   {
-    "id": 9,
-    "playoffs": 0.8278,
-    "titel": 0.1144,
-    "vorher": 0.8892
-   },
-   {
-    "id": 7,
-    "playoffs": 0.6512,
-    "titel": 0.0484,
-    "vorher": 0.5422
+    "playoffs": 0.882,
+    "titel": 0.1232,
+    "vorher": 0.8202
    },
    {
     "id": 5,
-    "playoffs": 0.6334,
-    "titel": 0.0312,
-    "vorher": 0.7072
+    "playoffs": 0.7162,
+    "titel": 0.053,
+    "vorher": 0.7532
    },
    {
-    "id": 6,
-    "playoffs": 0.534,
-    "titel": 0.0252,
-    "vorher": 0.3736
+    "id": 9,
+    "playoffs": 0.6914,
+    "titel": 0.0462,
+    "vorher": 0.7926
    },
    {
     "id": 3,
-    "playoffs": 0.3362,
-    "titel": 0.0136,
-    "vorher": 0.4198
+    "playoffs": 0.4886,
+    "titel": 0.0324,
+    "vorher": 0.4268
+   },
+   {
+    "id": 6,
+    "playoffs": 0.4794,
+    "titel": 0.0232,
+    "vorher": 0.3804
+   },
+   {
+    "id": 7,
+    "playoffs": 0.472,
+    "titel": 0.0166,
+    "vorher": 0.534
    },
    {
     "id": 1,
-    "playoffs": 0.1346,
-    "titel": 0.0046,
-    "vorher": 0.1978
+    "playoffs": 0.244,
+    "titel": 0.0112,
+    "vorher": 0.3044
    },
    {
     "id": 11,
-    "playoffs": 0.0214,
-    "titel": 0.0004,
-    "vorher": 0.008
+    "playoffs": 0.045,
+    "titel": 0.0024,
+    "vorher": 0.0376
    }
   ]
- }
+ },
+ "karussell": {
+  "spieler": [
+   {
+    "name": "Julius Randle",
+    "trades": 3,
+    "stationen": [
+     {
+      "team": 2,
+      "seit": null,
+      "spiele": 5,
+      "schnitt": 27.3
+     },
+     {
+      "team": 1,
+      "seit": "2026-10-31",
+      "spiele": 8,
+      "schnitt": 26.5
+     },
+     {
+      "team": 10,
+      "seit": "2026-11-17",
+      "spiele": 2,
+      "schnitt": 29.9
+     },
+     {
+      "team": 11,
+      "seit": "2026-11-21",
+      "spiele": 6,
+      "schnitt": 28.1
+     }
+    ],
+    "nochDa": true
+   },
+   {
+    "name": "Josh Giddey",
+    "trades": 2,
+    "stationen": [
+     {
+      "team": 1,
+      "seit": null,
+      "spiele": 13,
+      "schnitt": 23.0
+     },
+     {
+      "team": 10,
+      "seit": "2026-11-17",
+      "spiele": 5,
+      "schnitt": 33.2
+     },
+     {
+      "team": 1,
+      "seit": "2026-11-29",
+      "spiele": 2,
+      "schnitt": 24.9
+     }
+    ],
+    "nochDa": true
+   },
+   {
+    "name": "Pascal Siakam",
+    "trades": 2,
+    "stationen": [
+     {
+      "team": 11,
+      "seit": null,
+      "spiele": 15,
+      "schnitt": 28.6
+     },
+     {
+      "team": 10,
+      "seit": "2026-11-21",
+      "spiele": 4,
+      "schnitt": 18.8
+     },
+     {
+      "team": 1,
+      "seit": "2026-11-29",
+      "spiele": 2,
+      "schnitt": 38.0
+     }
+    ],
+    "nochDa": true
+   }
+  ],
+  "teams": [
+   {
+    "id": 10,
+    "trades": 8
+   },
+   {
+    "id": 1,
+    "trades": 5
+   },
+   {
+    "id": 5,
+    "trades": 2
+   },
+   {
+    "id": 2,
+    "trades": 2
+   },
+   {
+    "id": 6,
+    "trades": 1
+   },
+   {
+    "id": 11,
+    "trades": 1
+   },
+   {
+    "id": 4,
+    "trades": 1
+   }
+  ],
+  "gesamt": 10
+ },
+ "traumteam": {
+  "traum": [
+   {
+    "pos": "PG",
+    "name": "Luka Doncic",
+    "team": 3,
+    "spiele": 3,
+    "punkte": 134.6,
+    "schnitt": 44.9
+   },
+   {
+    "pos": "SG",
+    "name": "Darryn Peterson",
+    "team": 2,
+    "spiele": 3,
+    "punkte": 109.6,
+    "schnitt": 36.5
+   },
+   {
+    "pos": "SF",
+    "name": "Cooper Flagg",
+    "team": 7,
+    "spiele": 3,
+    "punkte": 142.4,
+    "schnitt": 47.5
+   },
+   {
+    "pos": "PF",
+    "name": "Anthony Davis",
+    "team": 7,
+    "spiele": 3,
+    "punkte": 138.5,
+    "schnitt": 46.2
+   },
+   {
+    "pos": "C",
+    "name": "Nikola Jokic",
+    "team": 5,
+    "spiele": 3,
+    "punkte": 152.3,
+    "schnitt": 50.8
+   }
+  ],
+  "gurken": [
+   {
+    "pos": "PG",
+    "name": "Ayo Dosunmu",
+    "team": 4,
+    "spiele": 3,
+    "punkte": 20.1,
+    "schnitt": 6.7
+   },
+   {
+    "pos": "SG",
+    "name": "Brayden Burries",
+    "team": 5,
+    "spiele": 3,
+    "punkte": 45.9,
+    "schnitt": 15.3
+   },
+   {
+    "pos": "SF",
+    "name": "Tari Eason",
+    "team": 9,
+    "spiele": 3,
+    "punkte": 56.2,
+    "schnitt": 18.7
+   },
+   {
+    "pos": "PF",
+    "name": "Alex Sarr",
+    "team": 10,
+    "spiele": 3,
+    "punkte": 39.2,
+    "schnitt": 13.1
+   },
+   {
+    "pos": "C",
+    "name": "Jusuf Nurkic",
+    "team": 1,
+    "spiele": 3,
+    "punkte": 60.3,
+    "schnitt": 20.1
+   }
+  ]
+ },
+ "draft": {
+  "gut": [
+   {
+    "pick": 3,
+    "runde": 1,
+    "team": 2,
+    "name": "Victor Wembanyama",
+    "punkte": 1177.6,
+    "spiele": 22,
+    "rang": 1,
+    "mehr": 473.3
+   },
+   {
+    "pick": 35,
+    "runde": 4,
+    "team": 7,
+    "name": "Anthony Davis",
+    "punkte": 758.9,
+    "spiele": 20,
+    "rang": 9,
+    "mehr": 307.9
+   },
+   {
+    "pick": 98,
+    "runde": 10,
+    "team": 2,
+    "name": "Jaden McDaniels",
+    "punkte": 688.9,
+    "spiele": 23,
+    "rang": 19,
+    "mehr": 307.7
+   },
+   {
+    "pick": 75,
+    "runde": 8,
+    "team": 7,
+    "name": "Donovan Clingan",
+    "punkte": 717.6,
+    "spiele": 23,
+    "rang": 14,
+    "mehr": 306.6
+   },
+   {
+    "pick": 24,
+    "runde": 3,
+    "team": 9,
+    "name": "Karl-Anthony Towns",
+    "punkte": 812.3,
+    "spiele": 21,
+    "rang": 7,
+    "mehr": 304.5
+   }
+  ],
+  "flop": [
+   {
+    "pick": 8,
+    "runde": 1,
+    "team": 1,
+    "name": "Anthony Edwards",
+    "punkte": 145.8,
+    "spiele": 4,
+    "rang": 120,
+    "mehr": -616.2
+   },
+   {
+    "pick": 23,
+    "runde": 3,
+    "team": 2,
+    "name": "Kawhi Leonard",
+    "punkte": 58.5,
+    "spiele": 2,
+    "rang": 125,
+    "mehr": -527.6
+   },
+   {
+    "pick": 33,
+    "runde": 4,
+    "team": 1,
+    "name": "Kon Knueppel",
+    "punkte": 0,
+    "spiele": 1,
+    "rang": 128,
+    "mehr": -473.9
+   },
+   {
+    "pick": 25,
+    "runde": 3,
+    "team": 3,
+    "name": "Jalen Duren",
+    "punkte": 52.0,
+    "spiele": 2,
+    "rang": 126,
+    "mehr": -464.8
+   },
+   {
+    "pick": 49,
+    "runde": 5,
+    "team": 10,
+    "name": "Paolo Banchero",
+    "punkte": 73.6,
+    "spiele": 2,
+    "rang": 123,
+    "mehr": -433.3
+   }
+  ],
+  "teams": [
+   {
+    "id": 4,
+    "mehr": 927.8
+   },
+   {
+    "id": 5,
+    "mehr": 649.2
+   },
+   {
+    "id": 2,
+    "mehr": 387.2
+   },
+   {
+    "id": 9,
+    "mehr": 330.8
+   },
+   {
+    "id": 7,
+    "mehr": 275.3
+   },
+   {
+    "id": 10,
+    "mehr": 113.8
+   },
+   {
+    "id": 11,
+    "mehr": -152.5
+   },
+   {
+    "id": 6,
+    "mehr": -336.5
+   },
+   {
+    "id": 3,
+    "mehr": -449.6
+   },
+   {
+    "id": 1,
+    "mehr": -1560.4
+   }
+  ]
+ },
+ "tausch": [
+  {
+   "id": 2,
+   "echt": 7.0,
+   "best": 6.0,
+   "bestPlan": 6,
+   "schlecht": 4.0,
+   "schlechtPlan": 5
+  },
+  {
+   "id": 10,
+   "echt": 5.0,
+   "best": 7.0,
+   "bestPlan": 4,
+   "schlecht": 4.0,
+   "schlechtPlan": 5
+  },
+  {
+   "id": 4,
+   "echt": 4.0,
+   "best": 7.0,
+   "bestPlan": 6,
+   "schlecht": 3.0,
+   "schlechtPlan": 1
+  },
+  {
+   "id": 5,
+   "echt": 4.0,
+   "best": 5.0,
+   "bestPlan": 1,
+   "schlecht": 4.0,
+   "schlechtPlan": 2
+  },
+  {
+   "id": 7,
+   "echt": 4.0,
+   "best": 4.0,
+   "bestPlan": 2,
+   "schlecht": 0.0,
+   "schlechtPlan": 5
+  },
+  {
+   "id": 3,
+   "echt": 3.0,
+   "best": 5.0,
+   "bestPlan": 6,
+   "schlecht": 2.0,
+   "schlechtPlan": 2
+  },
+  {
+   "id": 9,
+   "echt": 3.0,
+   "best": 5.0,
+   "bestPlan": 6,
+   "schlecht": 3.0,
+   "schlechtPlan": 3
+  },
+  {
+   "id": 6,
+   "echt": 3.0,
+   "best": 4.0,
+   "bestPlan": 7,
+   "schlecht": 0.5,
+   "schlechtPlan": 11
+  },
+  {
+   "id": 1,
+   "echt": 2.0,
+   "best": 3.0,
+   "bestPlan": 9,
+   "schlecht": 1.0,
+   "schlechtPlan": 2
+  },
+  {
+   "id": 11,
+   "echt": 0.0,
+   "best": 3.0,
+   "bestPlan": 9,
+   "schlecht": 1.0,
+   "schlechtPlan": 1
+  }
+ ],
+ "aufstellung": {
+  "teams": [
+   {
+    "id": 5,
+    "echt": 694.8,
+    "best": 694.8,
+    "quote": 1.0,
+    "echtGesamt": 6475.7,
+    "bestGesamt": 6591.9,
+    "quoteGesamt": 0.9824
+   },
+   {
+    "id": 10,
+    "echt": 909.1,
+    "best": 909.1,
+    "quote": 1.0,
+    "echtGesamt": 7476.8,
+    "bestGesamt": 7599.0,
+    "quoteGesamt": 0.9839
+   },
+   {
+    "id": 9,
+    "echt": 757.6,
+    "best": 757.6,
+    "quote": 1.0,
+    "echtGesamt": 6491.0,
+    "bestGesamt": 6591.6,
+    "quoteGesamt": 0.9847
+   },
+   {
+    "id": 4,
+    "echt": 785.4,
+    "best": 785.4,
+    "quote": 1.0,
+    "echtGesamt": 6411.5,
+    "bestGesamt": 6767.5,
+    "quoteGesamt": 0.9474
+   },
+   {
+    "id": 2,
+    "echt": 953.9,
+    "best": 953.9,
+    "quote": 1.0,
+    "echtGesamt": 6834.8,
+    "bestGesamt": 6954.3,
+    "quoteGesamt": 0.9828
+   },
+   {
+    "id": 1,
+    "echt": 669.5,
+    "best": 681.3,
+    "quote": 0.9827,
+    "echtGesamt": 5848.1,
+    "bestGesamt": 5931.3,
+    "quoteGesamt": 0.986
+   },
+   {
+    "id": 6,
+    "echt": 765.5,
+    "best": 781.5,
+    "quote": 0.9795,
+    "echtGesamt": 5919.2,
+    "bestGesamt": 6283.5,
+    "quoteGesamt": 0.942
+   },
+   {
+    "id": 11,
+    "echt": 631.9,
+    "best": 671.3,
+    "quote": 0.9413,
+    "echtGesamt": 5622.3,
+    "bestGesamt": 6199.9,
+    "quoteGesamt": 0.9068
+   },
+   {
+    "id": 7,
+    "echt": 720.3,
+    "best": 853.4,
+    "quote": 0.844,
+    "echtGesamt": 5918.2,
+    "bestGesamt": 6573.2,
+    "quoteGesamt": 0.9004
+   },
+   {
+    "id": 3,
+    "echt": 705.6,
+    "best": 884.0,
+    "quote": 0.7982,
+    "echtGesamt": 6077.2,
+    "bestGesamt": 6916.3,
+    "quoteGesamt": 0.8787
+   }
+  ],
+  "gekippt": []
+ },
+ "conferences": [
+  {
+   "name": "Städtische Conference",
+   "siege": 9,
+   "woche": 3,
+   "schnitt": 900.1,
+   "teams": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "Göttinger Conference",
+   "siege": 6,
+   "woche": 2,
+   "schnitt": 902.0,
+   "teams": [
+    3,
+    5,
+    7,
+    10,
+    11
+   ]
+  }
+ ],
+ "rekorde": [
+  {
+   "titel": "Höchster Score",
+   "wert": 1230.4,
+   "wer": 10,
+   "gegen": null,
+   "woche": 5,
+   "art": "punkte",
+   "neu": false
+  },
+  {
+   "titel": "Niedrigster Score",
+   "wert": 631.9,
+   "wer": 11,
+   "gegen": null,
+   "woche": 7,
+   "art": "punkte",
+   "neu": true
+  },
+  {
+   "titel": "Höchster Sieg",
+   "wert": 378.1,
+   "wer": 10,
+   "gegen": 3,
+   "woche": 5,
+   "art": "punkte",
+   "neu": false
+  },
+  {
+   "titel": "Knappster Sieg",
+   "wert": 4.5,
+   "wer": 5,
+   "gegen": 10,
+   "woche": 4,
+   "art": "punkte",
+   "neu": false
+  },
+  {
+   "titel": "Bitterste Niederlage",
+   "wert": 1063.5,
+   "wer": 10,
+   "gegen": 5,
+   "woche": 4,
+   "art": "punkte",
+   "neu": false
+  },
+  {
+   "titel": "Bestes Einzelspiel",
+   "wert": 97.3,
+   "wer": "Victor Wembanyama",
+   "gegen": 2,
+   "woche": 3,
+   "art": "spieler",
+   "neu": false
+  },
+  {
+   "titel": "Beste Spieler-Woche",
+   "wert": 223.4,
+   "wer": "Victor Wembanyama",
+   "gegen": 2,
+   "woche": 4,
+   "art": "spieler",
+   "neu": false
+  },
+  {
+   "titel": "Längste Siegesserie",
+   "wert": 7,
+   "wer": 2,
+   "gegen": null,
+   "woche": 7,
+   "art": "serie",
+   "neu": true
+  },
+  {
+   "titel": "Längste Pleitenserie",
+   "wert": 7,
+   "wer": 11,
+   "gegen": null,
+   "woche": 7,
+   "art": "serie",
+   "neu": true
+  }
+ ]
 }
