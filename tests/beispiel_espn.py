@@ -86,7 +86,9 @@ class BeispielESPN:
         self.trades = [
             (12, [(4, 7, k[4][3]), (7, 4, k[7][4])]),
             (24, [(2, 9, k[2][0]), (9, 2, k[9][1]), (9, 2, k[9][2])]),
+            (30, [(4, 8, k[7][4]), (8, 4, k[8][8])]),  # derselbe Spieler wandert weiter
             (38, [(1, 6, k[1][2]), (6, 1, k[6][2])]),
+            (44, [(8, 2, k[7][4]), (2, 8, k[2][9])]),
             (47, [(3, 8, k[3][5]), (8, 3, k[8][4])]),
             (58, [(5, 10, k[5][1]), (10, 5, k[10][2])]),
             (62, [(3, 9, k[3][4]), (9, 3, k[9][3])]),
@@ -259,6 +261,7 @@ class BeispielESPN:
             "settings": {
                 "name": "Beispiel-Liga",
                 "scheduleSettings": {"matchupPeriods": {str(w): [w] for w in range(1, 25)}, "periodTypeId": 2,
+                                     "divisions": [{"id": 0, "name": "Halle West"}, {"id": 1, "name": "Halle Ost"}],
                                      "matchupPeriodCount": 19, "playoffTeamCount": 6,
                                      "playoffMatchupPeriodLengthByRound": {"1": 1, "2": 1, "3": 2}},
                 "rosterSettings": {"lineupSlotCounts": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "11": 3, "12": 3, "13": 1},
@@ -273,6 +276,20 @@ class BeispielESPN:
                        "roster": {"entries": [self._eintrag(p, 0, []) for p in self.kader_tag[self.heute][i]]}}
                       for i, (n, k) in enumerate(TEAMS, 1)],
         }
+
+    def get_league_draft(self):
+        picks = []
+        for runde in range(13):
+            for i in range(10):
+                team = i + 1 if runde % 2 == 0 else 10 - i
+                picks.append({"overallPickNumber": runde * 10 + i + 1, "roundId": runde + 1, "roundPickNumber": i + 1,
+                              "teamId": team, "playerId": self.kader[team][runde]})
+        return {"draftDetail": {"picks": picks}}
+
+    def verletzungsliste(self):
+        """Ersetzt report.verletzungsliste: Rückkehr am ersten Tag nach dem Ausfall."""
+        return {pid: {"status": "OUT", "zurueck": (START + dt.timedelta(max(p["raus"]))).isoformat()}
+                for pid, p in self.spieler.items() if self.heute in p["raus"]}
 
     def get_pro_schedule(self):
         return {"settings": {"proTeams": [{"id": 0}] + [
@@ -291,7 +308,8 @@ class BeispielESPN:
                           "stats": {"0": 1400.0, "42": 70.0}, "appliedTotal": self.spieler[pid]["staerke"] * 66})
         stats += [self._stat(pid, t) for t in range(1, self.heute) if t in self.spielplan[self.spieler[pid]["club"]]]
         return {"id": pid, "player": {"id": pid, "fullName": self.spieler[pid]["name"], "stats": stats,
-                                      "proTeamId": self.spieler[pid]["club"], "eligibleSlots": [pid % 5, 5 if pid % 5 < 2 else 6, 11, 12, 13]}}
+                                      "proTeamId": self.spieler[pid]["club"], "eligibleSlots": [pid % 5, 5 if pid % 5 < 2 else 6, 11, 12, 13],
+                                      "injuryStatus": "OUT" if self.heute in self.spieler[pid]["raus"] else "ACTIVE"}}
 
     def get_player_card(self, ids, _, zusatz=()):
         return {"players": [self._karte(p) for p in ids]}
@@ -318,6 +336,8 @@ def tage_ok(welt, pid, tag):
 
 if __name__ == "__main__":
     kat = "kategorien" in sys.argv
-    report.EspnFantasyRequests = lambda *a, **k: BeispielESPN(kategorien=kat, tage_melden="ohne-tage" not in sys.argv)
+    welt = BeispielESPN(kategorien=kat, tage_melden="ohne-tage" not in sys.argv)
+    report.EspnFantasyRequests = lambda *a, **k: welt
+    report.verletzungsliste = welt.verletzungsliste
     os.environ.update(LEAGUE_ID="1", SEASON=str(SAISON), ALLES_NEU="1")
     report.main(beispiel=True)

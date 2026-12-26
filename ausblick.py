@@ -15,14 +15,14 @@ UNGEWISS = 10      # Wie weit die wahre Stärke in den nächsten Monaten vom Pow
 DURCHLAEUFE = 5000
 
 
-def naechste_woche(rechner, kader, tag, tage, status, punkte_je_woche):
-    """Erwartung pro Team: halb Kader mit dem echten Spielplan der Woche, halb Ergebnisse."""
-    roh = {t: rechner.punkte(ids, tag, tage, status) for t, ids in kader.items()}
+def naechste_woche(rechner, kader, tag, tage, form):
+    """Erwartung pro Team: halb Kader mit dem echten Spielplan der Woche, halb Ergebnisse (form)."""
+    roh = {t: rechner.punkte(ids, tag, tage) for t, ids in kader.items()}
     schnitt = sum(p for p, _ in roh.values()) / len(roh)
     erwartet = {}
     for t, (punkte, spiele) in roh.items():
         kaderwert = punkte / schnitt * 100 if schnitt else 100
-        index = power.ANTEIL_KADER * kaderwert + (1 - power.ANTEIL_KADER) * power.ergebnis_index(punkte_je_woche, t)
+        index = power.ANTEIL_KADER * kaderwert + (1 - power.ANTEIL_KADER) * form[t]
         erwartet[t] = {"index": index, "spiele": spiele, "punkte": schnitt * index / 100}
     return erwartet
 
@@ -33,6 +33,7 @@ def siegchance(a, b):
 
 def saison_durchspielen(staerke, tabelle, gespielt, rest, plaetze, divisionen, laengen, zufall):
     """
+    staerke: {team: [Index für Woche +1, +2, ...]}, der letzte Wert gilt für alle weiteren
     tabelle: {team: (siege, punkte pro Woche)}, rest: [[(heim, gast), ...] pro Woche]
     Gesetzt wird wie bei ESPN: Divisionssieger zuerst, dann Siege, bei Gleichstand Gesamtpunkte.
     """
@@ -44,12 +45,13 @@ def saison_durchspielen(staerke, tabelle, gespielt, rest, plaetze, divisionen, l
     laengen = (list(laengen) + [1] * runden)[:runden]
 
     for _ in range(DURCHLAEUFE):
-        echt = {t: staerke[t] + r.gauss(0, UNGEWISS) for t in teams}
+        glueck = {t: r.gauss(0, UNGEWISS) for t in teams}
         siege = {t: tabelle[t][0] for t in teams}
         punkte = {t: tabelle[t][1] / niveau * 100 * gespielt for t in teams}
-        for woche in rest:
+        for i, woche in enumerate(rest):
             for a, b in woche:
-                x, y = r.gauss(echt[a], STREUUNG), r.gauss(echt[b], STREUUNG)
+                x = r.gauss(staerke[a][min(i, len(staerke[a]) - 1)] + glueck[a], STREUUNG)
+                y = r.gauss(staerke[b][min(i, len(staerke[b]) - 1)] + glueck[b], STREUUNG)
                 punkte[a] += x
                 punkte[b] += y
                 siege[a if x > y else b] += 1
@@ -62,6 +64,7 @@ def saison_durchspielen(staerke, tabelle, gespielt, rest, plaetze, divisionen, l
             drin[t] += 1
 
         # K.-o.-Baum: Die Besten bekommen ein Freilos, gespielt wird immer Erster gegen Letzter
+        echt = {t: staerke[t][-1] + glueck[t] for t in feld}
         baum = [0]
         while len(baum) < 2 ** runden:
             baum = [x for s in baum for x in (s, 2 * len(baum) - 1 - s)]

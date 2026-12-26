@@ -18,7 +18,9 @@ import report  # noqa: E402
 
 def rechne(heute):
     b.HEUTE = heute
-    report.EspnFantasyRequests = lambda *a, **k: b.BeispielESPN()
+    welt = b.BeispielESPN()
+    report.EspnFantasyRequests = lambda *a, **k: welt
+    report.verletzungsliste = welt.verletzungsliste
     report.DATEN = Path(tempfile.mkdtemp())
     report.main(beispiel=True)
     return {p.name: json.loads(p.read_text()) for p in sorted((report.DATEN / "2027").glob("woche-*.json"))}

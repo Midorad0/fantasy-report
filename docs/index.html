@@ -21,7 +21,7 @@ h1,h2,.eng{font-family:SofiaEng,"Arial Narrow",sans-serif;font-weight:800;line-h
 h2{font-size:clamp(34px,6vw,48px)}
 h3{font-size:18px;font-weight:750;line-height:1.25}
 .innen{max-width:1080px;margin:0 auto;padding:0 18px}
-section>.innen{padding-block:56px}
+section>.innen{padding-block:52px}
 .leise{color:var(--leise)}
 .vor{max-width:62ch;margin-top:10px}
 .num{font-variant-numeric:tabular-nums}
@@ -33,7 +33,6 @@ section>.innen{padding-block:56px}
 
 <style>
 #kopf{background:var(--platz);color:#fff}
-#kopf .innen{padding-block:18px 0}
 .leiste{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .leiste strong{font-size:18px;font-weight:750}
 .wahl{display:flex;gap:6px;align-items:center}
@@ -50,6 +49,17 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
 .gegner>*{align-self:end}
 #feld{display:block;width:100%;height:auto;margin-top:12px}
 #beispiel{background:var(--ball);color:var(--dunkel);font-size:16px;padding:9px 18px;text-align:center}
+#reiter{position:sticky;top:0;z-index:5;background:var(--platz)}
+#reiter .innen{display:flex;gap:4px;border-bottom:1px solid #ffffff40}
+#reiter a{flex:0 1 auto;color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:12px 16px 10px;border-bottom:4px solid transparent}
+#reiter a:first-child{margin-left:-16px}
+#reiter a[aria-current]{border-color:var(--ball);font-weight:800}
+#heldteil{background:var(--platz);color:#fff;display:flow-root}
+#heldteil h1{margin-top:28px}
+#heldteil .innen{padding-block:0}
+#kopf .innen{padding-block:16px 8px}
+.bereich[hidden]{display:none}
+@media(max-width:520px){#reiter .innen{padding:0 6px;justify-content:space-between}#reiter a{padding:12px 10px 10px;font-size:17px}#reiter a:first-child{margin-left:0}}
 </style>
 <p id="beispiel" hidden>Beispieldaten: Teams, Spieler und Zahlen sind erfunden.</p>
 <header id="kopf"><div class="innen">
@@ -61,11 +71,18 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
       <button id="weiter" aria-label="Nächste Woche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 2 7 7-7 7"/></svg></button>
     </div>
   </div>
+</div></header>
+<nav id="reiter" aria-label="Bereiche"><div class="innen">
+  <a data-b="woche" href="#">Woche</a><a data-b="ranking" href="#">Ranking</a><a data-b="trades" href="#">Trades</a><a data-b="saison" href="#">Saison</a>
+</div></nav>
+<main>
+<div class="bereich" id="b-woche">
+<section id="heldteil"><div class="innen">
   <h1 id="schlagzeile">Der Report wird geladen</h1>
   <p id="text"></p>
   <div class="gegner" id="gegner"></div>
   <svg id="feld" viewBox="0 0 1000 505" role="img" aria-label=""></svg>
-</div></header>
+</div></section>
 
 <style>
 .duell{border-top:2px solid var(--ink);padding:14px 0 16px}
@@ -97,6 +114,24 @@ details[open]>summary::before{transform:rotate(45deg)}
   <h2>Alle Matchups</h2>
   <div id="duelle"></div>
 </div></section>
+<style>
+.aufst{margin-top:22px}
+.aufst>div{display:grid;grid-template-columns:minmax(0,250px) 1fr 84px 92px;gap:0 16px;align-items:center;border-top:1px solid var(--linie);padding:9px 0}
+.aufst>.leg{border:0;padding:0 0 4px;font-size:16px;color:var(--leise)}
+.aufst .name{font-weight:650}
+.aufst .bahn{height:16px}.aufst .bahn i{display:block;height:100%;background:var(--rot);border-radius:0 4px 4px 0;min-width:2px}
+.aufst .bahn i.null{background:none}
+.aufst b,.aufst em{text-align:right;font-style:normal}
+.aufst .leg span:nth-child(n+3){text-align:right}
+#gekippt{margin-top:18px;display:grid;gap:6px;justify-items:start}
+@media(max-width:720px){.aufst>div{grid-template-columns:1fr 74px 72px;gap:3px 8px}.aufst .bahn{grid-column:1/-1;grid-row:2;height:10px}.aufst .leg .bahnkopf{display:none}}
+</style>
+<section id="aufstellung" style="background:light-dark(#eaeffd,#151d42)"><div class="innen">
+  <h2>Aufstellungs-Check</h2>
+  <p class="vor">Wie viele Punkte blieben liegen, weil die Falschen auf der Bank saßen? Verglichen wird mit der bestmöglichen Aufstellung an jedem einzelnen Tag. Hinterher weiß man das natürlich leichter.</p>
+  <div class="aufst num" id="aufst"></div>
+  <div id="gekippt"></div>
+</div></section>
 
 <style>
 #titelteil{background:var(--zone);color:var(--dunkel)}
@@ -111,7 +146,23 @@ details[open]>summary::before{transform:rotate(45deg)}
   <h2>Titel der Woche</h2>
   <div id="titel"></div>
 </div></section>
-
+<style>
+.fuenf{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:0}
+.reihen{list-style:none;margin:16px 0 0;padding:0}
+.reihen li{display:grid;grid-template-columns:40px 1fr auto;gap:0 12px;align-items:baseline;border-top:1px solid var(--linie);padding:10px 0}
+.reihen li:first-child{border-top:2px solid var(--ink)}
+.reihen .pos{font-weight:750;color:var(--leise)}
+.reihen h3{font-size:18px}
+.reihen p{font-size:16px;color:var(--leise)}
+.reihen .eng{font-size:32px;text-align:right}
+@media(max-width:760px){.fuenf{grid-template-columns:1fr}}
+</style>
+<section id="traumteil"><div class="innen"><div class="fuenf">
+  <div><h2>Traumteam</h2><p class="vor">Die besten Startspieler der Woche, einer pro Position, nach Punkten</p><ol class="reihen" id="traum"></ol></div>
+  <div><h2>Gurkentruppe</h2><p class="vor" id="gurkenVor">Die schwächsten Startspieler der Woche, nach Punkten pro Spiel</p><ol class="reihen" id="gurken"></ol></div>
+</div></div></section>
+</div>
+<div class="bereich" id="b-ranking" hidden>
 <style>
 #power{list-style:none;margin:22px 0 0;padding:0}
 #power li{display:grid;grid-template-columns:52px 46px 1fr 300px;gap:0 14px;align-items:center;border-top:1px solid var(--linie);padding:14px 0}
@@ -137,36 +188,52 @@ details[open]>summary::before{transform:rotate(45deg)}
   <p id="ueberraschung" hidden></p>
   <ol id="power"></ol>
   <details class="erklaer"><summary>So entsteht das Ranking</summary>
-    <p><b>Zur Hälfte zählt der Kader:</b> Wie viele Punkte pro Woche sind mit den aktuellen Spielern zu erwarten? Dafür werden die NBA-Leistungen jedes Spielers, Verletzungen und Ausfälle und die besten Aufstellungen für jeden Tag der nächsten drei Wochen durchgerechnet. Trades wirken also sofort.</p>
-    <p><b>Zur Hälfte zählen die Ergebnisse</b> der letzten drei Wochen, verglichen mit dem Ligaschnitt der jeweiligen Woche. Die neueste Woche zählt dreifach, die davor doppelt.</p>
+    <p><b>Zur Hälfte zählt der Kader:</b> Wie viele Punkte pro Woche sind mit den aktuellen Spielern zu erwarten? Dafür werden die NBA-Leistungen jedes Spielers, Verletzungen mit ESPNs Rückkehrterminen, der Spielplan, das Spielelimit und die besten Aufstellungen für jeden Tag der nächsten drei Wochen durchgerechnet.</p>
+    <p><b>Zur Hälfte zählen die Ergebnisse</b> der letzten drei Wochen, verglichen mit dem Ligaschnitt der jeweiligen Woche. Die neueste Woche zählt dreifach, die davor doppelt. Nach einem Trade werden ältere Ergebnisse umgerechnet, weil sie mit einem anderen Kader entstanden sind.</p>
+    <p>Im Archiv der Wochen 1 bis 9 gibt es noch keine Rückkehrtermine. Dort zählt stattdessen, wie viele Spiele jemand zuletzt verpasst hatte.</p>
     <p>Diese Mischung hat in den Wochen 1 bis 9 die Punkte der jeweils nächsten Woche besser vorhergesagt als nur die letzte Woche oder nur der Kader. Heiße Phasen einzelner Spieler halfen dagegen nicht, deshalb zählt bei Spielern der Saisonschnitt.</p>
   </details>
 </div></section>
-
 <style>
-#check{background:var(--ball);color:var(--dunkel);--leise:#121b3f;--linie:#121b3f2e;--ink:#121b3f;--platz:#2145cf;--bg:var(--ball)}
-#check .raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 64px;align-items:end}
-#prozent{font-size:clamp(120px,24vw,230px);line-height:.8;color:var(--platz)}
-#prozentText{font-size:20px;line-height:1.35;margin-top:20px;max-width:26ch;font-weight:650}
-.stufe{margin-top:18px}
-.stufe p{display:flex;justify-content:space-between;gap:12px;font-size:16px}
-.stufe b{font-weight:750}
-.balken{height:22px;background:var(--linie);border-radius:4px;margin-top:5px;position:relative;overflow:hidden}
-.balken i{position:absolute;inset:0 auto 0 0;background:var(--platz);border-radius:0 4px 4px 0}
-.balken u{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--bg)}
-#diesmal{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px}
-#diesmal ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-@media(max-width:760px){#check .raster{grid-template-columns:1fr}}
+#playoffs{background:var(--platz);color:#fff}
+.po{margin-top:24px}
+.po>div{display:grid;grid-template-columns:minmax(0,260px) 1fr 74px 54px 74px;gap:0 16px;align-items:center;padding:9px 0;border-top:1px solid #ffffff40}
+.po>.leg{border:0;padding:0 0 4px;font-size:16px}
+.po .name{font-weight:700}
+.po .bahn{height:18px;background:#ffffff2e;border-radius:4px;overflow:hidden}
+.po .bahn i{display:block;height:100%;background:var(--ball);border-radius:0 4px 4px 0}
+.po .eng{font-size:28px;text-align:right}
+.po .titel{text-align:right}
+.po .leg span:nth-child(n+3){text-align:right}
+.po .zug,.po .zug.ab,.po .zug.auf{color:#fff}
+#playoffs .leise,#playoffs summary{color:#fff}
+@media(max-width:720px){.po>div{grid-template-columns:1fr 62px 46px 56px;gap:4px 8px}.po .name,.po .leg span:first-child{grid-column:1}.po .bahn{grid-column:1/-1;grid-row:2;height:12px}.po .leg .bahnkopf{display:none}}
 </style>
-<section id="check"><div class="innen">
-  <h2>Gewinnt, wer mehr Spiele hat?</h2>
-  <div class="raster" style="margin-top:36px">
-    <div><p class="eng num" id="prozent"></p><p id="prozentText"></p></div>
-    <div id="stufen"></div>
-  </div>
-  <div id="diesmal"></div>
+<section id="playoffs"><div class="innen">
+  <h2>Playoff-Chancen</h2>
+  <p class="vor" id="poVor"></p>
+  <div class="po num" id="po"></div>
 </div></section>
-
+<style>
+#duelle2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 48px;margin-top:26px}
+.tipp{border-top:2px solid var(--ink);padding-top:12px}
+.tipp .seiten{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.tipp .seiten>:last-child{text-align:right}
+.tipp h3{font-weight:800}.tipp .seiten>:last-child h3{font-weight:600}
+.tipp .eng{font-size:38px}
+.tipp .waage{display:flex;gap:2px;height:18px;margin:6px 0 8px}
+.tipp .waage i{background:light-dark(#2145cf,#8fa6ff);border-radius:4px 0 0 4px}.tipp .waage u{flex:1;background:var(--zone);border-radius:0 4px 4px 0}
+.tipp .klein{font-size:16px;color:var(--leise)}
+#quote{margin-top:14px}
+</style>
+<section id="vorschau"><div class="innen">
+  <h2 id="vorKopf">Vorschau</h2>
+  <p class="vor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
+  <p id="quote" hidden></p>
+  <div id="duelle2"></div>
+</div></section>
+</div>
+<div class="bereich" id="b-trades" hidden>
 <style>
 #tradeteil{background:light-dark(#eaeffd,#151d42)}
 .beste{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:28px}
@@ -215,7 +282,24 @@ details[open]>summary::before{transform:rotate(45deg)}
     <p id="katHinweis" hidden>Eure Liga spielt mit Kategorien. Für die Trades und die Spieler-Titel wird eine Statline deshalb in Wertpunkte umgerechnet: Punkte ×1, Rebounds ×1,2, Assists ×1,5, Steals und Blocks ×3, Dreier ×0,5, Turnover ×−1.</p>
   </details>
 </div></section>
-
+<style>
+.fahrt{border-top:2px solid var(--ink);padding:16px 0 20px;margin-top:22px}
+.fahrt .oben{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.fahrt .oben h3{font-size:22px}
+.fahrt ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 0}
+.fahrt li{flex:1 1 170px;max-width:270px;position:relative;padding:0 26px 0 0}
+.fahrt li:not(:last-child)::after{content:"";position:absolute;right:12px;top:8px;width:9px;height:9px;border:solid var(--leise);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.fahrt li b{font-weight:750;display:block;line-height:1.25}
+.fahrt li span{display:block;font-size:16px;color:var(--leise)}
+@media(max-width:620px){.fahrt ol{display:grid;gap:22px}.fahrt li{max-width:none;padding:0}.fahrt li:not(:last-child)::after{right:auto;left:4px;top:auto;bottom:-15px;transform:rotate(135deg)}}
+</style>
+<section id="karussell"><div class="innen">
+  <h2>Trade-Karussell</h2>
+  <p class="vor" id="karVor"></p>
+  <div id="fahrten"></div>
+</div></section>
+</div>
+<div class="bereich" id="b-saison" hidden>
 <style>
 #tab{width:100%;border-collapse:collapse;margin-top:24px}
 #tab th{font-weight:500;color:var(--leise);font-size:16px;text-align:left;padding:0 12px 6px 0}
@@ -235,53 +319,96 @@ details[open]>summary::before{transform:rotate(45deg)}
 footer{background:var(--platz);color:#fff;font-size:16px}
 footer .innen{padding-block:26px}
 @media(max-width:560px){#tab{font-size:16px}#tab td,#tab th{padding-right:8px}#tab .gl{width:30%}#tab td:first-child{width:26px}.glueck{grid-template-columns:1fr 1fr 40px}}
+#tausch{margin-top:22px}
+#tausch>div{display:grid;grid-template-columns:minmax(0,250px) 1fr minmax(0,330px);gap:0 20px;align-items:center;border-top:1px solid var(--linie);padding:10px 0}
+#tausch .name{font-weight:650}
+#tausch .spur{position:relative;height:18px;background:linear-gradient(var(--linie),var(--linie)) center/100% 2px no-repeat}
+#tausch .spur i{position:absolute;top:3px;height:12px;border-radius:6px;background:light-dark(#2145cf,#8fa6ff);min-width:12px}
+#tausch .spur u{position:absolute;top:-1px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ball);border:3px solid var(--dunkel)}
+#tausch p{font-size:16px;color:var(--leise)}
+@media(max-width:820px){#tausch>div{grid-template-columns:1fr;gap:7px}#tausch .spur{margin:0 10px}}
 </style>
 <section id="tabelle"><div class="innen">
   <h2>Tabelle und Glück</h2>
   <p class="vor" id="glueckVor"></p>
   <p class="vor" id="glueckBeispiel"></p>
   <table id="tab" class="num"><thead><tr><th></th><th>Team</th><th>Siege</th><th>verdient</th><th>Glück</th></tr></thead><tbody></tbody></table>
+  <div id="tauschteil">
+    <h2 style="margin-top:56px;font-size:clamp(28px,4.6vw,38px)">Und mit einem anderen Spielplan?</h2>
+    <p class="vor">Jedes Team bekommt nacheinander die Gegner der anderen. Der Balken zeigt, zwischen wie vielen Siegen die Saison dann stünde, der gelbe Punkt die echten Siege.</p>
+    <div id="tausch" class="num"></div>
+  </div>
 </div></section>
 
 <style>
-#playoffs{background:var(--platz);color:#fff}
-.po{margin-top:24px}
-.po>div{display:grid;grid-template-columns:minmax(0,260px) 1fr 74px 54px 74px;gap:0 16px;align-items:center;padding:9px 0;border-top:1px solid #ffffff40}
-.po>.leg{border:0;padding:0 0 4px;font-size:16px}
-.po .name{font-weight:700}
-.po .bahn{height:18px;background:#ffffff2e;border-radius:4px;overflow:hidden}
-.po .bahn i{display:block;height:100%;background:var(--ball);border-radius:0 4px 4px 0}
-.po .eng{font-size:28px;text-align:right}
-.po .titel{text-align:right}
-.po .leg span:nth-child(n+3){text-align:right}
-.po .zug,.po .zug.ab,.po .zug.auf{color:#fff}
-#playoffs .leise,#playoffs summary{color:#fff}
-@media(max-width:720px){.po>div{grid-template-columns:1fr 62px 46px 56px;gap:4px 8px}.po .name,.po .leg span:first-child{grid-column:1}.po .bahn{grid-column:1/-1;grid-row:2;height:12px}.po .leg .bahnkopf{display:none}}
+#check{background:var(--ball);color:var(--dunkel);--leise:#121b3f;--linie:#121b3f2e;--ink:#121b3f;--platz:#2145cf;--bg:var(--ball)}
+#check .raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 64px;align-items:end}
+#prozent{font-size:clamp(120px,24vw,230px);line-height:.8;color:var(--platz)}
+#prozentText{font-size:20px;line-height:1.35;margin-top:20px;max-width:26ch;font-weight:650}
+.stufe{margin-top:18px}
+.stufe p{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.stufe b{font-weight:750}
+.balken{height:22px;background:var(--linie);border-radius:4px;margin-top:5px;position:relative;overflow:hidden}
+.balken i{position:absolute;inset:0 auto 0 0;background:var(--platz);border-radius:0 4px 4px 0}
+.balken u{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--bg)}
+#diesmal{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px}
+#diesmal ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+@media(max-width:760px){#check .raster{grid-template-columns:1fr}}
 </style>
-<section id="playoffs"><div class="innen">
-  <h2>Playoff-Chancen</h2>
-  <p class="vor" id="poVor"></p>
-  <div class="po num" id="po"></div>
+<section id="check"><div class="innen">
+  <h2>Gewinnt, wer mehr Spiele hat?</h2>
+  <div class="raster" style="margin-top:36px">
+    <div><p class="eng num" id="prozent"></p><p id="prozentText"></p></div>
+    <div id="stufen"></div>
+  </div>
+  <div id="diesmal"></div>
+</div></section>
+<style>
+#rekordteil{background:light-dark(#eaeffd,#151d42)}
+#rekorde{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px;margin-top:26px}
+#rekorde h3{font-size:17px;display:flex;gap:10px;align-items:center;min-height:28px}
+#rekorde .eng{font-size:48px;margin-top:2px}
+#rekorde .wer{font-weight:750;font-size:18px;line-height:1.25;margin-top:2px}
+#rekorde .was{font-size:16px;color:var(--leise);margin-top:2px}
+@media(max-width:520px){#rekorde{grid-template-columns:1fr 1fr;gap:24px 18px}#rekorde .eng{font-size:38px}#rekorde .wer{font-size:17px}}
+</style>
+<section id="rekordteil"><div class="innen">
+  <h2>Rekordbuch der Saison</h2>
+  <div id="rekorde" class="num"></div>
 </div></section>
 
 <style>
-#duelle2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 48px;margin-top:26px}
-.tipp{border-top:2px solid var(--ink);padding-top:12px}
-.tipp .seiten{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
-.tipp .seiten>:last-child{text-align:right}
-.tipp h3{font-weight:800}.tipp .seiten>:last-child h3{font-weight:600}
-.tipp .eng{font-size:38px}
-.tipp .waage{display:flex;gap:2px;height:18px;margin:6px 0 8px}
-.tipp .waage i{background:light-dark(#2145cf,#8fa6ff);border-radius:4px 0 0 4px}.tipp .waage u{flex:1;background:var(--zone);border-radius:0 4px 4px 0}
-.tipp .klein{font-size:16px;color:var(--leise)}
-#quote{margin-top:14px}
+#conferences{display:grid;grid-template-columns:1fr 1fr}
+#conferences[hidden]{display:none}
+#conferences>div{padding:44px max(18px,calc((100vw - 1080px)/2)) 48px}
+#conferences .x{background:var(--platz);color:#fff;padding-right:28px}
+#conferences .y{background:var(--zone);color:var(--dunkel);padding-left:28px;text-align:right}
+#conferences h2{font-size:clamp(22px,3.6vw,36px)}
+#conferences .eng.zahl{font-size:clamp(84px,17vw,170px);line-height:.86;margin:14px 0 14px}
+#conferences p{font-size:16px}
+@media(max-width:520px){#conferences .x{padding-right:14px}#conferences .y{padding-left:14px}}
 </style>
-<section id="vorschau"><div class="innen">
-  <h2 id="vorKopf">Vorschau</h2>
-  <p class="vor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
-  <p id="quote" hidden></p>
-  <div id="duelle2"></div>
+<section id="conferences"></section>
+
+<section id="draftteil"><div class="innen">
+  <h2>Draft-Rückblick</h2>
+  <p class="vor">Wer hat mehr oder weniger Punkte geholt als die acht Picks davor und danach? Es zählen alle NBA-Spiele der Saison, auch nach einem Trade.</p>
+  <p class="vor" id="draftTeams"></p>
+  <div class="fuenf" style="margin-top:30px">
+    <div><h3 style="font-size:22px">Schnäppchen</h3><ol class="reihen" id="draftGut"></ol></div>
+    <div><h3 style="font-size:22px">Flops</h3><ol class="reihen" id="draftFlop"></ol></div>
+  </div>
 </div></section>
+</div>
+</main>
+
+
+
+
+
+
+
+
 <footer><div class="innen"><p id="stand"></p><p style="margin-top:6px">Jede Woche zeigt nur, was am Ende dieser Woche bekannt war, auch bei Noten, Rankings und Chancen.</p></div></footer>
 
 <script>
@@ -452,7 +579,67 @@ function vorschau(w) {
     <div class="waage"><i style="width:${d.chance * 100}%"></i><u></u></div><div class="seiten">${info(d.a)}${info(d.b)}</div></article>`).join('');
 }
 
-/* ---- Woche wechseln */
+/* ---- Zusätze im Bereich Woche */
+function aufstellung(w) {
+  const A = w.aufstellung;
+  $('aufstellung').hidden = !A;
+  if (!A) return;
+  const T = A.teams.map(t => ({...t, weg: Math.max(0, t.best - t.echt)})).sort((x, y) => x.weg - y.weg), max = Math.max(1, ...T.map(t => t.weg));
+  $('aufst').innerHTML = '<div class="leg"><span>Team</span><span class="bahnkopf"></span><span>verschenkt</span><span>Saison</span></div>' + T.map(t =>
+    `<div><span class="name">${esc(team(t.id))}</span><span class="bahn"><i class="${t.weg < .05 ? 'null' : ''}" style="width:${t.weg / max * 100}%"></i></span><b>${zahl(t.weg)}</b><em>${zahl(t.quoteGesamt * 100, 0, 0)} %</em></div>`).join('');
+  $('gekippt').innerHTML = A.gekippt.map(g => `<span class="marke">Mit der besten Aufstellung hätte ${esc(team(g.id))} gegen ${esc(team(g.gegen))} gewonnen (${zahl(g.best, 0, 0)} zu ${zahl(g.gegner, 0, 0)})</span>`).join('');
+}
+function fuenf(w) {
+  const F = w.traumteam;
+  $('traumteil').hidden = !F;
+  if (!F) return;
+  const zeile = wert => x => `<li><span class="pos">${esc(x.pos)}</span><div><h3>${esc(x.name)}</h3><p>${esc(team(x.team))}, ${spiele(x.spiele)}</p></div><span class="eng num">${wert(x)}</span></li>`;
+  $('traum').innerHTML = F.traum.map(zeile(x => zahl(x.punkte, 0))).join('');
+  $('gurken').innerHTML = F.gurken.map(zeile(x => 'Ø ' + zahl(x.schnitt, 1))).join('');
+}
+
+/* ---- Trade-Karussell */
+function karussell(w) {
+  const K = w.karussell;
+  $('karussell').hidden = !K || !K.gesamt;
+  if (!K || !K.gesamt) return;
+  const t = K.teams[0];
+  $('karVor').textContent = `${K.spieler.length ? 'Diese Spieler wurden schon mindestens zweimal getauscht, mit ihrem Schnitt bei jeder Station.' : 'Noch wurde kein Spieler zweimal getauscht.'} Am aktivsten auf dem Markt: ${team(t.id)}, an ${t.trades} von ${K.gesamt} Trades beteiligt.`;
+  $('fahrten').innerHTML = K.spieler.map(x => `<article class="fahrt"><div class="oben"><h3>${esc(x.name)}</h3><span class="leise">${x.trades} Trades${x.nochDa ? '' : ', inzwischen entlassen'}</span></div>
+    <ol>${x.stationen.map(s => `<li><b>${esc(team(s.team))}</b><span>${s.seit ? 'ab ' + kurz(s.seit) : 'ab Saisonstart'}</span><span class="num">${s.schnitt === null ? 'kein Spiel' : `Ø ${zahl(s.schnitt, 1)} in ${s.spiele} ${s.spiele === 1 ? 'Spiel' : 'Spielen'}`}</span></li>`).join('')}</ol></article>`).join('');
+}
+
+/* ---- Zusätze im Bereich Saison */
+function saison(w) {
+  const n = I.wochen.findIndex(x => x.nr === w.nr) + 1;
+  $('tauschteil').hidden = !w.tausch;
+  if (w.tausch) $('tausch').innerHTML = w.tausch.map(t => {
+    const von = Math.min(t.schlecht, t.echt), bis = Math.max(t.best, t.echt);
+    const satz = von === bis ? `immer ${zahl(von)} Siege, egal mit welchem Plan` : `${zahl(von)} bis ${zahl(bis)} Siege, ${t.best > t.echt ? 'am besten mit dem Plan von ' + team(t.bestPlan) : 'besser geht es mit keinem anderen Plan'}`;
+    return `<div><span class="name">${esc(team(t.id))}</span><span class="spur" role="img" aria-label="echt ${zahl(t.echt)}, möglich ${zahl(von)} bis ${zahl(bis)}"><i style="left:${von / n * 100}%;width:${(bis - von) / n * 100}%"></i><u style="left:${t.echt / n * 100}%"></u></span><p>${esc(satz)}</p></div>`;
+  }).join('');
+  const C = w.conferences;
+  $('conferences').hidden = !C;
+  if (C) $('conferences').innerHTML = C.map((c, i) => `<div class="${'xy'[i]}"><h2>${esc(c.name)}</h2><p class="eng num zahl">${c.siege}</p><p>${c.siege === 1 ? 'Sieg' : 'Siege'} im direkten Duell, ${c.woche} davon in Woche ${w.nr}</p><p>Ø ${zahl(c.schnitt, 0, 0)} Punkte pro Team und Woche</p></div>`).join('');
+  const R = w.rekorde;
+  $('rekordteil').hidden = !R;
+  if (R) $('rekorde').innerHTML = R.map(x => {
+    const wer = x.art === 'spieler' ? x.wer : team(x.wer);
+    const was = x.art === 'spieler' ? `für ${team(x.gegen)}, Woche ${x.woche}` : x.gegen ? `gegen ${team(x.gegen)}, Woche ${x.woche}` : x.art === 'serie' ? `erreicht in Woche ${x.woche}` : `Woche ${x.woche}`;
+    return `<div><h3>${esc(x.titel)}${x.neu ? '<span class="marke">Neu</span>' : ''}</h3><p class="eng">${zahl(x.wert)}</p><p class="wer">${esc(wer)}</p><p class="was">${esc(was)}</p></div>`;
+  }).join('');
+  const D = w.draft;
+  $('draftteil').hidden = !D;
+  if (D) {
+    const a = D.teams[0], z = D.teams.at(-1);
+    $('draftTeams').textContent = `Bester Draft bisher: ${team(a.id)}. Am wenigsten kam bisher bei ${team(z.id)} heraus.`;
+    const zeile = x => `<li><span class="pos">#${x.pick}</span><div><h3>${esc(x.name)}</h3><p>${esc(team(x.team))}, heute Rang ${x.rang}, ${spiele(x.spiele)}</p></div><span class="eng num">${x.mehr > 0 ? '+' : ''}${zahl(x.mehr, 0, 0)}</span></li>`;
+    $('draftGut').innerHTML = D.gut.map(zeile).join('');
+    $('draftFlop').innerHTML = D.flop.map(zeile).join('');
+  }
+}
+
+/* ---- Woche und Bereich wechseln */
 async function zeige(nr) {
   const i = I.wochen.findIndex(w => w.nr === nr);
   const w = await laden(`data/${I.saison}/woche-${String(nr).padStart(2, '0')}.json`);
@@ -464,12 +651,33 @@ async function zeige(nr) {
   feld(w.matchups[w.hauptspiel ?? 0]);
   $('duelle').innerHTML = w.matchups.map(duell).join('');
   $('titel').innerHTML = w.titel.map(t => `<div><h3>${esc(t.titel)}</h3><p class="wert eng num">${esc(t.wert)}</p><p class="wer">${esc(t.wer)}</p><p class="was">${esc(t.text)}</p></div>`).join('');
-  powerRanking(w); check(w); trades(w); glueckErklaeren(w); tabelle(w); playoffs(w); vorschau(w);
+  aufstellung(w); fuenf(w);
+  powerRanking(w); playoffs(w); vorschau(w);
+  trades(w); karussell(w);
+  glueckErklaeren(w); tabelle(w); check(w); saison(w);
+  geladen = nr;
   document.title = `Woche ${nr}, ${I.liga}`;
 }
-const ausHash = () => { const n = +(location.hash.match(/^#woche-(\d+)$/)?.[1] ?? 0); return I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr; };
-const gehe = nr => { location.hash = 'woche-' + nr; };
-const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').value) + d; if (I.wochen[i]) gehe(I.wochen[i].nr); };
+const BEREICHE = ['woche', 'ranking', 'trades', 'saison'];
+let geladen = 0;
+function ausHash() {
+  const m = location.hash.match(/^#woche-(\d+)(?:-([a-z]+))?$/), n = +(m?.[1] ?? 0);
+  return {nr: I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr, bereich: BEREICHE.includes(m?.[2]) ? m[2] : 'woche'};
+}
+const adresse = (nr, bereich) => `#woche-${nr}${bereich === 'woche' ? '' : '-' + bereich}`;
+const gehe = nr => { location.hash = adresse(nr, ausHash().bereich); };
+const schritt = d => { const i = I.wochen.findIndex(w => w.nr === geladen) + d; if (I.wochen[i]) gehe(I.wochen[i].nr); };
+async function wechsle() {
+  const {nr, bereich} = ausHash(), vorher = document.querySelector('.bereich:not([hidden])').id;
+  BEREICHE.forEach(b => { $('b-' + b).hidden = b !== bereich; });
+  for (const a of $('reiter').querySelectorAll('a')) {
+    a.setAttribute('href', adresse(nr, a.dataset.b));
+    a.dataset.b === bereich ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  }
+  if (geladen !== nr) await zeige(nr);
+  const oben = $('kopf').offsetHeight;
+  if (vorher !== 'b-' + bereich && scrollY > oben) scrollTo(0, oben);
+}
 
 (async () => {
   try {
@@ -480,7 +688,7 @@ const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').va
     if (!I.wochen.length) {
       $('schlagzeile').textContent = 'Noch ist keine Woche fertig';
       $('text').textContent = 'Der erste Report erscheint, sobald das erste Matchup vorbei ist.';
-      ['matchups', 'titelteil', 'powerteil', 'check', 'tradeteil', 'tabelle', 'playoffs', 'vorschau', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
+      ['matchups', 'aufstellung', 'titelteil', 'traumteil', 'reiter', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
       document.querySelector('.wahl').hidden = true;
       return;
     }
@@ -489,8 +697,8 @@ const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').va
     $('zurueck').onclick = () => schritt(-1);
     $('weiter').onclick = () => schritt(1);
     $('mehrTrades').onclick = () => { alleTrades = true; zeige(+$('woche').value); };
-    addEventListener('hashchange', () => zeige(ausHash()));
-    await zeige(ausHash());
+    addEventListener('hashchange', wechsle);
+    await wechsle();
   } catch (f) {
     $('schlagzeile').textContent = 'Der Report lädt gerade nicht';
     $('text').textContent = 'Lade die Seite neu. Hilft das nicht, ist beim letzten Aktualisieren etwas schiefgegangen (' + f.message + ').';
