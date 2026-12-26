@@ -28,6 +28,7 @@ import requests
 from espn_api.requests.espn_requests import (
     ESPNAccessDenied,
     ESPNInvalidLeague,
+    ESPNUnknownError,
     EspnFantasyRequests,
 )
 
@@ -117,6 +118,7 @@ class Liga:
         self.teams = {t["id"]: t for t in self.roh["teams"]}
         self.plan = {}  # Club -> Tage mit Spiel
         self.versatz = self._versatz()
+        self.wochen_tage = self._wochen_tage()
         self.kartei = {}      # Spieler-ID -> Spielerkarte
         self.kader_ende = {}  # Woche -> Kader am letzten Tag
         self.starter = {}     # Woche -> {Team: {Spieler-ID: Punkte und Spiele in der Startaufstellung}}
@@ -134,6 +136,17 @@ class Liga:
                     treffer[self.datum_us(spiel["date"]).toordinal() - int(tag)] += 1
         return treffer.most_common(1)[0][0]
 
+    def _wochen_tage(self):
+        """ESPNs eigene Einteilung: Woche -> Tage. Um die All-Star-Pause ist eine Woche doppelt so lang."""
+        art = self.roh["settings"]["scheduleSettings"].get("periodTypeId", 2)
+        try:
+            daten = self.espn.get(params={"view": "chui_default_platformsettings"})
+            return {p["id"]: list(range(p["scoringPeriodStart"], p["scoringPeriodEnd"] + 1))
+                    for typ in daten["segments"][0]["periodTypes"] if typ["id"] == art for p in typ["periods"]}
+        except (requests.RequestException, ESPNUnknownError, KeyError, IndexError, ValueError) as fehler:
+            print(f"::warning::Wocheneinteilung nicht lesbar ({type(fehler).__name__}), es gilt Montag bis Sonntag.")
+            return {}
+
     @staticmethod
     def datum_us(ms):
         return dt.datetime.fromtimestamp(ms / 1000, OSTKUESTE).date()
@@ -144,33 +157,29 @@ class Liga:
     def tag(self, datum):
         return datum.toordinal() - self.versatz
 
-    def tage_je_matchup(self):
-        tage = defaultdict(set)
-        for m in self.roh["schedule"]:
-            for seite in ("home", "away"):
-                for tag in (m.get(seite) or {}).get("pointsByScoringPeriod") or {}:
-                    tage[m["matchupPeriodId"]].add(int(tag))
-        # Manche Kategorien-Ligen liefern keine Tage: dann über Kalenderwochen.
-        for mp in self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {}):
-            if int(mp) not in tage:
-                tage[int(mp)] = set(self.kalendertage(int(mp)))
-        return {mp: sorted(t) for mp, t in tage.items() if t}
-
     def kalendertage(self, mp):
-        """Alle Tage eines Matchups nach Kalender (Montag bis Sonntag), auch für die Zukunft."""
+        """Alle Tage eines Matchups, auch für die Zukunft."""
         wochen = self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {}).get(str(mp), [])
+        if wochen and all(w in self.wochen_tage for w in wochen):
+            return sorted(tag for w in wochen for tag in self.wochen_tage[w])
         start = (self.datum(1).toordinal() - 1) // 7
         return [tag for tag in range(1, self.letzter_tag + 1)
                 if (self.datum(tag).toordinal() - 1) // 7 - start + 1 in wochen]
 
     def fertige_matchups(self):
         aktuell = self.status["currentMatchupPeriod"]
+        paarungen = defaultdict(list)
+        for m in self.roh["schedule"]:
+            if m.get("home") and m.get("away"):
+                paarungen[m["matchupPeriodId"]].append(m.get("winner") or "UNDECIDED")
         fertig = {}
-        for mp, tage in self.tage_je_matchup().items():
-            vorbei = mp < aktuell or (mp == aktuell and self.heute > self.letzter_tag)
-            if vorbei and any(m["matchupPeriodId"] == mp and m.get("away") for m in self.roh["schedule"]):
+        for mp, sieger in sorted(paarungen.items()):
+            tage = self.kalendertage(mp)
+            # Nach dem Finale zählt ESPN nicht weiter: Dann stehen aber alle Sieger fest.
+            vorbei = mp < aktuell or (mp == aktuell and (self.heute > self.letzter_tag or "UNDECIDED" not in sieger))
+            if vorbei and tage:
                 fertig[mp] = tage
-        return dict(sorted(fertig.items()))
+        return fertig
 
     # ---- Abfragen
 
@@ -661,9 +670,11 @@ def rueckblick(liga, wochen, stand, meldungen):
     trades = [{"tag": liga.tag(liga.datum_us(t["datum"])), "wege": t["wege"]} for t in meldungen]
     trades = [t for t in trades if t["tag"] <= tag]
 
+    regulaer = [x for x in wochen if not x["playoffs"]]  # Tabelle und Spielplan enden mit der regulären Saison
+    w["regulaer"] = len(regulaer)
     w["check"] = spiele_check(wochen)
     w["trades"] = bewerte_trades(liga, wochen, meldungen, rechner, tag)
-    w["tabelle"] = tabelle(liga, wochen)
+    w["tabelle"] = tabelle(liga, regulaer)
 
     mitten = [(liga.tag(dt.date.fromisoformat(x["von"])) + liga.tag(dt.date.fromisoformat(x["bis"]))) / 2 for x in wochen]
     verlauf = [{"punkte": p, "mitte": m} for p, m in zip(leistungen(liga, wochen), mitten)]
@@ -680,9 +691,9 @@ def rueckblick(liga, wochen, stand, meldungen):
     w["traumteam"] = extras.traumteam(rechner, liga.starter[w["nr"]])
     w["draft"] = extras.draft_rueckblick(rechner, liga.picks, tag)
     if liga.punkte_liga:
-        w["tausch"] = extras.spielplan_tausch(wochen, list(liga.teams))
+        w["tausch"] = extras.spielplan_tausch(regulaer, list(liga.teams))
         w["aufstellung"] = extras.aufstellungs_check(rechner, liga.tagesdaten[w["nr"]], w, davor.get("aufstellung"))
-        w["conferences"] = extras.conferences(wochen, liga.conferences())
+        w["conferences"] = extras.conferences(regulaer, liga.conferences())
         w["rekorde"] = extras.rekorde(wochen)
 
 
@@ -814,11 +825,12 @@ def vorschau(liga, wochen, rechner, kader, tag, form):
     if not paare or not tage:
         return None
     erwartet = ausblick.naechste_woche(rechner, kader, tag, tage, form)
+    laenge = max(1, round(len(tage) / 7))
     duelle = []
     for x, y in paare:
         if x not in erwartet or y not in erwartet:
             continue
-        chance = ausblick.siegchance(erwartet[x]["index"], erwartet[y]["index"])
+        chance = ausblick.siegchance(erwartet[x]["index"], erwartet[y]["index"], laenge)
         if chance < 0.5:
             x, y, chance = y, x, 1 - chance
         duelle.append({"chance": round(chance, 3), **{
@@ -919,15 +931,19 @@ def main(beispiel=False):
         print("::notice::Noch keine Zugangsdaten hinterlegt. Die Beispieldaten bleiben stehen.")
         return
     saison = int(os.environ.get("SEASON") or saison_heute())
+    alt = lies(DATEN / "index.json")
+    pause = alt and not alt.get("beispiel") and alt["saison"] < saison and alt["wochen"]
     try:
         liga = Liga(liga_id, saison, s2, swid)
     except ESPNAccessDenied:
         abbruch("ESPN lässt uns nicht rein. Meistens sind die Cookies abgelaufen: "
                 "ESPN_S2 und SWID neu aus dem Browser kopieren und die Secrets aktualisieren.")
     except ESPNInvalidLeague:
+        if pause:
+            print(f"::notice::Die Liga ist für {saison} noch nicht angelegt. Die Saison {alt['saison']} bleibt stehen.")
+            return
         abbruch(f"ESPN kennt diese Liga in der Saison {saison} nicht. Stimmt die LEAGUE_ID?")
 
-    alt = lies(DATEN / "index.json")
     if alt and alt.get("beispiel") and not beispiel:
         for datei in DATEN.rglob("*.json"):
             datei.unlink()
@@ -935,6 +951,9 @@ def main(beispiel=False):
 
     ordner = DATEN / str(saison)
     fertig = liga.fertige_matchups()
+    if pause and not fertig:
+        print(f"::notice::In der neuen Saison ist noch keine Woche vorbei. Die Saison {alt['saison']} bleibt stehen.")
+        return
     trade_fehler, meldungen = False, []
     try:
         meldungen = liga.trade_meldungen()
@@ -944,13 +963,14 @@ def main(beispiel=False):
 
     # 1. Welche Wochen fehlen? Fertige bleiben, wie sie sind. Nur direkt nach dem Wochenende
     #    wird die letzte noch einmal geholt, weil ESPN Stats manchmal nachträglich korrigiert.
-    wochen, offen, neu = [], {}, set()
+    wochen, offen, neu, alte = [], {}, set(), {}
     for mp, tage in fertig.items():
         woche, stand = lies(ordner / f"woche-{mp:02d}.json"), lies(ordner / f"stand-{mp:02d}.json")
         frisch = mp == max(fertig) and liga.heute - tage[-1] <= 3
         if (neu or woche is None or stand is None or frisch or woche.get("version") != VERSION
                 or os.environ.get("ALLES_NEU") == "1"):
             print(f"Woche {mp}: {liga.datum(tage[0])} bis {liga.datum(tage[-1])}")
+            alte[mp] = woche
             woche = werte_woche_aus(liga, mp, tage)
             woche["version"] = VERSION
             offen[mp] = (stand, frisch)
@@ -977,6 +997,10 @@ def main(beispiel=False):
         if stand is None:
             stand = festhalten(liga, w["nr"], bis, meldungen, live=frisch)
         rueckblick(liga, wochen[:i + 1], stand, meldungen)
+        # Tipps gelten so, wie sie zuerst online standen. Sonst ließe sich die Trefferquote nachträglich schönrechnen.
+        damals = ((alte.get(w["nr"]) or {}).get("vorschau") or {}).get("duelle")
+        if damals and w["vorschau"]:
+            w["vorschau"]["duelle"] = damals
         schreibe(ordner / f"woche-{w['nr']:02d}.json", w)
         schreibe(ordner / f"stand-{w['nr']:02d}.json", stand)
 
@@ -998,4 +1022,12 @@ def main(beispiel=False):
 
 
 if __name__ == "__main__":
-    main()
+    for warten in (60, 180, None):  # ESPN hat manchmal Aussetzer: dann noch zweimal versuchen
+        try:
+            main()
+            break
+        except (requests.RequestException, ESPNUnknownError) as fehler:
+            if warten is None:
+                abbruch(f"ESPN antwortet gerade nicht ({type(fehler).__name__}). Der nächste Lauf holt es nach.")
+            print(f"::warning::ESPN antwortet nicht ({type(fehler).__name__}), neuer Versuch in {warten} Sekunden.")
+            time.sleep(warten)

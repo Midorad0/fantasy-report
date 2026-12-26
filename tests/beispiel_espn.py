@@ -22,7 +22,9 @@ import report  # noqa: E402
 ET = ZoneInfo("America/New_York")
 START = dt.date(2026, 10, 20)
 HEUTE = dt.date(2026, 12, 21)
-SAISON, TAGE = 2027, 174
+SAISON, TAGE, ENDE = 2027, 174, 167  # ENDE: letzter Tag des Fantasy-Finales
+OHNE_SPIELE = {15, 38, 51, 53, 66, *range(123, 129)}  # wie in echt, hinten die All-Star-Pause
+REGULAER, PLAYOFF_TEAMS = 19, 6
 
 TEAMS = [("Airball United", "AIR"), ("Brettcenter", "BRE"), ("Bankwärmer 05", "BNK"), ("Crunchtime Clowns", "CLO"),
          ("Rebound Rentner", "REN"), ("Zonenverteidiger", "ZON"), ("Freiwurf Fiasko", "FIA"), ("Pick and Stroll", "PNS"),
@@ -43,7 +45,7 @@ class BeispielESPN:
     def __init__(self, sport=None, year=SAISON, league_id=1, cookies=None, logger=None, kategorien=False, tage_melden=True):
         self.r = random.Random(23)
         self.kategorien, self.tage_melden = kategorien, tage_melden
-        self.heute = (HEUTE - START).days + 1
+        self.heute = min((HEUTE - START).days + 1, TAGE + 1)
         self.trades_bis = self.heute
         self._welt()
 
@@ -56,7 +58,7 @@ class BeispielESPN:
             wochentag = (START + dt.timedelta(tag - 1)).weekday()
             clubs = list(range(1, 31))
             r.shuffle(clubs)
-            anzahl = [8, 6, 9, 5, 9, 7, 7][wochentag]
+            anzahl = 0 if tag in OHNE_SPIELE else [8, 6, 9, 5, 9, 7, 7][wochentag]
             frei = [c for c in clubs if tag - 1 not in self.spielplan[c] or r.random() < 0.25]
             for i in range(0, min(anzahl * 2, len(frei) // 2 * 2), 2):
                 spiel = {"awayProTeamId": frei[i], "homeProTeamId": frei[i + 1], "scoringPeriodId": tag,
@@ -92,6 +94,8 @@ class BeispielESPN:
             (47, [(3, 8, k[3][5]), (8, 3, k[8][4])]),
             (58, [(5, 10, k[5][1]), (10, 5, k[10][2])]),
             (62, [(3, 9, k[3][4]), (9, 3, k[9][3])]),
+            (97, [(1, 4, k[1][5]), (4, 1, k[4][6])]),  # an einem Sonntag
+            (120, [(6, 10, k[6][5]), (10, 3, k[10][6]), (3, 6, k[3][7])]),  # drei Teams
         ]
         # Teams unterschiedlich stark machen, sonst entscheidet nur die Zahl der Spiele
         for team, plus in {1: 0, 2: 2, 3: 3, 4: -1, 5: -3, 6: 0, 7: 2, 8: 2, 9: -2, 10: 1}.items():
@@ -149,8 +153,15 @@ class BeispielESPN:
     def punkte(s):
         return round(s["0"] + 1.2 * s["6"] + 1.5 * s["3"] + 3 * s["2"] + 3 * s["1"] - s["11"], 1)
 
+    @staticmethod
+    def espn_woche(tag):
+        """ESPNs Wochen: Montag bis Sonntag, rund um die All-Star-Pause (Woche 18) doppelt so lang."""
+        woche = ((START + dt.timedelta(tag - 1)).toordinal() - 1) // 7 - (START.toordinal() - 1) // 7 + 1
+        return woche - (woche > 18)
+
     def _woche(self, tag):
-        return ((START + dt.timedelta(tag - 1)).toordinal() - 1) // 7 - (START.toordinal() - 1) // 7 + 1
+        """Matchup, zu dem der Tag gehört: Das Finale geht über zwei Wochen, danach zählt ESPN nicht weiter."""
+        return min(self.espn_woche(tag), 22)
 
     def _slots(self, team, tag):
         """Die zehn besten mit Spiel dürfen ran, manche Manager vergessen das auch mal."""
@@ -188,7 +199,7 @@ class BeispielESPN:
         return z
 
     def _seite(self, team, woche, tag=None):
-        tage = [t for t in range(1, self.heute) if self._woche(t) == woche]
+        tage = [t for t in range(1, min(self.heute, ENDE + 1)) if self._woche(t) == woche]
         gestartet, je_tag = {}, {}
         for t in tage:
             for pid, slot in self._slots(team, t).items():
@@ -215,8 +226,12 @@ class BeispielESPN:
             "id": pid, "fullName": p["name"], "proTeamId": p["club"], "defaultPositionId": 1, "stats": stats,
             "injuryStatus": "OUT" if self.heute in p["raus"] else "ACTIVE"}}}
 
-    def _match(self, i, woche, paar, tag=None):
-        heim, gast = self._seite(paar[0], woche, tag), self._seite(paar[1], woche, tag)
+    def _match(self, i, woche, paar, tag=None, art="NONE"):
+        heim = self._seite(paar[0], woche, tag)
+        if paar[1] is None:  # Freilos
+            heim.pop("_summe")
+            return {"id": i, "matchupPeriodId": woche, "home": heim, "playoffTierType": art, "winner": "UNDECIDED"}
+        gast = self._seite(paar[1], woche, tag)
         if self.kategorien:
             h = g = u = 0
             for seite in (heim, gast):
@@ -234,19 +249,43 @@ class BeispielESPN:
         else:
             a, b = heim["totalPoints"], gast["totalPoints"]
         heim.pop("_summe"), gast.pop("_summe")
-        fertig = woche < self._woche(self.heute)
-        return {"id": i, "matchupPeriodId": woche, "home": heim, "away": gast, "playoffTierType": "NONE",
+        fertig = woche < self._woche(self.heute) or self.heute > ENDE
+        return {"id": i, "matchupPeriodId": woche, "home": heim, "away": gast, "playoffTierType": art,
                 "winner": "UNDECIDED" if not fertig else "HOME" if a > b else "AWAY" if b > a else "TIE"}
 
     def _schedule(self):
         self.schedule = [self._match(w * 10 + i, w, paar)
-                         for w in range(1, 24) for i, paar in enumerate(self.paare[(w - 1) % 27])]
+                         for w in range(1, REGULAER + 1) for i, paar in enumerate(self.paare[(w - 1) % 27])]
+        jetzt, haupt, trost = self._woche(self.heute), "WINNERS_BRACKET", "LOSERS_CONSOLATION_LADDER"
+        if jetzt <= REGULAER:
+            return
+        # Playoffs: sechs Teams, die ersten beiden haben ein Freilos. Die Paarungen stehen erst nach der Vorrunde fest.
+        f = self._folge()[1]
+        sieger = lambda m: m["home"]["teamId"] if m["winner"] == "HOME" else m["away"]["teamId"]
+        verlierer = lambda m: m["away"]["teamId"] if m["winner"] == "HOME" else m["home"]["teamId"]
+        a = [self._match(200 + i, 20, p, art=t) for i, (p, t) in enumerate(
+            [((f[0], None), haupt), ((f[1], None), haupt), ((f[2], f[5]), haupt), ((f[3], f[4]), haupt),
+             ((f[6], f[9]), trost), ((f[7], f[8]), trost)])]
+        self.schedule += a
+        if jetzt > 20:
+            b = [self._match(210 + i, 21, p, art=t) for i, (p, t) in enumerate(
+                [((f[0], sieger(a[3])), haupt), ((f[1], sieger(a[2])), haupt),
+                 ((verlierer(a[2]), verlierer(a[3])), "WINNERS_CONSOLATION_LADDER"),
+                 ((sieger(a[4]), sieger(a[5])), trost), ((verlierer(a[4]), verlierer(a[5])), trost)])]
+            self.schedule += b
+        if jetzt > 21:
+            self.schedule += [self._match(220 + i, 22, p, art=t) for i, (p, t) in enumerate(
+                [((sieger(b[0]), sieger(b[1])), haupt), ((verlierer(b[0]), verlierer(b[1])), "WINNERS_CONSOLATION_LADDER"),
+                 ((f[6], f[7]), trost), ((f[8], f[9]), trost)])]
 
     # ---- Antworten
 
-    def get_league(self):
+    def _folge(self):
+        """Tabelle der regulären Saison, die Sieger der beiden Divisionen zuerst."""
         rekord = {t: [0, 0, 0, 0.0] for t in range(1, 11)}
         for m in self.schedule:
+            if m["matchupPeriodId"] > REGULAER:
+                continue
             h, g = m["home"]["teamId"], m["away"]["teamId"]
             if m["winner"] in ("HOME", "AWAY"):
                 s, v = (h, g) if m["winner"] == "HOME" else (g, h)
@@ -255,14 +294,19 @@ class BeispielESPN:
             rekord[h][3] += m["home"]["totalPoints"]
             rekord[g][3] += m["away"]["totalPoints"]
         folge = sorted(rekord, key=lambda t: (-rekord[t][0], -rekord[t][3]))
+        erste = [next(t for t in folge if t % 2 == d) for d in (0, 1)]
+        return rekord, sorted(folge, key=lambda t: t not in erste)
+
+    def get_league(self):
+        rekord, folge = self._folge()
         return {
             "id": 1, "seasonId": SAISON, "scoringPeriodId": self.heute, "schedule": self.schedule,
-            "status": {"currentMatchupPeriod": self._woche(self.heute), "firstScoringPeriod": 1, "finalScoringPeriod": TAGE},
+            "status": {"currentMatchupPeriod": self._woche(self.heute), "firstScoringPeriod": 1, "finalScoringPeriod": ENDE},
             "settings": {
                 "name": "Beispiel-Liga",
-                "scheduleSettings": {"matchupPeriods": {str(w): [w] for w in range(1, 25)}, "periodTypeId": 2,
+                "scheduleSettings": {"matchupPeriods": {str(w): [w] if w < 22 else [22, 23] for w in range(1, 23)}, "periodTypeId": 2,
                                      "divisions": [{"id": 0, "name": "Halle West"}, {"id": 1, "name": "Halle Ost"}],
-                                     "matchupPeriodCount": 19, "playoffTeamCount": 6,
+                                     "matchupPeriodCount": REGULAER, "playoffTeamCount": PLAYOFF_TEAMS,
                                      "playoffMatchupPeriodLengthByRound": {"1": 1, "2": 1, "3": 2}},
                 "rosterSettings": {"lineupSlotCounts": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "11": 3, "12": 3, "13": 1},
                                    "lineupSlotStatLimits": {"15": {"limitValue": 5.714285714285714, "statId": 42}}},
@@ -272,7 +316,7 @@ class BeispielESPN:
                                      for s in (0, 6, 3, 2, 1, 17, 19, 20, 11)]}},
             "teams": [{"id": i, "name": n, "abbrev": k, "divisionId": i % 2, "playoffSeed": folge.index(i) + 1,
                        "record": {"overall": {"wins": rekord[i][0], "losses": rekord[i][1], "ties": 0}},
-                       "transactionCounter": {"trades": sum(any(i in w[:2] for w in wege) for _, wege in self.trades)},
+                       "transactionCounter": {"trades": sum(any(i in w[:2] for w in wege) for tag, wege in self.trades if tag <= self.trades_bis)},
                        "roster": {"entries": [self._eintrag(p, 0, []) for p in self.kader_tag[self.heute][i]]}}
                       for i, (n, k) in enumerate(TEAMS, 1)],
         }
@@ -314,6 +358,14 @@ class BeispielESPN:
     def get_player_card(self, ids, _, zusatz=()):
         return {"players": [self._karte(p) for p in ids]}
 
+    def get(self, params=None, headers=None, extend=""):
+        """ESPNs Wocheneinteilung."""
+        wochen = {}
+        for tag in range(1, TAGE + 1):
+            wochen.setdefault(self.espn_woche(tag), []).append(tag)
+        return {"segments": [{"periodTypes": [{"id": 2, "periods": [
+            {"id": w, "scoringPeriodStart": t[0], "scoringPeriodEnd": t[-1]} for w, t in wochen.items()]}]}]}
+
     def league_get(self, params=None, headers=None, extend=""):
         filt = json.loads(headers["x-fantasy-filter"])
         if "communication" in extend:
@@ -326,7 +378,7 @@ class BeispielESPN:
             vergeben = {p for x in self.kader_tag[self.heute].values() for p in x}
             return {"players": [self._karte(p) for p in self.spieler if p not in vergeben]}
         woche, tag = filt["schedule"]["filterMatchupPeriodIds"]["value"][0], params["scoringPeriodId"]
-        return {"schedule": [self._match(m["id"], woche, (m["home"]["teamId"], m["away"]["teamId"]), tag)
+        return {"schedule": [self._match(m["id"], woche, (m["home"]["teamId"], m.get("away", {}).get("teamId")), tag, m["playoffTierType"])
                              for m in self.schedule if m["matchupPeriodId"] == woche]}
 
 

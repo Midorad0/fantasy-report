@@ -2,9 +2,13 @@ name: Weekly Report
 
 on:
   schedule:
-    # Montag und Dienstag um 11:17 UTC (13:17 Sommerzeit, 12:17 Winterzeit).
-    # Montag kommt der Report, Dienstag holt er nachträgliche Stat-Korrekturen.
-    - cron: "17 11 * * 1,2"
+    # ESPN schließt die Woche in der Nacht ab, gegen 9:30 Uhr deutscher Zeit.
+    # Montag mittags kommt der Report, nachmittags ein zweiter Anlauf, falls GitHub oder ESPN hakt.
+    # Dienstag holt er nachträgliche Stat-Korrekturen.
+    - cron: "17 12 * * 1,2"
+      timezone: "Europe/Berlin"
+    - cron: "47 15 * * 1"
+      timezone: "Europe/Berlin"
   workflow_dispatch:
     inputs:
       alles_neu:
@@ -51,6 +55,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
           git diff --cached --quiet || git commit -m "Report aktualisiert"
+          git pull --rebase
           git push
 
       - uses: actions/upload-pages-artifact@v5

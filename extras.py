@@ -2,10 +2,17 @@
 Zusatzauswertungen für den Wochenreport. Alle Funktionen bekommen nur Daten bis zum Stichtag.
 """
 
+import datetime as dt
 from collections import Counter, defaultdict
 
 BANK, VERLETZT = 12, 13
 POSITIONEN = ("PG", "SG", "SF", "PF", "C")
+
+
+def laenge(woche):
+    """1 für eine normale Woche, 2 für eine Doppelwoche (All-Star-Pause, Finale)."""
+    tage = (dt.date.fromisoformat(woche["bis"]) - dt.date.fromisoformat(woche["von"])).days + 1
+    return max(1, round(tage / 7))
 
 
 def karussell(rechner, kader, trades, datum, tag):
@@ -85,9 +92,10 @@ def aufstellungs_check(rechner, tagesdaten, woche, davor):
     tagesdaten: {tag: {team: [(id, slot, wert)]}} nur mit Spielern, die gespielt haben
     """
     moeglich, spiele = Counter(), Counter()
+    limit = rechner.limit and rechner.limit * laenge(woche)
     for _, teams in sorted(tagesdaten.items()):
         for t, liste in teams.items():
-            if rechner.limit and spiele[t] >= rechner.limit:
+            if limit and spiele[t] >= limit:
                 continue
             werte = {p: w for p, slot, w in liste if slot != VERLETZT and p in rechner.spieler and w > 0}
             start = rechner.aufstellung(sorted(werte, key=lambda p: -werte[p])).values()
@@ -157,10 +165,12 @@ def conferences(wochen, teams):
 
 
 def rekorde(wochen):
-    """Bestmarken der Saison bis zu dieser Woche."""
+    """Bestmarken der Saison bis zu dieser Woche. Doppelwochen zählen nur bei Einzelspielen und Serien mit."""
     raus, letzte = [], wochen[-1]["nr"]
-    seiten = [(t, w, m) for w in wochen for m in w["matchups"] for t in (m["a"], m["b"])]
-    siege = [(w, m) for w in wochen for m in w["matchups"] if not m["unentschieden"]]
+    einfach = [w for w in wochen if laenge(w) == 1]
+    alle = [(t, w, m) for w in wochen for m in w["matchups"] for t in (m["a"], m["b"])]
+    seiten = [(t, w, m) for w in einfach for m in w["matchups"] for t in (m["a"], m["b"])]
+    siege = [(w, m) for w in einfach for m in w["matchups"] if not m["unentschieden"]]
 
     def karte(titel, wert, wer, woche, art="punkte", gegen=None):
         raus.append({"titel": titel, "wert": round(wert, 1), "wer": wer, "gegen": gegen, "woche": woche, "art": art, "neu": woche == letzte})
@@ -177,13 +187,13 @@ def rekorde(wochen):
         karte("Knappster Sieg", diff((w, m)), m["a"]["id"], w["nr"], gegen=m["b"]["id"])
         w, m = max(siege, key=lambda x: x[1]["b"]["score"])
         karte("Bitterste Niederlage", m["b"]["score"], m["b"]["id"], w["nr"], gegen=m["a"]["id"])
-    t, w, _ = max((x for x in seiten if x[0]["bestes"]), key=lambda x: x[0]["bestes"]["punkte"])
+    t, w, _ = max((x for x in alle if x[0]["bestes"]), key=lambda x: x[0]["bestes"]["punkte"])
     karte("Bestes Einzelspiel", t["bestes"]["punkte"], t["bestes"]["name"], w["nr"], gegen=t["id"], art="spieler")
     t, w, _ = max((x for x in seiten if x[0]["top"]), key=lambda x: x[0]["top"][0]["punkte"])
     karte("Beste Spieler-Woche", t["top"][0]["punkte"], t["top"][0]["name"], w["nr"], gegen=t["id"], art="spieler")
 
     lauf, best = {}, {True: (0, None, 0), False: (0, None, 0)}
-    for w in wochen:
+    for w in (w for w in wochen if not w["playoffs"]):
         for m in w["matchups"]:
             for t, gewonnen in ((m["a"]["id"], True), (m["b"]["id"], False)):
                 if m["unentschieden"]:

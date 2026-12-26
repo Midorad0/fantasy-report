@@ -8,7 +8,6 @@ die Website bleibt unverändert. Das Ergebnis steht gepackt im Protokoll des Lau
 import base64
 import gzip
 import json
-import os
 import shutil
 import sys
 import tempfile
@@ -47,5 +46,3 @@ for Morgen.spaeter, tag in enumerate(("montag", "dienstag")):
     packe(f"{tag}-index", index)
     for art in ("woche", "stand"):
         packe(f"{tag}-{art}-{nr:02d}", json.loads((ordner / str(index["saison"]) / f"{art}-{nr:02d}.json").read_text()))
-if os.environ.get("NACHSEHEN"):
-    import nachsehen  # noqa: F401

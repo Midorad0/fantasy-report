@@ -27,8 +27,10 @@ def naechste_woche(rechner, kader, tag, tage, form):
     return erwartet
 
 
-def siegchance(a, b):
-    return 0.5 * (1 + math.erf((a - b) / (STREUUNG * math.sqrt(2)) / math.sqrt(2)))
+def siegchance(a, b, wochen=1):
+    """Über zwei Wochen gleicht sich Pech teilweise aus, deshalb schrumpft die Streuung."""
+    streuung = STREUUNG / math.sqrt(wochen)
+    return 0.5 * (1 + math.erf((a - b) / (streuung * math.sqrt(2)) / math.sqrt(2)))
 
 
 def saison_durchspielen(staerke, tabelle, gespielt, rest, plaetze, divisionen, laengen, zufall):

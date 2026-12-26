@@ -25,4 +25,3 @@ jobs:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           SWID: ${{ secrets.SWID }}
           SEASON: ${{ vars.SEASON }}
-          NACHSEHEN: "1"

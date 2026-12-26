@@ -228,7 +228,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 </style>
 <section id="vorschau"><div class="innen">
   <h2 id="vorKopf">Vorschau</h2>
-  <p class="vor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
+  <p class="vor" id="vorVor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
   <p id="quote" hidden></p>
   <div id="duelle2"></div>
 </div></section>
@@ -374,6 +374,7 @@ footer .innen{padding-block:26px}
 </style>
 <section id="rekordteil"><div class="innen">
   <h2>Rekordbuch der Saison</h2>
+  <p class="vor" id="rekordVor" hidden>Doppelwochen zählen nur bei den Einzelspielen mit, sonst wäre jeder Wochenrekord sofort weg.</p>
   <div id="rekorde" class="num"></div>
 </div></section>
 
@@ -418,6 +419,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const zahl = (x, min = 0, max = 1) => (Math.abs(x) < .05 ? 0 : x).toLocaleString('de-DE', {minimumFractionDigits: min, maximumFractionDigits: max}).replace('-', '−');
 const tag = (iso, opt) => new Date(iso + 'T12:00').toLocaleDateString('de-DE', opt);
 const kurz = iso => tag(iso, {day: 'numeric', month: 'long'});
+const doppelt = w => (new Date(w.bis) - new Date(w.von)) / 864e5 > 8;
 const spiele = n => n + (n === 1 ? ' Spiel' : ' Spiele');
 const laden = pfad => fetch(pfad, {cache: 'no-cache'}).then(r => { if (!r.ok) throw Error(pfad + ': ' + r.status); return r.json(); });
 let I, alleTrades = false;
@@ -536,9 +538,9 @@ function powerRanking(w) {
 /* ---- Tabelle */
 function glueckErklaeren(w) {
   const andere = w.tabelle.length - 1;
-  $('glueckVor').textContent = `Stand nach Woche ${w.nr}. Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
+  $('glueckVor').textContent = `${w.playoffs ? 'Endstand der regulären Saison' : 'Stand nach Woche ' + w.nr}. Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
   const verlierer = w.matchups.filter(m => !m.unentschieden).map(m => m.b).sort((x, y) => w.alle[y.id].siege - w.alle[x.id].siege)[0];
-  if (!verlierer) { $('glueckBeispiel').textContent = ''; return; }
+  if (!verlierer || w.playoffs) { $('glueckBeispiel').textContent = ''; return; }
   const r = w.alle[verlierer.id], n = r.siege + r.niederlagen + r.unentschieden, v = r.siege + r.unentschieden / 2;
   $('glueckBeispiel').innerHTML = `<b>Beispiel aus Woche ${w.nr}:</b> ${esc(team(verlierer.id))} hätte ${zahl(v)} der ${n} anderen Teams geschlagen, das sind ${zahl(v / n, 2, 2)} verdiente Siege. Das eigene Matchup ging trotzdem verloren, also 0 echte Siege. Für diese Woche heißt das: ${zahl(v / n, 2, 2)} Siege Pech.`;
 }
@@ -571,6 +573,7 @@ function vorschau(w) {
   $('vorschau').hidden = !V || !V.duelle.length;
   if (!V) return;
   $('vorKopf').textContent = `Vorschau auf Woche ${V.nr}`;
+  $('vorVor').textContent = `${kurz(V.von)} bis ${kurz(V.bis)}${doppelt(V) ? ', eine Doppelwoche' : ''}. Wer gewinnt? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.`;
   $('quote').hidden = !V.bilanz.gesamt;
   $('quote').innerHTML = `<span class="marke">Bisher richtig getippt: ${V.bilanz.richtig} von ${V.bilanz.gesamt} Matchups</span>`;
   const seite = (t, c) => `<div><h3>${esc(team(t.id))}</h3><p class="eng num">${Math.round(c * 100)} %</p></div>`;
@@ -611,7 +614,7 @@ function karussell(w) {
 
 /* ---- Zusätze im Bereich Saison */
 function saison(w) {
-  const n = I.wochen.findIndex(x => x.nr === w.nr) + 1;
+  const n = w.regulaer ?? I.wochen.findIndex(x => x.nr === w.nr) + 1;
   $('tauschteil').hidden = !w.tausch;
   if (w.tausch) $('tausch').innerHTML = w.tausch.map(t => {
     const von = Math.min(t.schlecht, t.echt), bis = Math.max(t.best, t.echt);
@@ -620,9 +623,10 @@ function saison(w) {
   }).join('');
   const C = w.conferences;
   $('conferences').hidden = !C;
-  if (C) $('conferences').innerHTML = C.map((c, i) => `<div class="${'xy'[i]}"><h2>${esc(c.name)}</h2><p class="eng num zahl">${c.siege}</p><p>${c.siege === 1 ? 'Sieg' : 'Siege'} im direkten Duell, ${c.woche} davon in Woche ${w.nr}</p><p>Ø ${zahl(c.schnitt, 0, 0)} Punkte pro Team und Woche</p></div>`).join('');
+  if (C) $('conferences').innerHTML = C.map((c, i) => `<div class="${'xy'[i]}"><h2>${esc(c.name)}</h2><p class="eng num zahl">${c.siege}</p><p>${c.siege === 1 ? 'Sieg' : 'Siege'} im direkten Duell${w.playoffs ? '' : `, ${c.woche} davon in Woche ${w.nr}`}</p><p>Ø ${zahl(c.schnitt, 0, 0)} Punkte pro Team und Woche</p></div>`).join('');
   const R = w.rekorde;
   $('rekordteil').hidden = !R;
+  $('rekordVor').hidden = !I.wochen.some(x => x.nr <= w.nr && doppelt(x));
   if (R) $('rekorde').innerHTML = R.map(x => {
     const wer = x.art === 'spieler' ? x.wer : team(x.wer);
     const was = x.art === 'spieler' ? `für ${team(x.gegen)}, Woche ${x.woche}` : x.gegen ? `gegen ${team(x.gegen)}, Woche ${x.woche}` : x.art === 'serie' ? `erreicht in Woche ${x.woche}` : `Woche ${x.woche}`;
@@ -661,10 +665,11 @@ async function zeige(nr) {
 const BEREICHE = ['woche', 'ranking', 'trades', 'saison'];
 let geladen = 0;
 function ausHash() {
-  const m = location.hash.match(/^#woche-(\d+)(?:-([a-z]+))?$/), n = +(m?.[1] ?? 0);
+  const m = location.hash.match(/^#(?:woche-(\d+)-?)?([a-z]*)$/), n = +(m?.[1] ?? 0);
   return {nr: I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr, bereich: BEREICHE.includes(m?.[2]) ? m[2] : 'woche'};
 }
-const adresse = (nr, bereich) => `#woche-${nr}${bereich === 'woche' ? '' : '-' + bereich}`;
+// Die neueste Woche steht ohne Nummer in der Adresse, damit ein Lesezeichen nächste Woche nicht veraltet.
+const adresse = (nr, bereich) => nr === I.wochen.at(-1).nr ? '#' + bereich : `#woche-${nr}${bereich === 'woche' ? '' : '-' + bereich}`;
 const gehe = nr => { location.hash = adresse(nr, ausHash().bereich); };
 const schritt = d => { const i = I.wochen.findIndex(w => w.nr === geladen) + d; if (I.wochen[i]) gehe(I.wochen[i].nr); };
 async function wechsle() {
@@ -698,6 +703,12 @@ async function wechsle() {
     $('weiter').onclick = () => schritt(1);
     $('mehrTrades').onclick = () => { alleTrades = true; zeige(+$('woche').value); };
     addEventListener('hashchange', wechsle);
+    // Bleibt die Seite tagelang offen, holt sie sich beim Zurückkommen den neuen Report.
+    document.addEventListener('visibilitychange', async () => {
+      if (document.hidden) return;
+      const neu = await laden('data/index.json').catch(() => I);
+      if (neu.stand !== I.stand) location.reload();
+    });
     await wechsle();
   } catch (f) {
     $('schlagzeile').textContent = 'Der Report lädt gerade nicht';
