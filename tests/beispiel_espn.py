@@ -88,6 +88,7 @@ class BeispielESPN:
             (38, [(1, 6, k[1][2]), (6, 1, k[6][2])]),
             (47, [(3, 8, k[3][5]), (8, 3, k[8][4])]),
             (58, [(5, 10, k[5][1]), (10, 5, k[10][2])]),
+            (62, [(3, 9, k[3][4]), (9, 3, k[9][3])]),
         ]
         # Teams unterschiedlich stark machen, sonst entscheidet nur die Zahl der Spiele
         for team, plus in {1: 0, 2: 2, 3: 3, 4: -1, 5: -3, 6: 0, 7: 2, 8: 2, 9: -2, 10: 1}.items():
@@ -96,6 +97,7 @@ class BeispielESPN:
         # Damit bei den Trades etwas passiert: ein Ausfall, ein Aufsteiger
         self.spieler[k[1][2]]["raus"] = set()
         self.spieler[k[6][2]]["raus"] = set(range(38, 200))
+        self.spieler[k[9][3]]["raus"] = set(range(1, 200))  # spielt die ganze Saison nicht, nur Prognose
         self.spieler[k[9][2]]["form"] = {t: 9 for t in range(25, 200)}
         self.spieler[k[7][4]]["form"] = {t: -18 for t in range(12, 200)}
 
@@ -275,6 +277,9 @@ class BeispielESPN:
         gesamt = self._summe([self.leistung[pid, t] for t in tage]) if tage else {}
         stats = [{"id": f"00{SAISON}", "scoringPeriodId": 0, "seasonId": SAISON, "statSourceId": 0, "statSplitTypeId": 0,
                   "stats": gesamt, "appliedTotal": sum(self.punkte(self.leistung[pid, t]) for t in tage)}]
+        stats.append({"id": f"10{SAISON}", "scoringPeriodId": 0, "seasonId": SAISON, "statSourceId": 1, "statSplitTypeId": 0,
+                      "stats": {"0": 1500.0, "42": 60.0}, "appliedAverage": self.spieler[pid]["staerke"],
+                      "appliedTotal": self.spieler[pid]["staerke"] * 60})
         stats += [self._stat(pid, t) for t in range(1, self.heute) if t in self.spielplan[self.spieler[pid]["club"]]]
         return {"id": pid, "player": {"id": pid, "fullName": self.spieler[pid]["name"], "stats": stats}}
 

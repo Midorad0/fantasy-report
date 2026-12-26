@@ -50,6 +50,7 @@ GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
 # Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
 NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
 VORLAUF = 5  # So viele Spiele zählt der Schnitt von vor dem Trade mit
+ERSATZ = 0.85  # Vergleichswert: dieser Anteil vom Schnitt der zehn besten freien Spieler
 
 
 # ---------------------------------------------------------------- Kleinkram
@@ -520,11 +521,20 @@ def saisonschnitt(liga, spieler):
     return None
 
 
+def prognose(liga, spieler):
+    """ESPNs Vorhersage pro Spiel, für alle, die diese Saison kaum gespielt haben."""
+    for s in spieler.get("stats", []):
+        if s.get("statSourceId") == 1 and s.get("statSplitTypeId") == 0 and s.get("seasonId") == liga.saison:
+            spiele = (s.get("stats") or {}).get("42") or 0
+            return liga.wert(s) / spiele if spiele else (s.get("appliedAverage") or None)
+    return None
+
+
 def ersatzniveau(liga):
-    """Was ein guter freier Spieler bringt. Nur was darüber liegt, ist im Trade etwas wert."""
+    """Was ein ordentlicher freier Spieler bringt. Nur was darüber liegt, ist im Trade etwas wert."""
     werte = [saisonschnitt(liga, p["player"]) for p in liga.freie_spieler()]
     beste = sorted((w for w in werte if w), reverse=True)[:10]
-    return sum(beste) / len(beste) if beste else 0
+    return ERSATZ * sum(beste) / len(beste) if beste else 0
 
 
 def bewerte_trades(liga, wochen):
@@ -540,17 +550,20 @@ def bewerte_trades(liga, wochen):
         for _, _, pid in t["wege"]:
             karte = karten.get(pid)
             if not karte:
-                spieler[pid] = {"name": "Unbekannt", "vorher": 0, "seit": None, "spiele": 0, "wert": 0, "ruf": 0}
+                spieler[pid] = {"name": "Unbekannt", "vorher": 0, "prognose": False,
+                                "seit": None, "spiele": 0, "wert": 0, "ruf": 0}
                 continue
             werte = tageswerte(liga, karte)
             davor = [v for d, v in werte.items() if d <= tag]
             danach = [v for d, v in werte.items() if d > tag]
-            vorher = (sum(davor) / len(davor) if len(davor) >= 3
-                      else saisonschnitt(liga, karte["player"]) or (sum(werte.values()) / len(werte) if werte else 0))
+            vorher = (sum(davor) / len(davor) if len(davor) >= 3 else saisonschnitt(liga, karte["player"]))
+            geschaetzt = None if vorher else prognose(liga, karte["player"])
+            vorher = vorher or geschaetzt or (sum(werte.values()) / len(werte) if werte else 0)
             niveau = (sum(danach) + VORLAUF * vorher) / (len(danach) + VORLAUF)
             spieler[pid] = {
                 "name": re.sub(r"\s+", " ", karte["player"]["fullName"]),
                 "vorher": rund(vorher),
+                "prognose": bool(geschaetzt),
                 "seit": rund(sum(danach) / len(danach)) if danach else None,
                 "spiele": len(danach),
                 "wert": max(0, niveau - ersatz) * (len(danach) + VORLAUF),
@@ -567,7 +580,7 @@ def bewerte_trades(liga, wochen):
                 "note": next(note for grenze, note in NOTEN if anteil >= grenze),
                 "anteil": round(anteil, 3),
                 "bilanz": rund(plus - minus),
-                "bekommt": [{k: p[k] for k in ("name", "vorher", "seit", "spiele")} for p in rein],
+                "bekommt": [{k: p[k] for k in ("name", "vorher", "prognose", "seit", "spiele")} for p in rein],
             })
         seiten.sort(key=lambda s: -s["bilanz"])
         spiele_seit = [p["spiele"] for p in spieler.values()]
@@ -590,6 +603,8 @@ def trade_text(liga, seiten, spiele):
     a, b = liga.teamname(oben["id"]), liga.teamname(unten["id"])
     if spiele == 0:
         return "Seit dem Trade hat noch niemand gespielt. Die Noten beruhen auf den Leistungen davor."
+    if spiele < 3:
+        return "Noch zu früh für ein Urteil. Bisher zählen vor allem die Leistungen vor dem Trade."
     ausfall = [p["name"] for p in unten["bekommt"] if p["seit"] is None]
     if oben["note"] == 3 and unten["note"] == 3:
         return "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."

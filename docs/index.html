@@ -170,8 +170,8 @@ details[open]>summary::before{transform:rotate(45deg)}
   <div id="trades"></div>
   <button id="mehrTrades" hidden>Alle Trades anzeigen</button>
   <details class="erklaer" id="erklaer"><summary>So entstehen die Noten</summary>
-    <p>Für jeden Spieler zählt, wie viel er pro Spiel mehr bringt als ein guter freier Spieler, mal der Zahl seiner Spiele seit dem Trade. Damit ein einzelner Abend nicht alles entscheidet, fließt sein Schnitt von vorher mit fünf Spielen ein.</p>
-    <p>Dann wird verglichen: Welchen Anteil am Gesamtwert des Trades hat ein Team bekommen? Ab 65 % gibt es eine 1, ab 54 % eine 2, ab 46 % eine 3, ab 38 % eine 4, ab 28 % eine 5, darunter eine 6. Was ein Team auf einer Position gebraucht hat, weiß die Formel nicht.</p>
+    <p>Für jeden Spieler zählt, wie viel er pro Spiel mehr bringt als ein ordentlicher freier Spieler, mal der Zahl seiner Spiele seit dem Trade. Damit ein einzelner Abend nicht alles entscheidet, fließt sein Schnitt von vorher mit fünf Spielen ein. Ob ein Team ihn später weitergibt, spielt keine Rolle.</p>
+    <p>Dann wird verglichen: Welchen Anteil am Gesamtwert des Trades hat ein Team bekommen? Ab 65 % gibt es eine 1, ab 54 % eine 2, ab 46 % eine 3, ab 38 % eine 4, ab 28 % eine 5, darunter eine 6. Was ein Team auf einer Position gebraucht hat, weiß die Formel nicht. Den besten und den schlechtesten Deal gibt es erst, wenn ein Trade zwei Wochen alt ist.</p>
     <p id="katHinweis" hidden>Eure Liga spielt mit Kategorien. Für die Trades und die Spieler-Titel wird eine Statline deshalb in Wertpunkte umgerechnet: Punkte ×1, Rebounds ×1,2, Assists ×1,5, Steals und Blocks ×3, Dreier ×0,5, Turnover ×−1.</p>
   </details>
 </div></section>
@@ -281,22 +281,25 @@ function trades(w) {
     $('tradeVor').textContent = I.tradeFehler ? 'Die Trades konnten nicht geladen werden. Wahrscheinlich sind die ESPN-Cookies abgelaufen.' : 'Bisher hat sich niemand getraut. Sobald der erste Trade durch ist, gibt es hier Noten.';
     $('trades').innerHTML = ''; $('mehrTrades').hidden = true; return;
   }
-  const alle = T.flatMap(t => t.seiten.map(s => ({...s, t})));
+  const reif = T.filter(t => !t.vorlaeufig);
+  const alle = (reif.length ? reif : T).flatMap(t => t.seiten.map(s => ({...s, t})));
   const gut = alle.reduce((x, y) => y.anteil > x.anteil ? y : x), schlecht = alle.reduce((x, y) => y.anteil < x.anteil ? y : x);
   const gross = T.find(t => t.blockbuster);
   const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}</p></div>`;
   $('beste').innerHTML = `<div><h3>Größter Blockbuster</h3><p class="eng">${gross.seiten.map(s => esc(team(s.id))).join(' und ')}</p><p class="klein">${gross.seiten.map(namen).join(' gegen ')}</p></div>`
     + (T.length > 1 || gut.anteil > .54 ? deal('Bester Deal', gut) + deal('Schlechtester Deal', schlecht) : '');
-  const neu = t => t.woche === w.nr;
+  const letzte = w.nr === I.wochen.at(-1).nr;
+  const frisch = t => letzte && t.datum > w.bis;
+  const neu = t => t.woche === w.nr || frisch(t);
   const folge = [...T].sort((x, y) => neu(y) - neu(x));
   const zeigen = alleTrades ? folge : folge.slice(0, Math.max(3, T.filter(neu).length));
   $('trades').innerHTML = zeigen.map(t => `<article class="trade"><div class="kopfz"><b>${tag(t.datum, {day: 'numeric', month: 'long', year: 'numeric'})}</b>
-    ${neu(t) ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
+    ${frisch(t) ? '<span class="marke">Gerade erst passiert</span>' : neu(t) ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
     ${t.vorlaeufig ? '<span class="leise">Noten noch vorläufig</span>' : ''}</div>
     <div class="seiten">${t.seiten.map(s => `<div class="seite"><div class="oben">${note(s.note)}<h3>${esc(team(s.id))}</h3></div>
       <table class="num"><thead><tr><th>bekommt</th><th>Schnitt vorher</th><th>Schnitt seitdem</th><th>Spiele</th></tr></thead><tbody>${s.bekommt.map(p =>
-        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${p.spiele}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
-    <p class="urteil">${esc(t.text)}</p></article>`).join('');
+        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}${p.prognose ? '*' : ''}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${p.spiele}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+    <p class="urteil">${esc(t.text)}</p>${t.seiten.some(s => s.bekommt.some(p => p.prognose)) ? '<p class="leise" style="font-size:16px;margin-top:6px">* ESPN-Prognose, weil es vor dem Trade kaum Spiele gab.</p>' : ''}</article>`).join('');
   $('mehrTrades').hidden = zeigen.length === T.length;
   $('mehrTrades').textContent = `Alle ${T.length} Trades anzeigen`;
 }
