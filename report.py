@@ -52,9 +52,9 @@ GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
 
 # Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
 NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
-VERSION = 3  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
+VERSION = 4  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
 
-VORLAUF = 5  # So viele Spiele zählt der Schnitt von vor dem Trade mit
+VORLAUF = 5  # Bis zu so vielen möglichen Spielen hilft der Schnitt von vor dem Trade aus
 ERSATZ = 0.85  # Vergleichswert: dieser Anteil vom Schnitt der zehn besten freien Spieler
 
 
@@ -668,11 +668,10 @@ def bewerte_trades(liga, wochen, meldungen, rechner, kader, heute):
             danach = [v for d, v in s["tage"].items() if tag < d <= heute]
             geschaetzt = len(davor) < 3
             vorher = rechner.niveau(pid, tag) if geschaetzt else sum(davor) / len(davor)
-            niveau = (sum(danach) + VORLAUF * vorher) / (len(danach) + VORLAUF)
-            # Wer nicht spielt, bringt nichts: Es zählen die echten Spiele. Nur kurz nach dem
-            # Trade gibt es einen Puffer, der nach zehn möglichen Spielen aufgebraucht ist.
+            # Wer nicht spielt, bringt nichts: Es zählen die echten Punkte aus echten Spielen.
+            # Nur direkt nach dem Trade füllt der Schnitt von vorher die fehlenden Spiele auf.
             moeglich = max(len(danach), sum(tag < d <= heute for d in rechner.plan.get(s["club"], ())))
-            zaehlt = len(danach) + max(0, VORLAUF - moeglich / 2)
+            puffer = max(0, VORLAUF - moeglich)
             spieler[pid] = {
                 "name": s["name"],
                 "vorher": rund(vorher),
@@ -680,7 +679,7 @@ def bewerte_trades(liga, wochen, meldungen, rechner, kader, heute):
                 "seit": rund(sum(danach) / len(danach)) if danach else None,
                 "spiele": len(danach),
                 "moeglich": moeglich,
-                "wert": max(0, niveau - ersatz) * zaehlt,
+                "wert": max(0, sum(danach) + puffer * vorher - ersatz * (len(danach) + puffer)),
                 "ruf": max(0, vorher - ersatz * 0.5),
             }
         seiten = []
@@ -714,8 +713,8 @@ def bewerte_trades(liga, wochen, meldungen, rechner, kader, heute):
 def trade_text(liga, seiten, spiele, spieler):
     satz = trade_urteil(liga, seiten, spiele)
     # Lange Ausfälle gehören dazu, sonst sieht der Schnitt besser aus, als der Trade war.
-    selten = [p for p in spieler if 0 < p["spiele"] < p["moeglich"] / 2 and p["moeglich"] >= 5]
-    if selten and spiele >= 3:
+    selten = [p for p in spieler if 0 < p["spiele"] < p["moeglich"] / 2 and p["moeglich"] >= VORLAUF]
+    if selten and spiele >= 3 and "Pech" not in satz:
         p = max(selten, key=lambda p: p["ruf"])
         satz += f" {p['name']} war seitdem nur in {p['spiele']} von {p['moeglich']} Spielen dabei."
     return satz
@@ -728,11 +727,13 @@ def trade_urteil(liga, seiten, spiele):
         return "Seit dem Trade hat noch niemand gespielt. Die Noten beruhen auf den Leistungen davor."
     if spiele < 3:
         return "Noch zu früh für ein Urteil. Bisher zählen vor allem die Leistungen vor dem Trade."
-    ausfall = [p["name"] for p in unten["bekommt"] if p["seit"] is None]
+    ausfall = [p for p in unten["bekommt"] if p["spiele"] < p["moeglich"] / 2 and p["moeglich"] >= VORLAUF]
     if oben["note"] == 3 and unten["note"] == 3:
         return "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
     if oben["note"] == 1 and ausfall:
-        return f"{a} profitiert auch vom Pech der anderen Seite: {', '.join(ausfall)} stand seitdem nicht auf dem Feld."
+        p = max(ausfall, key=lambda p: p["vorher"])
+        wann = f"nur in {p['spiele']} von {p['moeglich']} Spielen dabei" if p["spiele"] else "in keinem einzigen Spiel dabei"
+        return f"{a} profitiert auch vom Pech der anderen Seite: {p['name']} war seitdem {wann}."
     if oben["note"] == 1 and unten["note"] == 6:
         return f"Das war Diebstahl bei Tageslicht. {a} sagt danke, {b} sollte die Trade-Anfragen erst mal stummschalten."
     if oben["note"] == 1:
