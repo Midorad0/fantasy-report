@@ -43,8 +43,12 @@ anfragen = mit([Antwort(400, {"errors": ["Segment not found"]}), Antwort(200, {"
 assert melden.sende(*montag, "https://seite/") == "Nachricht verschickt." and len(anfragen) == 2
 inhalt, kopf = anfragen[0]
 assert kopf["Authorization"] == "Key geheim" and inhalt["idempotency_key"] == montag[2] and inhalt["url"] == "https://seite/"
-mit([Antwort(200, {"id": "", "errors": ["All included players are not subscribed"]})])
-assert "niemand" in melden.sende(*montag, "https://seite/")
+leer = Antwort(200, {"id": "", "errors": ["All included players are not subscribed"]})
+anfragen = mit([leer] * len(melden.AN_ALLE))
+assert "niemand" in melden.sende(*montag, "https://seite/") and len(anfragen) == len(melden.AN_ALLE)
+# Eine leere Gruppe darf nicht das Ende sein, und die Kennung bleibt gleich, damit nichts doppelt ankommt
+anfragen = mit([leer, Antwort(200, {"id": "x"})])
+assert melden.sende(*montag, "https://seite/") == "Nachricht verschickt." and len({a["idempotency_key"] for a, _ in anfragen}) == 1
 anfragen = mit([Antwort(403, {"errors": ["Access denied"]})])
 try:
     melden.sende(*montag, "https://seite/")

@@ -21,8 +21,8 @@ import requests
 DATEN = Path(os.environ.get("DATEN_ORDNER", Path(__file__).parent / "docs" / "data"))
 API = "https://api.onesignal.com"
 ADRESSE = API + "/notifications?c=push"
-# Alle Abonnenten: Die Standardgruppen heißen je nach Alter des OneSignal-Kontos anders, zur Not geht es über einen Filter
-AN_ALLE = [{"included_segments": ["Total Subscriptions"]}, {"included_segments": ["Subscribed Users"]}, {"included_segments": ["All"]},
+# Alle Abonnenten. "All" gilt immer, "Total Users" heißt die Standardgruppe im Konto, zur Not geht es über einen Filter.
+AN_ALLE = [{"included_segments": ["All"]}, {"included_segments": ["Total Users"]},
            {"filters": [{"field": "session_count", "relation": ">", "value": "0"}]}]
 
 def app_id():
@@ -49,13 +49,13 @@ def kopf():
 
 
 def diagnose():
-    """Schreibt ins Protokoll, welche Gruppen es bei OneSignal gibt und wie viele Geräte darin sind."""
-    antwort = requests.get(f"{API}/apps/{app_id()}/segments", headers=kopf(), timeout=30)
-    print("Gruppen:", antwort.status_code, [g.get("name") for g in antwort.json().get("segments", [])] or antwort.text[:300])
-    for ziel in AN_ALLE:
-        frage = {"app_id": app_id(), "target_channel": "push", "included_segments": ["All"]} | ziel
-        antwort = requests.post(API + "/notifications/count-unsaved", json=frage, headers=kopf(), timeout=30)
-        print("Empfänger", json.dumps(ziel), antwort.status_code, antwort.text[:300])
+    """Schreibt ins Protokoll, wie viele Geräte OneSignal gerade kennt."""
+    try:
+        antwort = requests.post(API + "/notifications/count-unsaved", headers=kopf(), timeout=30,
+                                json={"app_id": app_id(), "included_segments": ["All"], "target_channel": "push"})
+        print("Geräte mit eingeschalteter Glocke:", antwort.json().get("count", antwort.text[:200]))
+    except (requests.RequestException, ValueError) as fehler:
+        print("Geräte nicht gezählt:", fehler)
 
 
 def sende(titel, text, kennung, seite):
@@ -89,8 +89,8 @@ def main():
         print("Benachrichtigungen sind nicht eingerichtet.")
         return
     seite = os.environ.get("SEITE", "").rstrip("/") + "/"
+    diagnose()
     if "--test" in sys.argv:
-        diagnose()
         was = "Test: Die Glocke funktioniert", "So meldet sich ab jetzt jeden Montag der neue Report.", str(uuid.uuid4())
     else:
         index = json.loads((DATEN / "index.json").read_text(encoding="utf-8"))
