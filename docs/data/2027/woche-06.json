@@ -1,0 +1,425 @@
+{
+ "nr": 6,
+ "von": "2026-11-23",
+ "bis": "2026-11-29",
+ "playoffs": false,
+ "matchups": [
+  {
+   "a": {
+    "id": 5,
+    "spiele": 38,
+    "bank": 161.1,
+    "bestes": {
+     "name": "Cedric Vandermeer",
+     "punkte": 56.3
+    },
+    "top": [
+     {
+      "name": "Jonas Kowal",
+      "punkte": 148.3,
+      "spiele": 4
+     },
+     {
+      "name": "Malik Petrovski",
+      "punkte": 136.0,
+      "spiele": 3
+     },
+     {
+      "name": "Cedric Vandermeer",
+      "punkte": 131.9,
+      "spiele": 3
+     }
+    ],
+    "score": 1183.5,
+    "schnitt": 31.14
+   },
+   "b": {
+    "id": 7,
+    "spiele": 31,
+    "bank": 240.7,
+    "bestes": {
+     "name": "Rasmus Ashgrove",
+     "punkte": 71.2
+    },
+    "top": [
+     {
+      "name": "Oskar Ashgrove",
+      "punkte": 214.0,
+      "spiele": 4
+     },
+     {
+      "name": "Rasmus Ashgrove",
+      "punkte": 181.2,
+      "spiele": 4
+     },
+     {
+      "name": "Niko Vandermeer",
+      "punkte": 152.4,
+      "spiele": 4
+     }
+    ],
+    "score": 1160.6,
+    "schnitt": 37.44
+   },
+   "unentschieden": false,
+   "mehrSpiele": 5,
+   "kippt": true
+  },
+  {
+   "a": {
+    "id": 10,
+    "spiele": 39,
+    "bank": 71.8,
+    "bestes": {
+     "name": "Amadou Lindqvist",
+     "punkte": 81.0
+    },
+    "top": [
+     {
+      "name": "Ivo Lindqvist",
+      "punkte": 167.8,
+      "spiele": 3
+     },
+     {
+      "name": "Amadou Lindqvist",
+      "punkte": 163.4,
+      "spiele": 3
+     },
+     {
+      "name": "Jonas Osterholt",
+      "punkte": 146.2,
+      "spiele": 3
+     }
+    ],
+    "score": 1451.4,
+    "schnitt": 37.22
+   },
+   "b": {
+    "id": 2,
+    "spiele": 39,
+    "bank": 55.7,
+    "bestes": {
+     "name": "Bastian Castellan",
+     "punkte": 66.7
+    },
+    "top": [
+     {
+      "name": "Amadou Redfern",
+      "punkte": 176.4,
+      "spiele": 4
+     },
+     {
+      "name": "Quincy Ashgrove",
+      "punkte": 147.8,
+      "spiele": 4
+     },
+     {
+      "name": "Tarek Quill",
+      "punkte": 144.0,
+      "spiele": 4
+     }
+    ],
+    "score": 1422.5,
+    "schnitt": 36.47
+   },
+   "unentschieden": false,
+   "mehrSpiele": null,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 1,
+    "spiele": 43,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Jonas Redfern",
+     "punkte": 52.8
+    },
+    "top": [
+     {
+      "name": "Malik Thornbury",
+      "punkte": 175.8,
+      "spiele": 4
+     },
+     {
+      "name": "Luka Lindqvist",
+      "punkte": 172.1,
+      "spiele": 4
+     },
+     {
+      "name": "Emeka Fairweather",
+      "punkte": 145.8,
+      "spiele": 4
+     }
+    ],
+    "score": 1414.5,
+    "schnitt": 32.9
+   },
+   "b": {
+    "id": 6,
+    "spiele": 41,
+    "bank": 87.1,
+    "bestes": {
+     "name": "Rasmus Kowal",
+     "punkte": 73.7
+    },
+    "top": [
+     {
+      "name": "Cedric Thornbury",
+      "punkte": 221.5,
+      "spiele": 4
+     },
+     {
+      "name": "Rasmus Kowal",
+      "punkte": 192.7,
+      "spiele": 3
+     },
+     {
+      "name": "Cedric Quill",
+      "punkte": 119.8,
+      "spiele": 5
+     }
+    ],
+    "score": 1369.3,
+    "schnitt": 33.4
+   },
+   "unentschieden": false,
+   "mehrSpiele": 1,
+   "kippt": true
+  },
+  {
+   "a": {
+    "id": 8,
+    "spiele": 41,
+    "bank": 219.7,
+    "bestes": {
+     "name": "Rasmus Fairweather",
+     "punkte": 71.1
+    },
+    "top": [
+     {
+      "name": "Rasmus Fairweather",
+      "punkte": 185.3,
+      "spiele": 3
+     },
+     {
+      "name": "Oskar Vandermeer",
+      "punkte": 182.2,
+      "spiele": 4
+     },
+     {
+      "name": "Rasmus Osterholt",
+      "punkte": 154.2,
+      "spiele": 3
+     }
+    ],
+    "score": 1519.4,
+    "schnitt": 37.06
+   },
+   "b": {
+    "id": 4,
+    "spiele": 42,
+    "bank": 85.0,
+    "bestes": {
+     "name": "Quincy Petrovski",
+     "punkte": 73.3
+    },
+    "top": [
+     {
+      "name": "Ivo Quill",
+      "punkte": 209.4,
+      "spiele": 4
+     },
+     {
+      "name": "Niko Lindqvist",
+      "punkte": 189.3,
+      "spiele": 4
+     },
+     {
+      "name": "Quincy Petrovski",
+      "punkte": 159.5,
+      "spiele": 3
+     }
+    ],
+    "score": 1355.0,
+    "schnitt": 32.26
+   },
+   "unentschieden": false,
+   "mehrSpiele": 4,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 3,
+    "spiele": 41,
+    "bank": 218.3,
+    "bestes": {
+     "name": "Niko Redfern",
+     "punkte": 61.7
+    },
+    "top": [
+     {
+      "name": "Niko Redfern",
+      "punkte": 178.7,
+      "spiele": 3
+     },
+     {
+      "name": "Quincy Szabo",
+      "punkte": 162.9,
+      "spiele": 4
+     },
+     {
+      "name": "Niko Osterholt",
+      "punkte": 157.1,
+      "spiele": 3
+     }
+    ],
+    "score": 1536.8,
+    "schnitt": 37.48
+   },
+   "b": {
+    "id": 9,
+    "spiele": 39,
+    "bank": 62.1,
+    "bestes": {
+     "name": "Ivo Thornbury",
+     "punkte": 55.5
+    },
+    "top": [
+     {
+      "name": "Jonas Vandermeer",
+      "punkte": 180.6,
+      "spiele": 4
+     },
+     {
+      "name": "Marquis Castellan",
+      "punkte": 153.5,
+      "spiele": 4
+     },
+     {
+      "name": "Ivo Thornbury",
+      "punkte": 145.1,
+      "spiele": 3
+     }
+    ],
+    "score": 1291.5,
+    "schnitt": 33.12
+   },
+   "unentschieden": false,
+   "mehrSpiele": 3,
+   "kippt": false
+  }
+ ],
+ "alle": {
+  "5": {
+   "siege": 1,
+   "niederlagen": 8,
+   "unentschieden": 0
+  },
+  "7": {
+   "siege": 0,
+   "niederlagen": 9,
+   "unentschieden": 0
+  },
+  "10": {
+   "siege": 7,
+   "niederlagen": 2,
+   "unentschieden": 0
+  },
+  "2": {
+   "siege": 6,
+   "niederlagen": 3,
+   "unentschieden": 0
+  },
+  "1": {
+   "siege": 5,
+   "niederlagen": 4,
+   "unentschieden": 0
+  },
+  "6": {
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0
+  },
+  "8": {
+   "siege": 8,
+   "niederlagen": 1,
+   "unentschieden": 0
+  },
+  "4": {
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0
+  },
+  "3": {
+   "siege": 9,
+   "niederlagen": 0,
+   "unentschieden": 0
+  },
+  "9": {
+   "siege": 2,
+   "niederlagen": 7,
+   "unentschieden": 0
+  }
+ },
+ "titel": [
+  {
+   "art": "team",
+   "titel": "Team der Woche",
+   "wer": "Bankwärmer 05",
+   "wert": "1.536,8",
+   "text": "Punkte, 37,5 pro Spiel"
+  },
+  {
+   "art": "pech",
+   "titel": "Pechvogel",
+   "wer": "Brettcenter",
+   "wert": "6 von 9",
+   "text": "So viele Gegner wären schlagbar gewesen, nur der eigene nicht"
+  },
+  {
+   "art": "glueck",
+   "titel": "Glückspilz",
+   "wer": "Rebound Rentner",
+   "wert": "1 von 9",
+   "text": "So wenige Gegner wären schlagbar gewesen, einer reicht"
+  },
+  {
+   "art": "krimi",
+   "titel": "Krimi der Woche",
+   "wer": "Rebound Rentner gegen Freiwurf Fiasko",
+   "wert": "22,9",
+   "text": "Punkte Unterschied"
+  },
+  {
+   "art": "klatsche",
+   "titel": "Klatsche der Woche",
+   "wer": "Bankwärmer 05 gegen Korbflechter",
+   "wert": "245,3",
+   "text": "Punkte Unterschied"
+  },
+  {
+   "art": "spieler",
+   "titel": "Spieler der Woche",
+   "wer": "Cedric Thornbury",
+   "wert": "221,5",
+   "text": "Punkte in 4 Spielen für Zonenverteidiger"
+  },
+  {
+   "art": "spiel",
+   "titel": "Bestes Einzelspiel",
+   "wer": "Amadou Lindqvist",
+   "wert": "81",
+   "text": "Punkte an einem Abend für Ohne Abwehr"
+  },
+  {
+   "art": "bank",
+   "titel": "Vergoldete Bank",
+   "wer": "Freiwurf Fiasko",
+   "wert": "240,7",
+   "text": "Punkte auf der Bank liegen lassen"
+  }
+ ],
+ "schlagzeile": "Mehr Spiele, mehr Siege: 2 von 5 Matchups hingen am Spielplan",
+ "text": "Am deutlichsten wurde es bei Bankwärmer 05 gegen Korbflechter mit 245,3 Punkten Unterschied. Pro Spiel gerechnet hätte dort jeweils die andere Seite gewonnen."
+}

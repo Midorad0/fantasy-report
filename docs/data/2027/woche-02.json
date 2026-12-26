@@ -1,0 +1,411 @@
+{
+ "nr": 2,
+ "von": "2026-10-26",
+ "bis": "2026-11-01",
+ "playoffs": false,
+ "matchups": [
+  {
+   "a": {
+    "id": 9,
+    "spiele": 43,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Jonas Vandermeer",
+     "punkte": 66.5
+    },
+    "top": [
+     {
+      "name": "Bastian Castellan",
+      "punkte": 180.6,
+      "spiele": 4
+     },
+     {
+      "name": "Jonas Vandermeer",
+      "punkte": 178.4,
+      "spiele": 3
+     },
+     {
+      "name": "Marquis Castellan",
+      "punkte": 151.7,
+      "spiele": 5
+     }
+    ],
+    "score": 1453.4,
+    "schnitt": 33.8
+   },
+   "b": {
+    "id": 4,
+    "spiele": 42,
+    "bank": 50.1,
+    "bestes": {
+     "name": "Ivo Quill",
+     "punkte": 62.4
+    },
+    "top": [
+     {
+      "name": "Malik Lindqvist",
+      "punkte": 181.7,
+      "spiele": 4
+     },
+     {
+      "name": "Rasmus Ashgrove",
+      "punkte": 169.4,
+      "spiele": 4
+     },
+     {
+      "name": "Ivo Quill",
+      "punkte": 158.3,
+      "spiele": 3
+     }
+    ],
+    "score": 1415.7,
+    "schnitt": 33.71
+   },
+   "unentschieden": false,
+   "mehrSpiele": 9,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 7,
+    "spiele": 47,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Jonas Szabo",
+     "punkte": 94.3
+    },
+    "top": [
+     {
+      "name": "Oskar Ashgrove",
+      "punkte": 198.7,
+      "spiele": 5
+     },
+     {
+      "name": "Amadou Thornbury",
+      "punkte": 154.2,
+      "spiele": 4
+     },
+     {
+      "name": "Terrell Lindqvist",
+      "punkte": 150.3,
+      "spiele": 4
+     }
+    ],
+    "score": 1623.7,
+    "schnitt": 34.55
+   },
+   "b": {
+    "id": 6,
+    "spiele": 44,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Rasmus Kowal",
+     "punkte": 53.8
+    },
+    "top": [
+     {
+      "name": "Rasmus Kowal",
+      "punkte": 182.2,
+      "spiele": 4
+     },
+     {
+      "name": "Oskar Kowal",
+      "punkte": 142.6,
+      "spiele": 4
+     },
+     {
+      "name": "Oskar Fairweather",
+      "punkte": 132.4,
+      "spiele": 3
+     }
+    ],
+    "score": 1420.9,
+    "schnitt": 32.29
+   },
+   "unentschieden": false,
+   "mehrSpiele": 7,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 3,
+    "spiele": 43,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Niko Redfern",
+     "punkte": 72.1
+    },
+    "top": [
+     {
+      "name": "Niko Redfern",
+      "punkte": 271.4,
+      "spiele": 5
+     },
+     {
+      "name": "Niko Osterholt",
+      "punkte": 200.7,
+      "spiele": 4
+     },
+     {
+      "name": "Bastian Lindqvist",
+      "punkte": 167.9,
+      "spiele": 3
+     }
+    ],
+    "score": 1721.8,
+    "schnitt": 40.04
+   },
+   "b": {
+    "id": 10,
+    "spiele": 39,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Ivo Lindqvist",
+     "punkte": 61.2
+    },
+    "top": [
+     {
+      "name": "Jonas Osterholt",
+      "punkte": 193.1,
+      "spiele": 4
+     },
+     {
+      "name": "Malik Kowal",
+      "punkte": 152.0,
+      "spiele": 3
+     },
+     {
+      "name": "Ivo Lindqvist",
+      "punkte": 144.0,
+      "spiele": 3
+     }
+    ],
+    "score": 1384.0,
+    "schnitt": 35.49
+   },
+   "unentschieden": false,
+   "mehrSpiele": 3,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 2,
+    "spiele": 44,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Amadou Szabo",
+     "punkte": 81.3
+    },
+    "top": [
+     {
+      "name": "Amadou Szabo",
+      "punkte": 202.5,
+      "spiele": 3
+     },
+     {
+      "name": "Quincy Lindqvist",
+      "punkte": 180.7,
+      "spiele": 4
+     },
+     {
+      "name": "Niko Szabo",
+      "punkte": 163.2,
+      "spiele": 4
+     }
+    ],
+    "score": 1571.0,
+    "schnitt": 35.7
+   },
+   "b": {
+    "id": 1,
+    "spiele": 35,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Malik Ashgrove",
+     "punkte": 64.3
+    },
+    "top": [
+     {
+      "name": "Malik Thornbury",
+      "punkte": 182.2,
+      "spiele": 4
+     },
+     {
+      "name": "Jonas Redfern",
+      "punkte": 119.6,
+      "spiele": 3
+     },
+     {
+      "name": "Quincy Quill",
+      "punkte": 107.8,
+      "spiele": 3
+     }
+    ],
+    "score": 1229.2,
+    "schnitt": 35.12
+   },
+   "unentschieden": false,
+   "mehrSpiele": 2,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 8,
+    "spiele": 44,
+    "bank": 53.1,
+    "bestes": {
+     "name": "Rasmus Osterholt",
+     "punkte": 70.0
+    },
+    "top": [
+     {
+      "name": "Rasmus Osterholt",
+      "punkte": 188.7,
+      "spiele": 4
+     },
+     {
+      "name": "Marquis Petrovski",
+      "punkte": 172.9,
+      "spiele": 4
+     },
+     {
+      "name": "Oskar Vandermeer",
+      "punkte": 151.6,
+      "spiele": 5
+     }
+    ],
+    "score": 1528.4,
+    "schnitt": 34.74
+   },
+   "b": {
+    "id": 5,
+    "spiele": 37,
+    "bank": 396.8,
+    "bestes": {
+     "name": "Cedric Vandermeer",
+     "punkte": 51.4
+    },
+    "top": [
+     {
+      "name": "Cedric Vandermeer",
+      "punkte": 142.6,
+      "spiele": 3
+     },
+     {
+      "name": "Amadou Vandermeer",
+      "punkte": 120.2,
+      "spiele": 4
+     },
+     {
+      "name": "Luka Osterholt",
+      "punkte": 95.2,
+      "spiele": 4
+     }
+    ],
+    "score": 1072.8,
+    "schnitt": 28.99
+   },
+   "unentschieden": false,
+   "mehrSpiele": 8,
+   "kippt": false
+  }
+ ],
+ "alle": {
+  "9": {
+   "siege": 5,
+   "niederlagen": 4,
+   "unentschieden": 0
+  },
+  "4": {
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0
+  },
+  "7": {
+   "siege": 8,
+   "niederlagen": 1,
+   "unentschieden": 0
+  },
+  "6": {
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0
+  },
+  "3": {
+   "siege": 9,
+   "niederlagen": 0,
+   "unentschieden": 0
+  },
+  "10": {
+   "siege": 2,
+   "niederlagen": 7,
+   "unentschieden": 0
+  },
+  "2": {
+   "siege": 7,
+   "niederlagen": 2,
+   "unentschieden": 0
+  },
+  "1": {
+   "siege": 1,
+   "niederlagen": 8,
+   "unentschieden": 0
+  },
+  "8": {
+   "siege": 6,
+   "niederlagen": 3,
+   "unentschieden": 0
+  },
+  "5": {
+   "siege": 0,
+   "niederlagen": 9,
+   "unentschieden": 0
+  }
+ },
+ "titel": [
+  {
+   "art": "team",
+   "titel": "Team der Woche",
+   "wer": "Bankwärmer 05",
+   "wert": "1.721,8",
+   "text": "Punkte, 40 pro Spiel"
+  },
+  {
+   "art": "krimi",
+   "titel": "Krimi der Woche",
+   "wer": "Korbflechter gegen Crunchtime Clowns",
+   "wert": "37,7",
+   "text": "Punkte Unterschied"
+  },
+  {
+   "art": "klatsche",
+   "titel": "Klatsche der Woche",
+   "wer": "Pick and Stroll gegen Rebound Rentner",
+   "wert": "455,6",
+   "text": "Punkte Unterschied"
+  },
+  {
+   "art": "spieler",
+   "titel": "Spieler der Woche",
+   "wer": "Niko Redfern",
+   "wert": "271,4",
+   "text": "Punkte in 5 Spielen für Bankwärmer 05"
+  },
+  {
+   "art": "spiel",
+   "titel": "Bestes Einzelspiel",
+   "wer": "Jonas Szabo",
+   "wert": "94,3",
+   "text": "Punkte an einem Abend für Freiwurf Fiasko"
+  },
+  {
+   "art": "bank",
+   "titel": "Vergoldete Bank",
+   "wer": "Rebound Rentner",
+   "wert": "396,8",
+   "text": "Punkte auf der Bank liegen lassen"
+  }
+ ],
+ "schlagzeile": "Klatsche der Woche: Pick and Stroll gegen Rebound Rentner, 1.528,4 zu 1.072,8",
+ "text": "An der Zahl der Spiele lag es diesmal nirgends."
+}

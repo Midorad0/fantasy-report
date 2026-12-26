@@ -1,0 +1,414 @@
+{
+ "beispiel": true,
+ "liga": "Beispiel-Liga",
+ "saison": 2027,
+ "stand": "2026-12-26T14:37+00:00",
+ "typ": "punkte",
+ "teams": {
+  "1": {
+   "name": "Airball United",
+   "kurz": "AIR"
+  },
+  "2": {
+   "name": "Brettcenter",
+   "kurz": "BRE"
+  },
+  "3": {
+   "name": "Bankwärmer 05",
+   "kurz": "BNK"
+  },
+  "4": {
+   "name": "Crunchtime Clowns",
+   "kurz": "CLO"
+  },
+  "5": {
+   "name": "Rebound Rentner",
+   "kurz": "REN"
+  },
+  "6": {
+   "name": "Zonenverteidiger",
+   "kurz": "ZON"
+  },
+  "7": {
+   "name": "Freiwurf Fiasko",
+   "kurz": "FIA"
+  },
+  "8": {
+   "name": "Pick and Stroll",
+   "kurz": "PNS"
+  },
+  "9": {
+   "name": "Korbflechter",
+   "kurz": "KOR"
+  },
+  "10": {
+   "name": "Ohne Abwehr",
+   "kurz": "OHN"
+  }
+ },
+ "wochen": [
+  {
+   "nr": 1,
+   "von": "2026-10-20",
+   "bis": "2026-10-25"
+  },
+  {
+   "nr": 2,
+   "von": "2026-10-26",
+   "bis": "2026-11-01"
+  },
+  {
+   "nr": 3,
+   "von": "2026-11-02",
+   "bis": "2026-11-08"
+  },
+  {
+   "nr": 4,
+   "von": "2026-11-09",
+   "bis": "2026-11-15"
+  },
+  {
+   "nr": 5,
+   "von": "2026-11-16",
+   "bis": "2026-11-22"
+  },
+  {
+   "nr": 6,
+   "von": "2026-11-23",
+   "bis": "2026-11-29"
+  },
+  {
+   "nr": 7,
+   "von": "2026-11-30",
+   "bis": "2026-12-06"
+  },
+  {
+   "nr": 8,
+   "von": "2026-12-07",
+   "bis": "2026-12-13"
+  },
+  {
+   "nr": 9,
+   "von": "2026-12-14",
+   "bis": "2026-12-20"
+  }
+ ],
+ "check": {
+  "gesamt": 42,
+  "gewonnen": 36,
+  "stufen": [
+   {
+    "name": "1 bis 2 Spiele mehr",
+    "gesamt": 16,
+    "gewonnen": 12
+   },
+   {
+    "name": "3 bis 4 Spiele mehr",
+    "gesamt": 8,
+    "gewonnen": 7
+   },
+   {
+    "name": "5 oder mehr",
+    "gesamt": 18,
+    "gewonnen": 17
+   }
+  ]
+ },
+ "tabelle": [
+  {
+   "id": 2,
+   "platz": 1,
+   "siege": 8,
+   "niederlagen": 1,
+   "unentschieden": 0,
+   "soll": 7.67,
+   "ist": 8.0,
+   "glueck": 0.33
+  },
+  {
+   "id": 1,
+   "platz": 2,
+   "siege": 7,
+   "niederlagen": 2,
+   "unentschieden": 0,
+   "soll": 4.0,
+   "ist": 7.0,
+   "glueck": 3.0
+  },
+  {
+   "id": 3,
+   "platz": 3,
+   "siege": 6,
+   "niederlagen": 3,
+   "unentschieden": 0,
+   "soll": 6.78,
+   "ist": 6.0,
+   "glueck": -0.78
+  },
+  {
+   "id": 8,
+   "platz": 4,
+   "siege": 6,
+   "niederlagen": 3,
+   "unentschieden": 0,
+   "soll": 5.67,
+   "ist": 6.0,
+   "glueck": 0.33
+  },
+  {
+   "id": 10,
+   "platz": 5,
+   "siege": 5,
+   "niederlagen": 4,
+   "unentschieden": 0,
+   "soll": 5.78,
+   "ist": 5.0,
+   "glueck": -0.78
+  },
+  {
+   "id": 6,
+   "platz": 6,
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0,
+   "soll": 5.44,
+   "ist": 3.0,
+   "glueck": -2.44
+  },
+  {
+   "id": 4,
+   "platz": 7,
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0,
+   "soll": 3.22,
+   "ist": 3.0,
+   "glueck": -0.22
+  },
+  {
+   "id": 9,
+   "platz": 8,
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0,
+   "soll": 3.0,
+   "ist": 3.0,
+   "glueck": -0.0
+  },
+  {
+   "id": 7,
+   "platz": 9,
+   "siege": 3,
+   "niederlagen": 6,
+   "unentschieden": 0,
+   "soll": 3.11,
+   "ist": 3.0,
+   "glueck": -0.11
+  },
+  {
+   "id": 5,
+   "platz": 10,
+   "siege": 1,
+   "niederlagen": 8,
+   "unentschieden": 0,
+   "soll": 0.33,
+   "ist": 1.0,
+   "glueck": 0.67
+  }
+ ],
+ "trades": [
+  {
+   "datum": "2026-12-16",
+   "woche": 9,
+   "vorlaeufig": true,
+   "groesse": 68.69,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 2,
+     "anteil": 0.548,
+     "bilanz": 26.57,
+     "bekommt": [
+      {
+       "name": "Tarek Petrovski",
+       "vorher": 43.8,
+       "seit": 61.8,
+       "spiele": 1
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 4,
+     "anteil": 0.452,
+     "bilanz": -26.57,
+     "bekommt": [
+      {
+       "name": "Bastian Osterholt",
+       "vorher": 46.28,
+       "seit": 22.1,
+       "spiele": 2
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für Ohne Abwehr, aber Rebound Rentner kann das noch drehen."
+  },
+  {
+   "datum": "2026-12-05",
+   "woche": 7,
+   "vorlaeufig": false,
+   "groesse": 53.7,
+   "seiten": [
+    {
+     "id": 3,
+     "note": 2,
+     "anteil": 0.585,
+     "bilanz": 70.97,
+     "bekommt": [
+      {
+       "name": "Malik Osterholt",
+       "vorher": 38.94,
+       "seit": 43.73,
+       "spiele": 7
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "note": 4,
+     "anteil": 0.415,
+     "bilanz": -70.97,
+     "bekommt": [
+      {
+       "name": "Bastian Vandermeer",
+       "vorher": 36.15,
+       "seit": 37.95,
+       "spiele": 6
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für Bankwärmer 05, aber Pick and Stroll kann das noch drehen."
+  },
+  {
+   "datum": "2026-11-26",
+   "woche": 6,
+   "vorlaeufig": false,
+   "groesse": 70.32,
+   "seiten": [
+    {
+     "id": 6,
+     "note": 1,
+     "anteil": 0.777,
+     "bilanz": 298.29,
+     "bekommt": [
+      {
+       "name": "Malik Ashgrove",
+       "vorher": 46.24,
+       "seit": 45.93,
+       "spiele": 12
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 6,
+     "anteil": 0.223,
+     "bilanz": -298.29,
+     "bekommt": [
+      {
+       "name": "Ivo Petrovski",
+       "vorher": 45.47,
+       "seit": null,
+       "spiele": 0
+      }
+     ]
+    }
+   ],
+   "text": "Zonenverteidiger profitiert auch vom Pech der anderen Seite: Ivo Petrovski stand seitdem nicht auf dem Feld."
+  },
+  {
+   "datum": "2026-11-12",
+   "woche": 4,
+   "vorlaeufig": false,
+   "groesse": 123.96,
+   "seiten": [
+    {
+     "id": 2,
+     "note": 2,
+     "anteil": 0.573,
+     "bilanz": 269.81,
+     "bekommt": [
+      {
+       "name": "Deshon Szabo",
+       "vorher": 52.48,
+       "seit": 46.57,
+       "spiele": 11
+      },
+      {
+       "name": "Bastian Castellan",
+       "vorher": 48.13,
+       "seit": 51.94,
+       "spiele": 16
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "note": 4,
+     "anteil": 0.427,
+     "bilanz": -269.81,
+     "bekommt": [
+      {
+       "name": "Ivo Thornbury",
+       "vorher": 55.43,
+       "seit": 53.75,
+       "spiele": 19
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für Brettcenter, aber Korbflechter kann das noch drehen.",
+   "blockbuster": true
+  },
+  {
+   "datum": "2026-10-31",
+   "woche": 2,
+   "vorlaeufig": false,
+   "groesse": 59.83,
+   "seiten": [
+    {
+     "id": 7,
+     "note": 1,
+     "anteil": 0.778,
+     "bilanz": 430.53,
+     "bekommt": [
+      {
+       "name": "Rasmus Ashgrove",
+       "vorher": 44.3,
+       "seit": 40.17,
+       "spiele": 26
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "note": 6,
+     "anteil": 0.222,
+     "bilanz": -430.53,
+     "bekommt": [
+      {
+       "name": "Amadou Thornbury",
+       "vorher": 36.91,
+       "seit": 25.03,
+       "spiele": 26
+      }
+     ]
+    }
+   ],
+   "text": "Das war Diebstahl bei Tageslicht. Freiwurf Fiasko sagt danke, Crunchtime Clowns sollte die Trade-Anfragen erst mal stummschalten."
+  }
+ ],
+ "tradeFehler": false
+}

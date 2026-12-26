@@ -1,0 +1,32 @@
+# Weekly Report
+
+Eigener Wochenbericht für unsere ESPN-Fantasy-Basketball-Liga. Jeden Montag holt ein Skript die Daten, rechnet Matchups, Spiele-Vorteil und Trade-Noten aus und veröffentlicht die Website.
+
+## Einrichten
+
+1. **Website einschalten:** Settings → Pages → Source: **GitHub Actions**
+2. **Zugangsdaten hinterlegen:** Settings → Secrets and variables → Actions → New repository secret
+
+   | Name | Wert |
+   |---|---|
+   | `LEAGUE_ID` | die Zahl hinter `leagueId=` in der Adresse der Liga |
+   | `ESPN_S2` | Cookie `espn_s2` von espn.com |
+   | `SWID` | Cookie `SWID` von espn.com, mit geschweiften Klammern |
+
+   Die Cookies stehen in Chrome unter F12 → Application → Cookies → `https://fantasy.espn.com`. Sie wirken wie ein Passwort: nur als Secret eintragen, nie in eine Datei oder einen Chat.
+3. **Starten:** Actions → Weekly Report → Run workflow
+
+Ab dann läuft alles von selbst.
+
+## Wenn etwas hakt
+
+- **„ESPN lässt uns nicht rein“:** Die Cookies sind abgelaufen. Neu kopieren und die Secrets überschreiben.
+- **Falsche Saison:** Unter Settings → Secrets and variables → Actions → Variables eine Variable `SEASON` anlegen. 2027 steht für die Saison 2026/27.
+- **Alte Wochen neu berechnen:** Beim manuellen Start „Alle Wochen neu berechnen“ ankreuzen.
+
+## Was wo steht
+
+- `report.py` holt und rechnet. Die Grenzen für die Trade-Noten stehen oben bei `NOTEN`.
+- `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
+- `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
+- Die Schrift Sofia Sans liegt mit im Repo (Lizenz: SIL Open Font License), damit die Seite nichts von fremden Servern lädt.

@@ -1,0 +1,729 @@
+"""
+Weekly Report für eine ESPN-Fantasy-Basketball-Liga.
+
+Holt die Daten bei ESPN, rechnet Matchup-Stats, Spiele-Vorteil und Trade-Noten aus
+und schreibt alles als JSON nach docs/data. Die Website (docs/index.html) zeigt es an.
+
+Braucht drei Umgebungsvariablen (auf GitHub als "Secrets" hinterlegt):
+  LEAGUE_ID   Zahl aus der Adresse der Liga (…?leagueId=123456)
+  ESPN_S2     Cookie "espn_s2" von espn.com
+  SWID        Cookie "SWID" von espn.com
+Optional:
+  SEASON      Saison als Endjahr, 2027 = Saison 2026/27 (sonst automatisch)
+  ALLES_NEU   "1" = alle Wochen neu berechnen, nicht nur die fehlenden
+"""
+
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
+
+from espn_api.requests.espn_requests import (
+    ESPNAccessDenied,
+    ESPNInvalidLeague,
+    EspnFantasyRequests,
+)
+
+DATEN = Path(os.environ.get("DATEN_ORDNER", Path(__file__).parent / "docs" / "data"))
+OSTKUESTE = ZoneInfo("America/New_York")  # ESPN rechnet in US-Ostküstenzeit
+BANK, VERLETZT = 12, 13  # Slots, die nicht zählen
+
+STAT_NAMEN = {
+    0: "PTS", 1: "BLK", 2: "STL", 3: "AST", 4: "OREB", 5: "DREB", 6: "REB", 7: "EJ",
+    8: "FF", 9: "PF", 10: "TF", 11: "TO", 12: "DQ", 13: "FGM", 14: "FGA", 15: "FTM",
+    16: "FTA", 17: "3PM", 18: "3PA", 19: "FG%", 20: "FT%", 21: "3P%", 22: "AFG%",
+    23: "FGMI", 24: "FTMI", 25: "3PMI", 26: "APG", 27: "BPG", 28: "MPG", 29: "PPG",
+    30: "RPG", 31: "SPG", 32: "TOPG", 33: "3PG", 34: "PPM", 35: "A/TO", 36: "STR",
+    37: "DD", 38: "TD", 39: "QD", 40: "MIN", 41: "GS", 42: "GP", 43: "TW", 44: "FTR",
+}
+QUOTEN = {19, 20, 21, 22, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 44}
+
+# Nur für Kategorien-Ligen: macht aus einer Statline eine einzelne Vergleichszahl.
+GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
+
+# Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
+NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
+VORLAUF = 5  # So viele Spiele zählt der Schnitt von vor dem Trade mit
+
+
+# ---------------------------------------------------------------- Kleinkram
+
+def zahl(x, stellen=1):
+    """1234.5 -> 1.234,5 (ohne ,0 am Ende)"""
+    s = f"{x:,.{stellen}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+    return re.sub(r",0+$", "", s) if "," in s else s
+
+
+def menge(x, eins, viele):
+    return f"{zahl(x)} {eins if zahl(x) == '1' else viele}"
+
+
+def rund(x):
+    return round(float(x), 2)
+
+
+def abbruch(text):
+    print(f"::error::{text}")
+    sys.exit(1)
+
+
+def schreibe(pfad, inhalt):
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    pfad.write_text(json.dumps(inhalt, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def lies(pfad):
+    return json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else None
+
+
+def saison_heute():
+    heute = dt.datetime.now(OSTKUESTE)
+    return heute.year + (1 if heute.month >= 10 else 0)
+
+
+# ---------------------------------------------------------------- ESPN
+
+class Liga:
+    def __init__(self, liga_id, saison, s2, swid):
+        self.saison = saison
+        cookies = {"espn_s2": s2, "SWID": swid} if s2 and swid else None
+        self.espn = EspnFantasyRequests("nba", saison, liga_id, cookies)
+        self.roh = self.espn.get_league()
+
+        self.status = self.roh["status"]
+        self.heute = self.roh["scoringPeriodId"]
+        self.letzter_tag = self.status["finalScoringPeriod"]
+        wertung = self.roh["settings"]["scoringSettings"]
+        self.punkte_liga = "CATEGOR" not in (wertung.get("scoringType") or "")
+        self.kategorien = {
+            i["statId"]: bool(i.get("isReverseItem"))
+            for i in wertung.get("scoringItems", [])
+        }
+        self.name = self.roh["settings"].get("name", "Unsere Liga")
+        self.teams = {t["id"]: t for t in self.roh["teams"]}
+        self.versatz = self._versatz()
+
+    # ---- Kalender: ESPN zählt Tage durch (Tag 1 = Saisonstart)
+
+    def _versatz(self):
+        treffer = Counter()
+        for team in self.espn.get_pro_schedule()["settings"]["proTeams"]:
+            for tag, spiele in (team.get("proGamesByScoringPeriod") or {}).items():
+                for spiel in spiele[:1]:
+                    treffer[self.datum_us(spiel["date"]).toordinal() - int(tag)] += 1
+        return treffer.most_common(1)[0][0]
+
+    @staticmethod
+    def datum_us(ms):
+        return dt.datetime.fromtimestamp(ms / 1000, OSTKUESTE).date()
+
+    def datum(self, tag):
+        return dt.date.fromordinal(self.versatz + tag)
+
+    def tag(self, datum):
+        return datum.toordinal() - self.versatz
+
+    def tage_je_matchup(self):
+        tage = defaultdict(set)
+        for m in self.roh["schedule"]:
+            for seite in ("home", "away"):
+                for tag in (m.get(seite) or {}).get("pointsByScoringPeriod") or {}:
+                    tage[m["matchupPeriodId"]].add(int(tag))
+        # Manche Kategorien-Ligen liefern keine Tage: dann über Kalenderwochen.
+        perioden = self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {})
+        start = (self.datum(1).toordinal() - 1) // 7
+        for tag in range(1, self.letzter_tag + 1):
+            woche = (self.datum(tag).toordinal() - 1) // 7 - start + 1
+            for mp, wochen in perioden.items():
+                if int(mp) not in tage and woche in wochen:
+                    tage[-int(mp)].add(tag)
+        return {abs(mp): sorted(t) for mp, t in tage.items()}
+
+    def fertige_matchups(self):
+        aktuell = self.status["currentMatchupPeriod"]
+        fertig = {}
+        for mp, tage in self.tage_je_matchup().items():
+            vorbei = mp < aktuell or (mp == aktuell and self.heute > self.letzter_tag)
+            if vorbei and any(m["matchupPeriodId"] == mp and m.get("away") for m in self.roh["schedule"]):
+                fertig[mp] = tage
+        return dict(sorted(fertig.items()))
+
+    # ---- Abfragen
+
+    def box(self, matchup, tag):
+        time.sleep(float(os.environ.get("PAUSE", 0.3)))  # ESPN nicht überrennen
+        return self.espn.league_get(
+            params={"view": ["mMatchupScore", "mScoreboard"], "scoringPeriodId": tag},
+            headers={"x-fantasy-filter": json.dumps(
+                {"schedule": {"filterMatchupPeriodIds": {"value": [matchup]}}})},
+        )["schedule"]
+
+    def spielerkarten(self, ids):
+        karten, ids = {}, sorted(ids)
+        for i in range(0, len(ids), 40):
+            for k in self.espn.get_player_card(ids[i:i + 40], self.letzter_tag)["players"]:
+                karten[k.get("id") or k["player"]["id"]] = k
+        return karten
+
+    def freie_spieler(self):
+        return self.espn.league_get(
+            params={"view": "kona_player_info", "scoringPeriodId": min(self.heute, self.letzter_tag)},
+            headers={"x-fantasy-filter": json.dumps({"players": {
+                "filterStatus": {"value": ["FREEAGENT", "WAIVERS"]},
+                "limit": 60,
+                "sortPercOwned": {"sortPriority": 1, "sortAsc": False},
+            }})},
+        ).get("players", [])
+
+    def trade_meldungen(self):
+        """Alle Trades der Saison: [{datum(ms), wege: [(von, nach, spieler_id)]}]"""
+        trades, start = [], 0
+        while True:
+            themen = self.espn.league_get(
+                extend="/communication/",
+                params={"view": "kona_league_communication"},
+                headers={"x-fantasy-filter": json.dumps({"topics": {
+                    "filterType": {"value": ["ACTIVITY_TRANSACTIONS"]},
+                    "limit": 25, "limitPerMessageSet": {"value": 25}, "offset": start,
+                    "sortMessageDate": {"sortPriority": 1, "sortAsc": False},
+                    "sortFor": {"sortPriority": 2, "sortAsc": False},
+                    "filterIncludeMessageTypeIds": {"value": [244]},
+                }})},
+            ).get("topics", [])
+            for thema in themen:
+                wege = []
+                for m in thema.get("messages", []):
+                    if m.get("messageTypeId") != 244 or m.get("to") not in self.teams:
+                        continue
+                    von = next((m.get(k) for k in ("from", "for")
+                                if m.get(k) in self.teams and m.get(k) != m["to"]), None)
+                    wege.append([von, m["to"], m["targetId"]])
+                beteiligt = {w[1] for w in wege} | {w[0] for w in wege if w[0]}
+                for w in wege:  # Absender fehlt: bei zwei Teams ist es das andere
+                    if w[0] is None and len(beteiligt) == 2:
+                        w[0] = (beteiligt - {w[1]}).pop()
+                if wege and all(w[0] for w in wege):
+                    trades.append({"datum": thema["date"], "wege": [tuple(w) for w in wege]})
+            if len(themen) < 25:
+                break
+            start += 25
+
+        # Fehlen Trades in den Meldungen, stehen sie noch auf den Spielerkarten.
+        gezaehlt = sum(t.get("transactionCounter", {}).get("trades", 0) for t in self.teams.values())
+        if sum(len({x for w in t["wege"] for x in w[:2]}) for t in trades) < gezaehlt:
+            bekannt = {frozenset(w[2] for w in t["wege"]) for t in trades}
+            kader = {e["playerId"] for t in self.teams.values()
+                     for e in (t.get("roster") or {}).get("entries", [])}
+            for karte in self.spielerkarten(kader).values():
+                for x in karte.get("transactions") or []:
+                    if x.get("type") != "TRADE_ACCEPT" or x.get("status") != "EXECUTED":
+                        continue
+                    wege = [(i["fromTeamId"], i["toTeamId"], i["playerId"])
+                            for i in x.get("items") or [] if i.get("type") == "TRADE"]
+                    schluessel = frozenset(w[2] for w in wege)
+                    if wege and schluessel not in bekannt:
+                        bekannt.add(schluessel)
+                        datum = x.get("processDate") or x.get("acceptedDate") or x.get("proposedDate")
+                        trades.append({"datum": datum, "wege": wege})
+        return sorted(trades, key=lambda t: t["datum"])
+
+    # ---- Eine Statline lesen
+
+    def gespielt(self, s):
+        werte = s.get("stats") or {}
+        for schluessel in ("42", "40"):  # Spiele, sonst Minuten
+            if schluessel in werte:
+                return werte[schluessel] > 0
+        return any(werte.values()) or bool(s.get("appliedTotal"))
+
+    def wert(self, s):
+        if self.punkte_liga:
+            return s.get("appliedTotal") or 0
+        werte = s.get("stats") or {}
+        return sum(werte.get(k, 0) * g for k, g in GEWICHTE.items())
+
+    def teamname(self, tid):
+        t = self.teams[tid]
+        return (t.get("name") or f"{t.get('location', '')} {t.get('nickname', '')}").strip()
+
+
+# ---------------------------------------------------------------- Eine Woche auswerten
+
+def kategorien_vergleich(liga, a, b, pro_spiel=False):
+    """Wie viele Kategorien gewinnt a, wie viele b?"""
+    siege_a = siege_b = 0
+    for stat, weniger_ist_besser in liga.kategorien.items():
+        x, y = a["stats"].get(stat, 0), b["stats"].get(stat, 0)
+        if pro_spiel and stat not in QUOTEN:
+            x, y = x / max(a["spiele"], 1), y / max(b["spiele"], 1)
+        if abs(x - y) < 1e-9:
+            continue
+        if (x > y) != weniger_ist_besser:
+            siege_a += 1
+        else:
+            siege_b += 1
+    return siege_a, siege_b
+
+
+def duell(liga, a, b, pro_spiel=False):
+    """1 = a gewinnt, -1 = b gewinnt, 0 = unentschieden"""
+    if liga.punkte_liga:
+        x, y = (a["schnitt"], b["schnitt"]) if pro_spiel else (a["score"], b["score"])
+    else:
+        x, y = kategorien_vergleich(liga, a, b, pro_spiel)
+    return (x > y) - (x < y)
+
+
+def werte_woche_aus(liga, mp, tage):
+    seiten = {}
+    for tag in tage:
+        for m in liga.box(mp, tag):
+            for ort in ("home", "away"):
+                s = m.get(ort)
+                if not s:
+                    continue
+                t = seiten.setdefault(s["teamId"], {"spieler": {}, "bank": 0, "bestes": None})
+                t["roh"] = s
+                kader = (s.get("rosterForCurrentScoringPeriod") or {}).get("entries", [])
+                for e in kader:
+                    p = e["playerPoolEntry"]["player"]
+                    stat = next((x for x in p.get("stats", [])
+                                 if x.get("statSourceId") == 0 and x.get("scoringPeriodId") == tag), None)
+                    if not stat or not liga.gespielt(stat) or e["lineupSlotId"] == VERLETZT:
+                        continue
+                    wert = liga.wert(stat)
+                    if e["lineupSlotId"] == BANK:
+                        t["bank"] += wert
+                        continue
+                    name = re.sub(r"\s+", " ", p["fullName"])
+                    x = t["spieler"].setdefault(p["id"], {"name": name, "punkte": 0, "spiele": 0})
+                    x["punkte"] += wert
+                    x["spiele"] += 1
+                    if not t["bestes"] or wert > t["bestes"]["punkte"]:
+                        t["bestes"] = {"name": name, "punkte": wert}
+
+    teams = {}
+    for tid, t in seiten.items():
+        roh = t["roh"]
+        gezaehlt = sum(
+            (st.get("stats") or {}).get("42", 0)
+            for e in (roh.get("rosterForMatchupPeriod") or {}).get("entries", [])
+            for st in e["playerPoolEntry"]["player"].get("stats", [])[:1]
+        )
+        tagesspiele = sum(x["spiele"] for x in t["spieler"].values())
+        spiele = int(gezaehlt or tagesspiele)
+        tagessumme = sum(x["punkte"] for x in t["spieler"].values())
+        kum = roh.get("cumulativeScore") or {}
+        team = {
+            "id": tid,
+            "spiele": spiele,
+            "bank": rund(t["bank"]),
+            "bestes": t["bestes"] and {"name": t["bestes"]["name"], "punkte": rund(t["bestes"]["punkte"])},
+            "top": [{"name": x["name"], "punkte": rund(x["punkte"]), "spiele": x["spiele"]}
+                    for x in sorted(t["spieler"].values(), key=lambda x: -x["punkte"])[:3]],
+        }
+        if liga.punkte_liga:
+            team["score"] = rund(roh.get("totalPoints") or tagessumme)
+            if abs(team["score"] - tagessumme) > 1:
+                print(f"  Hinweis: {liga.teamname(tid)}: ESPN sagt {team['score']}, "
+                      f"Summe der Tage ist {rund(tagessumme)}.")
+        else:
+            team["stats"] = {int(k): v.get("score") or 0 for k, v in (kum.get("scoreByStat") or {}).items()}
+            team["score"] = kum.get("wins", 0)
+            team["unentschieden"] = kum.get("ties", 0)
+        if gezaehlt and gezaehlt != tagesspiele:
+            print(f"  Hinweis: {liga.teamname(tid)}: ESPN zählt {int(gezaehlt)} Spiele, Tagessumme {tagesspiele}.")
+        team["schnitt"] = rund((team["score"] if liga.punkte_liga else tagessumme) / max(spiele, 1))
+        teams[tid] = team
+
+    matchups = []
+    playoffs = False
+    for m in liga.roh["schedule"]:
+        if m["matchupPeriodId"] != mp or not m.get("away") or not m.get("home"):
+            continue
+        playoffs |= m.get("playoffTierType", "NONE") not in ("NONE", None)
+        a, b = teams[m["home"]["teamId"]], teams[m["away"]["teamId"]]
+        ergebnis = {"HOME": 1, "AWAY": -1, "TIE": 0}.get(m.get("winner"))
+        if ergebnis is None:
+            ergebnis = duell(liga, a, b)
+        if ergebnis < 0:
+            a, b = b, a
+        mehr = a if a["spiele"] > b["spiele"] else b if b["spiele"] > a["spiele"] else None
+        gleich = duell(liga, a, b, pro_spiel=True)
+        matchups.append({
+            "a": a, "b": b,  # a ist immer der Sieger
+            "unentschieden": ergebnis == 0,
+            "mehrSpiele": mehr and mehr["id"],
+            "kippt": ergebnis != 0 and gleich < 0,  # bei gleicher Spielzahl hätte b gewonnen
+        })
+    matchups.sort(key=lambda m: abs(m["a"]["score"] - m["b"]["score"]))
+
+    # Jeder gegen jeden: Wie wäre die Woche gegen alle anderen gelaufen?
+    alle = {}
+    dabei = [t for m in matchups for t in (m["a"], m["b"])]
+    for t in dabei:
+        r = [duell(liga, t, u) for u in dabei if u is not t]
+        alle[t["id"]] = {"siege": r.count(1), "niederlagen": r.count(-1), "unentschieden": r.count(0)}
+
+    woche = {
+        "nr": mp,
+        "von": liga.datum(tage[0]).isoformat(),
+        "bis": liga.datum(tage[-1]).isoformat(),
+        "playoffs": playoffs,
+        "matchups": matchups,
+        "alle": alle,
+    }
+    woche["titel"] = titel(liga, woche)
+    woche["schlagzeile"], woche["text"] = erzaehle(liga, woche)
+    if not liga.punkte_liga:
+        for m in matchups:  # Kategorien mit Namen für die Website
+            m["kategorien"] = [
+                {"name": STAT_NAMEN.get(k, str(k)), "a": rund(m["a"]["stats"].get(k, 0)),
+                 "b": rund(m["b"]["stats"].get(k, 0)), "weniger": weniger, "quote": k in QUOTEN}
+                for k, weniger in liga.kategorien.items()]
+        for m in matchups:
+            for t in (m["a"], m["b"]):
+                t.pop("stats", None)
+    return woche
+
+
+def titel(liga, w):
+    """Die Titel der Woche als Liste von Karten."""
+    n = liga.teamname
+    einheit = "Punkte" if liga.punkte_liga else "Wertpunkte"
+    ms = [m for m in w["matchups"] if not m["unentschieden"]]
+    dabei = [t for m in w["matchups"] for t in (m["a"], m["b"])]
+    andere = len(dabei) - 1
+    raus = []
+
+    def karte(art, name, wer, wert, text):
+        raus.append({"art": art, "titel": name, "wer": wer, "wert": wert, "text": text})
+
+    staerke = (lambda t: t["score"]) if liga.punkte_liga else (lambda t: w["alle"][t["id"]]["siege"])
+    best = max(dabei, key=staerke)
+    if liga.punkte_liga:
+        karte("team", "Team der Woche", n(best["id"]), f"{zahl(best['score'])}", f"Punkte, {zahl(best['schnitt'])} pro Spiel")
+    else:
+        karte("team", "Team der Woche", n(best["id"]), f"{staerke(best)} von {andere}",
+              "So viele Gegner wären geschlagen worden")
+
+    verlierer = [m["b"] for m in ms]
+    if verlierer:
+        pech = max(verlierer, key=staerke)
+        haette = w["alle"][pech["id"]]["siege"]
+        if haette >= andere / 2:
+            karte("pech", "Pechvogel", n(pech["id"]), f"{haette} von {andere}",
+                  "So viele Gegner wären schlagbar gewesen, nur der eigene nicht")
+        glueck = min((m["a"] for m in ms), key=staerke)
+        haette = w["alle"][glueck["id"]]["siege"]
+        if haette <= andere / 2:
+            karte("glueck", "Glückspilz", n(glueck["id"]), f"{haette} von {andere}",
+                  "So wenige Gegner wären schlagbar gewesen, einer reicht")
+
+        diff = lambda m: m["a"]["score"] - m["b"]["score"]
+        eng, klatsche = min(ms, key=diff), max(ms, key=diff)
+        was = ("Punkt", "Punkte") if liga.punkte_liga else ("Kategorie", "Kategorien")
+        for art, name, m in (("krimi", "Krimi der Woche", eng), ("klatsche", "Klatsche der Woche", klatsche)):
+            karte(art, name, f"{n(m['a']['id'])} gegen {n(m['b']['id'])}",
+                  zahl(diff(m)), f"{was[zahl(diff(m)) != '1']} Unterschied")
+
+    mit_top = [t for t in dabei if t["top"]]
+    if mit_top:
+        t = max(mit_top, key=lambda t: t["top"][0]["punkte"])
+        p = t["top"][0]
+        karte("spieler", "Spieler der Woche", p["name"], zahl(p["punkte"]),
+              f"{einheit} in {p['spiele']} {'Spiel' if p['spiele'] == 1 else 'Spielen'} für {n(t['id'])}")
+        t = max(mit_top, key=lambda t: t["bestes"]["punkte"])
+        karte("spiel", "Bestes Einzelspiel", t["bestes"]["name"], zahl(t["bestes"]["punkte"]),
+              f"{einheit} an einem Abend für {n(t['id'])}")
+    t = max(dabei, key=lambda t: t["bank"])
+    if t["bank"] > 0:
+        karte("bank", "Vergoldete Bank", n(t["id"]), zahl(t["bank"]), f"{einheit} auf der Bank liegen lassen")
+    return raus
+
+
+def erzaehle(liga, w):
+    """Schlagzeile und zwei bis drei Sätze, je nachdem, was die Woche hergibt."""
+    n = lambda t: liga.teamname(t["id"])
+    ms = [m for m in w["matchups"] if not m["unentschieden"]]
+    if not ms:
+        return "Alles unentschieden", "Kein einziger Sieger in dieser Woche."
+    dabei = [t for m in w["matchups"] for t in (m["a"], m["b"])]
+    diff = lambda m: m["a"]["score"] - m["b"]["score"]
+    eng, klatsche = min(ms, key=diff), max(ms, key=diff)
+    rang = sorted(dabei, key=lambda t: -w["alle"][t["id"]]["siege"])
+    pech = next((m["b"] for m in ms if m["b"] is rang[1]), None)
+    stand = lambda m: " zu ".join(
+        zahl(m[k]["score"]) if m["a"]["score"] % 1 == m["b"]["score"] % 1 == 0
+        else f"{m[k]['score']:,.1f}".translate(str.maketrans(",.", ".,")) for k in "ab")
+    kippt = [m for m in ms if m["kippt"]]
+
+    if liga.punkte_liga and diff(eng) <= 0.015 * eng["a"]["score"]:
+        kopf = f"Nur {menge(diff(eng), 'Punkt', 'Punkte')} zwischen {n(eng['a'])} und {n(eng['b'])}"
+        saetze = [f"Am Ende steht es {stand(eng)}."]
+    elif pech:
+        kopf = f"Zweitstärkstes Team der Woche und trotzdem verloren: {n(pech)}"
+        saetze = [f"Einzig {n(rang[0])} war noch stärker, und genau das war der Gegner."
+                  if any(m["a"] is rang[0] and m["b"] is pech for m in ms) else "Der Spielplan kann grausam sein."]
+    elif liga.punkte_liga and diff(klatsche) >= 0.35 * klatsche["b"]["score"]:
+        kopf = f"Klatsche der Woche: {n(klatsche['a'])} gegen {n(klatsche['b'])}, {stand(klatsche)}"
+        saetze = []
+    elif len(kippt) >= 2:
+        kopf = f"Mehr Spiele, mehr Siege: {len(kippt)} von {len(ms)} Matchups hingen am Spielplan"
+        saetze = []
+    elif liga.punkte_liga:
+        kopf = f"{zahl(rang[0]['score'])} Punkte: An {n(rang[0])} kam niemand vorbei"
+        saetze = []
+    else:
+        kopf = f"Stärkstes Team der Woche: {n(rang[0])}"
+        saetze = []
+
+    if "Klatsche" not in kopf:
+        abstand = (menge(diff(klatsche), "Punkt", "Punkten") if liga.punkte_liga
+                   else menge(diff(klatsche), "Kategorie", "Kategorien"))
+        saetze.append(f"Am deutlichsten wurde es bei {n(klatsche['a'])} gegen {n(klatsche['b'])} "
+                      f"mit {abstand} Unterschied.")
+    if len(kippt) == 1:
+        saetze.append(f"Bei gleicher Spielzahl hätte {n(kippt[0]['b'])} gegen {n(kippt[0]['a'])} gewonnen.")
+    elif kippt and "Mehr Spiele" in kopf:
+        saetze.append("Pro Spiel gerechnet hätte dort jeweils die andere Seite gewonnen.")
+    elif kippt:
+        saetze.append(f"{len(kippt)} von {len(ms)} Matchups wären bei gleicher Spielzahl andersherum ausgegangen.")
+    else:
+        saetze.append("An der Zahl der Spiele lag es diesmal nirgends.")
+    return kopf, " ".join(saetze)
+
+
+# ---------------------------------------------------------------- Trades benoten
+
+def tageswerte(liga, karte):
+    werte = {}
+    for s in karte["player"].get("stats", []):
+        if (s.get("statSourceId") == 0 and s.get("scoringPeriodId", 0) > 0
+                and s.get("seasonId", liga.saison) == liga.saison and liga.gespielt(s)):
+            werte[s["scoringPeriodId"]] = liga.wert(s)
+    return werte
+
+
+def saisonschnitt(liga, spieler):
+    for s in spieler.get("stats", []):
+        if s.get("statSourceId") == 0 and s.get("statSplitTypeId") == 0 and s.get("seasonId") == liga.saison:
+            spiele = (s.get("stats") or {}).get("42") or 0
+            if spiele >= 5:
+                return liga.wert(s) / spiele
+    return None
+
+
+def ersatzniveau(liga):
+    """Was ein guter freier Spieler bringt. Nur was darüber liegt, ist im Trade etwas wert."""
+    werte = [saisonschnitt(liga, p["player"]) for p in liga.freie_spieler()]
+    beste = sorted((w for w in werte if w), reverse=True)[:10]
+    return sum(beste) / len(beste) if beste else 0
+
+
+def bewerte_trades(liga, wochen):
+    meldungen = liga.trade_meldungen()
+    if not meldungen:
+        return []
+    karten = liga.spielerkarten({w[2] for t in meldungen for w in t["wege"]})
+    ersatz = ersatzniveau(liga)
+    trades = []
+    for t in meldungen:
+        tag = liga.tag(liga.datum_us(t["datum"]))
+        spieler = {}
+        for _, _, pid in t["wege"]:
+            karte = karten.get(pid)
+            if not karte:
+                spieler[pid] = {"name": "Unbekannt", "vorher": 0, "seit": None, "spiele": 0, "wert": 0, "ruf": 0}
+                continue
+            werte = tageswerte(liga, karte)
+            davor = [v for d, v in werte.items() if d <= tag]
+            danach = [v for d, v in werte.items() if d > tag]
+            vorher = (sum(davor) / len(davor) if len(davor) >= 3
+                      else saisonschnitt(liga, karte["player"]) or (sum(werte.values()) / len(werte) if werte else 0))
+            niveau = (sum(danach) + VORLAUF * vorher) / (len(danach) + VORLAUF)
+            spieler[pid] = {
+                "name": re.sub(r"\s+", " ", karte["player"]["fullName"]),
+                "vorher": rund(vorher),
+                "seit": rund(sum(danach) / len(danach)) if danach else None,
+                "spiele": len(danach),
+                "wert": max(0, niveau - ersatz) * (len(danach) + VORLAUF),
+                "ruf": max(0, vorher - ersatz * 0.5),
+            }
+        seiten = []
+        for tid in sorted({x for w in t["wege"] for x in w[:2]}):
+            rein = [spieler[p] for von, nach, p in t["wege"] if nach == tid]
+            weg = [spieler[p] for von, nach, p in t["wege"] if von == tid]
+            plus, minus = sum(p["wert"] for p in rein), sum(p["wert"] for p in weg)
+            anteil = plus / (plus + minus) if plus + minus else 0.5
+            seiten.append({
+                "id": tid,
+                "note": next(note for grenze, note in NOTEN if anteil >= grenze),
+                "anteil": round(anteil, 3),
+                "bilanz": rund(plus - minus),
+                "bekommt": [{k: p[k] for k in ("name", "vorher", "seit", "spiele")} for p in rein],
+            })
+        seiten.sort(key=lambda s: -s["bilanz"])
+        spiele_seit = [p["spiele"] for p in spieler.values()]
+        datum = liga.datum_us(t["datum"])
+        trades.append({
+            "datum": datum.isoformat(),
+            "woche": next((w["nr"] for w in wochen if w["von"] <= datum.isoformat() <= w["bis"]), None),
+            "vorlaeufig": (liga.datum(min(liga.heute, liga.letzter_tag)) - datum).days < 14,
+            "groesse": rund(sum(p["ruf"] for p in spieler.values())),
+            "seiten": seiten,
+            "text": trade_text(liga, seiten, max(spiele_seit, default=0)),
+        })
+    trades.sort(key=lambda t: t["datum"], reverse=True)
+    max(trades, key=lambda t: t["groesse"])["blockbuster"] = True
+    return trades
+
+
+def trade_text(liga, seiten, spiele):
+    oben, unten = seiten[0], seiten[-1]
+    a, b = liga.teamname(oben["id"]), liga.teamname(unten["id"])
+    if spiele == 0:
+        return "Seit dem Trade hat noch niemand gespielt. Die Noten beruhen auf den Leistungen davor."
+    ausfall = [p["name"] for p in unten["bekommt"] if p["seit"] is None]
+    if oben["note"] == 3 and unten["note"] == 3:
+        return "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
+    if oben["note"] == 1 and ausfall:
+        return f"{a} profitiert auch vom Pech der anderen Seite: {', '.join(ausfall)} stand seitdem nicht auf dem Feld."
+    if oben["note"] == 1 and unten["note"] == 6:
+        return f"Das war Diebstahl bei Tageslicht. {a} sagt danke, {b} sollte die Trade-Anfragen erst mal stummschalten."
+    if oben["note"] == 1:
+        return f"Klarer Gewinner: {a}. Für {b} hat sich der Deal bisher nicht gelohnt."
+    if oben["note"] == 2 and unten["note"] >= 5:
+        return f"Vorteil {a}. {b} braucht von den neuen Spielern deutlich mehr."
+    if oben["note"] == 2:
+        return f"Leichter Vorteil für {a}, aber {b} kann das noch drehen."
+    return f"Eng beieinander, mit kleinem Vorteil für {a}."
+
+
+# ---------------------------------------------------------------- Saison
+
+def spiele_check(wochen):
+    """Wie oft gewinnt das Team mit mehr Spielen? Gesamt und nach Größe des Vorsprungs."""
+    stufen = [["1 bis 2 Spiele mehr", 1, 2, 0, 0], ["3 bis 4 Spiele mehr", 3, 4, 0, 0], ["5 oder mehr", 5, 999, 0, 0]]
+    gesamt = gewonnen = 0
+    for w in wochen:
+        for m in w["matchups"]:
+            if m["unentschieden"] or not m["mehrSpiele"]:
+                continue
+            vorsprung = abs(m["a"]["spiele"] - m["b"]["spiele"])
+            sieg = m["mehrSpiele"] == m["a"]["id"]
+            gesamt += 1
+            gewonnen += sieg
+            for s in stufen:
+                if s[1] <= vorsprung <= s[2]:
+                    s[3] += 1
+                    s[4] += sieg
+    return {"gesamt": gesamt, "gewonnen": gewonnen,
+            "stufen": [{"name": s[0], "gesamt": s[3], "gewonnen": s[4]} for s in stufen]}
+
+
+def tabelle(liga, wochen):
+    zeilen = []
+    for tid, t in liga.teams.items():
+        siege = soll = 0
+        for w in wochen:
+            for m in w["matchups"]:
+                if tid not in (m["a"]["id"], m["b"]["id"]):
+                    continue
+                siege += 0.5 if m["unentschieden"] else m["a"]["id"] == tid
+                r = w["alle"].get(tid) or w["alle"].get(str(tid))
+                soll += (r["siege"] + r["unentschieden"] / 2) / max(sum(r.values()), 1)
+        rekord = t["record"]["overall"]
+        zeilen.append({
+            "id": tid,
+            "platz": t.get("playoffSeed") or 0,
+            "siege": rekord["wins"], "niederlagen": rekord["losses"], "unentschieden": rekord["ties"],
+            "soll": rund(soll), "ist": rund(siege), "glueck": rund(siege - soll),
+        })
+    return sorted(zeilen, key=lambda z: z["platz"])
+
+
+# ---------------------------------------------------------------- Ablauf
+
+def zugang():
+    liga_id = os.environ.get("LEAGUE_ID", "").strip()
+    treffer = re.search(r"leagueId=(\d+)", liga_id) or re.fullmatch(r"\D*(\d+)\D*", liga_id)
+    s2 = os.environ.get("ESPN_S2", "").strip().strip("\"'")
+    swid = os.environ.get("SWID", "").strip().strip("\"'")
+    if s2 and "%" not in s2:
+        s2 = quote(s2, safe="")
+    if swid and not swid.startswith("{"):
+        swid = "{" + swid.strip("{}") + "}"
+    return (int(treffer.group(1)) if treffer else None), s2, swid
+
+
+def main(beispiel=False):
+    liga_id, s2, swid = zugang()
+    if not liga_id:
+        if os.environ.get("LEAGUE_ID", "").strip():
+            abbruch("LEAGUE_ID enthält keine Zahl. Gemeint ist die Zahl hinter leagueId= in der Adresse eurer Liga.")
+        print("::notice::Noch keine Zugangsdaten hinterlegt. Die Beispieldaten bleiben stehen.")
+        return
+    saison = int(os.environ.get("SEASON") or saison_heute())
+    try:
+        liga = Liga(liga_id, saison, s2, swid)
+    except ESPNAccessDenied:
+        abbruch("ESPN lässt uns nicht rein. Meistens sind die Cookies abgelaufen: "
+                "ESPN_S2 und SWID neu aus dem Browser kopieren und die Secrets aktualisieren.")
+    except ESPNInvalidLeague:
+        abbruch(f"ESPN kennt diese Liga in der Saison {saison} nicht. Stimmt die LEAGUE_ID?")
+
+    alt = lies(DATEN / "index.json")
+    if alt and alt.get("beispiel") and not beispiel:
+        for datei in DATEN.rglob("*.json"):
+            datei.unlink()
+        print("Beispieldaten entfernt.")
+
+    ordner = DATEN / str(saison)
+    fertig = liga.fertige_matchups()
+    wochen = []
+    for mp, tage in fertig.items():
+        pfad = ordner / f"woche-{mp:02d}.json"
+        woche = lies(pfad)
+        # Die letzte Woche immer neu holen: ESPN korrigiert Stats manchmal nachträglich.
+        if woche is None or mp == max(fertig) or os.environ.get("ALLES_NEU") == "1":
+            print(f"Woche {mp}: {liga.datum(tage[0])} bis {liga.datum(tage[-1])}")
+            woche = werte_woche_aus(liga, mp, tage)
+            schreibe(pfad, woche)
+        wochen.append(woche)
+
+    trades, trade_fehler = [], False
+    try:
+        trades = bewerte_trades(liga, wochen)
+    except ESPNAccessDenied:
+        trade_fehler = True
+        print("::warning::Die Trades sind nur mit gültigen Cookies lesbar, der Rest ist fertig.")
+
+    schreibe(DATEN / "index.json", {
+        "beispiel": beispiel,
+        "liga": liga.name,
+        "saison": saison,
+        "stand": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+        "typ": "punkte" if liga.punkte_liga else "kategorien",
+        "teams": {str(i): {"name": liga.teamname(i), "kurz": t.get("abbrev", "")} for i, t in liga.teams.items()},
+        "wochen": [{"nr": w["nr"], "von": w["von"], "bis": w["bis"]} for w in wochen],
+        "check": spiele_check(wochen),
+        "tabelle": tabelle(liga, wochen),
+        "trades": trades,
+        "tradeFehler": trade_fehler,
+    })
+    bericht = f"Fertig: {len(wochen)} Wochen, {len(trades)} Trades."
+    print(bericht)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(bericht + "\n")
+
+
+if __name__ == "__main__":
+    main()
