@@ -139,7 +139,16 @@ details[open]>summary::before{transform:rotate(45deg)}
 
 <style>
 #tradeteil{background:light-dark(#eaeffd,#151d42)}
-.beste{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px;margin-top:28px}
+.beste{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:28px}
+.block{grid-column:1/-1;background:var(--zone);color:var(--dunkel);border-radius:14px;padding:20px 22px 22px}
+.block .kopfz{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.block .kopfz span{font-size:16px}
+.block .seiten{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:10px}
+.block .mitNote .eng{font-size:32px;margin-top:0}
+.block ul{list-style:none;margin:12px 0 0;padding:0}
+.block li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #121b3f40;font-size:17px}
+.block li:first-child{font-weight:800}
+.block .leg{font-size:16px;margin-top:14px}
 .beste h3{font-size:17px}
 .beste .eng{font-size:32px;margin-top:6px;overflow-wrap:break-word}
 .beste p.klein{font-size:16px;margin-top:6px}
@@ -161,7 +170,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .erklaer{max-width:66ch;margin-top:26px}
 .erklaer p{margin-top:8px;font-size:16px}
 #mehrTrades{height:46px;padding:0 22px;border:2px solid var(--ink);border-radius:23px;background:transparent;color:var(--ink);font:650 16px Sofia,sans-serif;margin-top:22px;cursor:pointer}
-@media(max-width:760px){.beste{grid-template-columns:1fr;gap:24px}.trade{padding:18px 16px 20px}}
+@media(max-width:760px){.beste,.block .seiten{grid-template-columns:1fr;gap:24px}.block{padding:18px 16px 20px}.trade{padding:18px 16px 20px}}
 </style>
 <section id="tradeteil"><div class="innen">
   <h2>Trades im Zeugnis</h2>
@@ -285,8 +294,11 @@ function trades(w) {
   const alle = (reif.length ? reif : T).flatMap(t => t.seiten.map(s => ({...s, t})));
   const gut = alle.reduce((x, y) => y.anteil > x.anteil ? y : x), schlecht = alle.reduce((x, y) => y.anteil < x.anteil ? y : x);
   const gross = T.find(t => t.blockbuster);
-  const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}</p></div>`;
-  $('beste').innerHTML = `<div><h3>Größter Blockbuster</h3><p class="eng">${gross.seiten.map(s => esc(team(s.id))).join(' und ')}</p><p class="klein">${gross.seiten.map(namen).join(' gegen ')}</p></div>`
+  const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}${s.t.seiten.length === 2 ? ' für ' + namen(s.t.seiten.find(x => x.id !== s.id)) : ''}</p></div>`;
+  const stars = s => [...s.bekommt].sort((x, y) => y.vorher - x.vorher).map(p => `<li><span>${esc(p.name)}</span><span class="num">${p.seit === null ? 'kein Spiel' : zahl(p.seit, 1)}</span></li>`).join('');
+  $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}</span></div>
+    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul>${stars(s)}</ul></div>`).join('')}</div>
+    <p class="leg">Darunter steht, wen das Team bekommen hat und wie viele Punkte pro Spiel seitdem.</p></div>`
     + (T.length > 1 || gut.anteil > .54 ? deal('Bester Deal', gut) + deal('Schlechtester Deal', schlecht) : '');
   const letzte = w.nr === I.wochen.at(-1).nr;
   const frisch = t => letzte && t.datum > w.bis;
