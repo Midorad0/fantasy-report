@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Weekly Report</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ffd02e'/><path d='M16 1v30M1 16h30M6 5c6 6 6 16 0 22M26 5c-6 6-6 16 0 22' fill='none' stroke='%23121b3f' stroke-width='2'/></svg>">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2145cf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weekly Report">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 /* Freiplatz: Farben von gestrichenem Asphalt. Blau trägt, Rosa ist die Zone, Gelb ist der Ball. */
 @font-face{font-family:Sofia;src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
@@ -22,6 +29,9 @@ h1,h2,h3,p{margin:0}
 h1,h2,.eng{font-family:SofiaEng,"Arial Narrow",sans-serif;font-weight:800;line-height:1.02;letter-spacing:.002em;text-wrap:balance}
 h2{font-size:clamp(34px,6vw,48px)}
 h3{font-size:18px;font-weight:750;line-height:1.25}
+/* Als App auf dem iPhone liegt die Statusleiste über der Seite: Platz lassen und einfärben */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--platz);z-index:6}
 .innen{max-width:1080px;margin:0 auto;padding:0 18px}
 section>.innen{padding-block:52px}
 .leise{color:var(--leise)}
@@ -38,6 +48,8 @@ section>.innen{padding-block:52px}
 <style>
 #kopf{background:var(--platz);color:#fff}
 .leiste{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.marke1{display:flex;align-items:center;gap:10px}
+.marke1 svg{width:40px;height:40px;flex:none}
 .leiste strong{font-size:18px;font-weight:750}
 .wahl{display:flex;gap:6px;align-items:center}
 .wahl button,.wahl select{height:44px;border:2px solid #fff;border-radius:22px;background:transparent;color:#fff;font:650 16px Sofia,sans-serif;cursor:pointer}
@@ -53,7 +65,7 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
 .gegner>*{align-self:end}
 #feld{display:block;width:100%;height:auto;margin-top:12px}
 #beispiel{background:var(--ball);color:var(--dunkel);font-size:16px;padding:9px 18px;text-align:center}
-#reiter{position:sticky;top:0;z-index:5;background:var(--platz)}
+#reiter{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--platz)}
 #reiter .innen{display:flex;gap:4px;border-bottom:1px solid #ffffff40}
 #reiter a{flex:0 1 auto;color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:12px 16px 10px;border-bottom:4px solid transparent}
 #reiter a:first-child{margin-left:-16px}
@@ -72,7 +84,7 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
 <p id="beispiel" hidden>Beispieldaten: Teams, Spieler und Zahlen sind erfunden.</p>
 <header id="kopf"><div class="innen">
   <div class="leiste">
-    <strong id="liga">Weekly Report</strong>
+    <div class="marke1"><svg viewBox="50 42 412 420" aria-hidden="true"><path d="M98 214 170 414 256 268 342 414 414 214" fill="none" stroke="#121b3f" stroke-width="86" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 214 170 414 256 268 342 414 414 214" fill="none" stroke="#ff9cc4" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(256 152) scale(0.96)"><circle r="100" fill="#ffd02e"/><g fill="none" stroke="#121b3f" stroke-width="11"><path d="M0-100V100M-100 0H100M-70-71Q-20 0-70 71M70-71Q20 0 70 71"/></g><circle r="100" fill="none" stroke="#121b3f" stroke-width="15"/></g></svg><strong id="liga">Weekly Report</strong></div>
     <div class="wahl">
       <button id="zurueck" aria-label="Vorherige Woche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 5 9l7 7"/></svg></button>
       <select id="woche" aria-label="Woche wählen"></select>
@@ -417,7 +429,10 @@ details[open]>summary::before{transform:rotate(45deg)}
 .glueck .r i{left:0;background:var(--plus);border-radius:0 4px 4px 0}
 .glueck b{font-weight:650;text-align:right}
 footer{background:var(--platz);color:#fff;font-size:16px}
-footer .innen{padding-block:26px}
+footer .innen{padding-block:26px calc(26px + env(safe-area-inset-bottom))}
+footer summary{color:#fff}
+footer details p{max-width:62ch;margin-top:6px}
+@media(display-mode:standalone){#alsApp{display:none}}
 @media(max-width:560px){#tab{font-size:16px}#tab td,#tab th{padding-right:8px}#tab .gl{width:30%}#tab td:first-child{width:26px}.glueck{grid-template-columns:1fr 1fr 40px}}
 #tausch{margin-top:22px}
 #tausch>div{display:grid;grid-template-columns:minmax(0,250px) 1fr minmax(0,330px);gap:0 20px;align-items:center;border-top:1px solid var(--linie);padding:10px 0}
@@ -537,7 +552,11 @@ footer .innen{padding-block:26px}
 
 
 
-<footer><div class="innen"><p id="stand"></p><p style="margin-top:6px">Jede Woche zeigt nur, was am Ende dieser Woche bekannt war, auch bei Noten, Rankings und Chancen.</p></div></footer>
+<footer><div class="innen"><p id="stand"></p><p style="margin-top:6px">Jede Woche zeigt nur, was am Ende dieser Woche bekannt war, auch bei Noten, Rankings und Chancen.</p>
+  <details id="alsApp"><summary>Als App aufs Handy</summary>
+    <p><b>iPhone:</b> Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
+    <p><b>Android:</b> Seite in Chrome öffnen, im Drei-Punkte-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen.</p>
+  </details></div></footer>
 
 <script>
 {
@@ -553,6 +572,9 @@ let I, alleTrades = false;
 const team = id => I.teams[id]?.name ?? 'Unbekanntes Team';
 const punkte = () => I.typ === 'punkte';
 let nrJetzt = 0;
+// Browser- und App-Leiste in der Farbe des Platzes, auch dunkel und in der Postseason
+const leiste = () => { document.querySelector('meta[name=theme-color]').content = getComputedStyle($('kopf')).backgroundColor; };
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', leiste);
 const link = id => `<a class="tl" href="${adresse(nrJetzt, 'team-' + id)}">${esc(team(id))}</a>`;
 // In der Postseason heißen die Wochen nach ihrer Runde
 const runde = nr => I.wochen.find(w => w.nr === nr)?.runde;
@@ -908,6 +930,7 @@ async function zeige(nr) {
   W = w;
   document.documentElement.toggleAttribute('data-modus', w.playoffs);
   if (w.playoffs) document.documentElement.dataset.modus = 'post';
+  leiste();
   $('zurueck').disabled = i <= 0;
   $('weiter').disabled = i >= I.wochen.length - 1;
   $('schlagzeile').textContent = w.schlagzeile;
