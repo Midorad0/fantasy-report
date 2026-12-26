@@ -216,7 +216,7 @@ let I, alleTrades = false;
 const team = id => I.teams[id]?.name ?? 'Unbekanntes Team';
 const punkte = () => I.typ === 'punkte';
 
-/* ---- Spielfeld mit dem engsten Matchup */
+/* ---- Spielfeld mit dem Matchup aus der Schlagzeile */
 function feld(m) {
   const komma = punkte() && (m.a.score % 1 || m.b.score % 1) ? 1 : 0;
   const s = [zahl(m.a.score, komma), zahl(m.b.score, komma)], d = zahl(m.a.score - m.b.score, 0);
@@ -323,7 +323,7 @@ async function zeige(nr) {
   $('weiter').disabled = i >= I.wochen.length - 1;
   $('schlagzeile').textContent = w.schlagzeile;
   $('text').textContent = w.text;
-  feld(w.matchups.find(m => !m.unentschieden) ?? w.matchups[0]);
+  feld(w.matchups[w.hauptspiel ?? 0]);
   $('duelle').innerHTML = w.matchups.map(duell).join('');
   $('titel').innerHTML = w.titel.map(t => `<div><h3>${esc(t.titel)}</h3><p class="wert eng num">${esc(t.wert)}</p><p class="wer">${esc(t.wer)}</p><p class="was">${esc(t.text)}</p></div>`).join('');
   check(w); trades(w);

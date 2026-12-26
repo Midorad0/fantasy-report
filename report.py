@@ -381,7 +381,8 @@ def werte_woche_aus(liga, mp, tage):
         "alle": alle,
     }
     woche["titel"] = titel(liga, woche)
-    woche["schlagzeile"], woche["text"] = erzaehle(liga, woche)
+    woche["schlagzeile"], woche["text"], held = erzaehle(liga, woche)
+    woche["hauptspiel"] = matchups.index(held)  # dieses Matchup kommt aufs Spielfeld
     if not liga.punkte_liga:
         for m in matchups:  # Kategorien mit Namen für die Website
             m["kategorien"] = [
@@ -450,11 +451,11 @@ def titel(liga, w):
 
 
 def erzaehle(liga, w):
-    """Schlagzeile und zwei bis drei Sätze, je nachdem, was die Woche hergibt."""
+    """Schlagzeile, zwei bis drei Sätze und das Matchup, um das es geht."""
     n = lambda t: liga.teamname(t["id"])
     ms = [m for m in w["matchups"] if not m["unentschieden"]]
     if not ms:
-        return "Alles unentschieden", "Kein einziger Sieger in dieser Woche."
+        return "Alles unentschieden", "Kein einziger Sieger in dieser Woche.", w["matchups"][0]
     dabei = [t for m in w["matchups"] for t in (m["a"], m["b"])]
     diff = lambda m: m["a"]["score"] - m["b"]["score"]
     eng, klatsche = min(ms, key=diff), max(ms, key=diff)
@@ -464,17 +465,21 @@ def erzaehle(liga, w):
         zahl(m[k]["score"]) if m["a"]["score"] % 1 == m["b"]["score"] % 1 == 0
         else f"{m[k]['score']:,.1f}".translate(str.maketrans(",.", ".,")) for k in "ab")
     kippt = [m for m in ms if m["kippt"]]
+    held = next(m for m in w["matchups"] if rang[0] in (m["a"], m["b"]))
 
     if liga.punkte_liga and diff(eng) <= 0.015 * eng["a"]["score"]:
         kopf = f"Nur {menge(diff(eng), 'Punkt', 'Punkte')} zwischen {n(eng['a'])} und {n(eng['b'])}"
         saetze = [f"Am Ende steht es {stand(eng)}."]
+        held = eng
     elif pech:
         kopf = f"Zweitstärkstes Team der Woche und trotzdem verloren: {n(pech)}"
         saetze = [f"Einzig {n(rang[0])} war noch stärker, und genau das war der Gegner."
                   if any(m["a"] is rang[0] and m["b"] is pech for m in ms) else "Der Spielplan kann grausam sein."]
+        held = next(m for m in ms if m["b"] is pech)
     elif liga.punkte_liga and diff(klatsche) >= 0.35 * klatsche["b"]["score"]:
         kopf = f"Klatsche der Woche: {n(klatsche['a'])} gegen {n(klatsche['b'])}, {stand(klatsche)}"
         saetze = []
+        held = klatsche
     elif len(kippt) >= 2:
         kopf = f"Mehr Spiele, mehr Siege: {len(kippt)} von {len(ms)} Matchups hingen am Spielplan"
         saetze = []
@@ -485,20 +490,24 @@ def erzaehle(liga, w):
         kopf = f"Stärkstes Team der Woche: {n(rang[0])}"
         saetze = []
 
-    if "Klatsche" not in kopf:
-        abstand = (menge(diff(klatsche), "Punkt", "Punkten") if liga.punkte_liga
-                   else menge(diff(klatsche), "Kategorie", "Kategorien"))
+    abstand = lambda m: (menge(diff(m), "Punkt", "Punkten") if liga.punkte_liga
+                         else menge(diff(m), "Kategorie", "Kategorien"))
+    if held is not klatsche:
         saetze.append(f"Am deutlichsten wurde es bei {n(klatsche['a'])} gegen {n(klatsche['b'])} "
-                      f"mit {abstand} Unterschied.")
+                      f"mit {abstand(klatsche)} Unterschied.")
+    elif eng is not klatsche:
+        saetze.append(f"Am engsten war es bei {n(eng['a'])} gegen {n(eng['b'])} "
+                      f"mit {abstand(eng)} Unterschied.")
     if len(kippt) == 1:
         saetze.append(f"Bei gleicher Spielzahl hätte {n(kippt[0]['b'])} gegen {n(kippt[0]['a'])} gewonnen.")
     elif kippt and "Mehr Spiele" in kopf:
         saetze.append("Pro Spiel gerechnet hätte dort jeweils die andere Seite gewonnen.")
+        held = kippt[0]
     elif kippt:
         saetze.append(f"{len(kippt)} von {len(ms)} Matchups wären bei gleicher Spielzahl andersherum ausgegangen.")
     else:
         saetze.append("An der Zahl der Spiele lag es diesmal nirgends.")
-    return kopf, " ".join(saetze)
+    return kopf, " ".join(saetze), held
 
 
 # ---------------------------------------------------------------- Trades benoten
