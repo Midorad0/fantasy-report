@@ -12,7 +12,9 @@
 @font-face{font-family:Sofia;src:url(fonts/sofia-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
 @font-face{font-family:SofiaEng;src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:SofiaEng;src:url(fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
-:root{color-scheme:light dark;--platz:light-dark(#2145cf,#1a37a8);--zone:light-dark(#ff9cc4,#f08bb5);--ball:light-dark(#ffd02e,#f5c422);--bg:light-dark(#fff,#0e1430);--ink:light-dark(#121b3f,#eef1ff);--leise:light-dark(#55608a,#a9b3dc);--linie:light-dark(#d9def0,#2b3564);--rot:light-dark(#d92d3f,#ff7482);--dunkel:#121b3f}
+:root{color-scheme:light dark;--platz:light-dark(#2145cf,#1a37a8);--zone:light-dark(#ff9cc4,#f08bb5);--ball:light-dark(#ffd02e,#f5c422);--bg:light-dark(#fff,#0e1430);--ink:light-dark(#121b3f,#eef1ff);--leise:light-dark(#55608a,#a9b3dc);--linie:light-dark(#d9def0,#2b3564);--rot:light-dark(#d92d3f,#ff7482);--plus:light-dark(#2145cf,#8fa6ff);--linienfarbe:#fff;--hell:light-dark(#eaeffd,#151d42);--dunkel:#121b3f}
+/* Postseason: derselbe Platz am Abend. Der Boden wird violett, Zone und Linien leuchten golden im Flutlicht. */
+:root[data-modus=post]{--platz:light-dark(#33156b,#2a1159);--zone:light-dark(#ffc53d,#f2b62c);--ball:light-dark(#ff9950,#f58b40);--bg:light-dark(#fff,#120a26);--ink:light-dark(#1f0f45,#f3eeff);--leise:light-dark(#645785,#b8abdb);--linie:light-dark(#e2dbf2,#382a63);--plus:light-dark(#6a35d9,#b395ff);--linienfarbe:#ffd879;--hell:light-dark(#f3eefd,#1c1138);--dunkel:#1f0f45}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Sofia,system-ui,sans-serif;overflow-x:clip}
@@ -23,6 +25,8 @@ h3{font-size:18px;font-weight:750;line-height:1.25}
 .innen{max-width:1080px;margin:0 auto;padding:0 18px}
 section>.innen{padding-block:52px}
 .leise{color:var(--leise)}
+.tl{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 24%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+.tl:hover{text-decoration-color:currentColor}
 .vor{max-width:62ch;margin-top:10px}
 .num{font-variant-numeric:tabular-nums}
 :focus-visible{outline:3px solid var(--ball);outline-offset:3px}
@@ -55,11 +59,15 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
 #reiter a:first-child{margin-left:-16px}
 #reiter a[aria-current]{border-color:var(--ball);font-weight:800}
 #heldteil{background:var(--platz);color:#fff;display:flow-root}
+[data-modus=post] #heldteil{background:conic-gradient(from 122deg at 0 -40px,#0000 0 6deg,#ffe9b92e 13deg 19deg,#0000 27deg 360deg),conic-gradient(from 211deg at 100% -40px,#0000 0 6deg,#ffe9b92e 14deg 20deg,#0000 27deg 360deg),var(--platz)}
+[data-modus=post] #feld .linien{filter:drop-shadow(0 0 7px #ffc53d99)}
+.konfetti rect{animation:fall .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fall{from{transform:translateY(-420px) rotate(-200deg)}}
 #heldteil h1{margin-top:28px}
 #heldteil .innen{padding-block:0}
 #kopf .innen{padding-block:16px 8px}
 .bereich[hidden]{display:none}
-@media(max-width:520px){#reiter .innen{padding:0 6px;justify-content:space-between}#reiter a{padding:12px 10px 10px;font-size:17px}#reiter a:first-child{margin-left:0}}
+@media(max-width:520px){#reiter .innen{padding:0 4px;justify-content:space-between;gap:0}#reiter a{padding:12px 8px 10px;font-size:clamp(15px,4.4vw,17px)}#reiter a:first-child{margin-left:0}}
 </style>
 <p id="beispiel" hidden>Beispieldaten: Teams, Spieler und Zahlen sind erfunden.</p>
 <header id="kopf"><div class="innen">
@@ -73,7 +81,7 @@ h1{font-size:clamp(40px,8.4vw,80px);margin-top:34px;max-width:900px;overflow-wra
   </div>
 </div></header>
 <nav id="reiter" aria-label="Bereiche"><div class="innen">
-  <a data-b="woche" href="#">Woche</a><a data-b="ranking" href="#">Ranking</a><a data-b="trades" href="#">Trades</a><a data-b="saison" href="#">Saison</a>
+  <a data-b="woche" href="#">Woche</a><a data-b="ranking" href="#">Ranking</a><a data-b="trades" href="#">Trades</a><a data-b="teams" href="#">Teams</a><a data-b="saison" href="#">Saison</a>
 </div></nav>
 <main>
 <div class="bereich" id="b-woche">
@@ -101,6 +109,11 @@ summary{cursor:pointer;font-weight:650;font-size:16px;min-height:32px;display:fl
 summary::-webkit-details-marker{display:none}
 summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-left:2px}
 details[open]>summary::before{transform:rotate(45deg)}
+.grp{margin-top:10px}
+.grp.viele{grid-column:1/-1}
+.grp .gruppe{font-size:26px}
+.grp .paare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 48px;margin-top:12px}
+#duelle2 .grp .paare{gap:26px 48px}
 .topliste{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:16px;margin-top:4px}
 .topliste p{display:flex;justify-content:space-between;gap:10px}
 .topliste b{font-weight:750}
@@ -126,7 +139,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 #gekippt{margin-top:18px;display:grid;gap:6px;justify-items:start}
 @media(max-width:720px){.aufst>div{grid-template-columns:1fr 74px 72px;gap:3px 8px}.aufst .bahn{grid-column:1/-1;grid-row:2;height:10px}.aufst .leg .bahnkopf{display:none}}
 </style>
-<section id="aufstellung" style="background:light-dark(#eaeffd,#151d42)"><div class="innen">
+<section id="aufstellung" style="background:var(--hell)"><div class="innen">
   <h2>Aufstellungs-Check</h2>
   <p class="vor">Wie viele Punkte blieben liegen, weil die Falschen auf der Bank saßen? Verglichen wird mit der bestmöglichen Aufstellung an jedem einzelnen Tag. Hinterher weiß man das natürlich leichter.</p>
   <div class="aufst num" id="aufst"></div>
@@ -173,13 +186,15 @@ details[open]>summary::before{transform:rotate(45deg)}
 #power .daten{display:flex;flex-wrap:wrap;gap:0 18px;font-size:16px;color:var(--leise);margin-top:3px}
 .zug{display:inline-flex;align-items:center;gap:5px;font-weight:750;font-size:16px;white-space:nowrap}
 .zug::before{content:"";width:12px;height:10px;background:currentColor}
-.zug.auf{color:light-dark(#2145cf,#9fb2ff)}.zug.auf::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.zug.auf{color:var(--plus)}.zug.auf::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
 .zug.ab{color:var(--rot)}.zug.ab::before{clip-path:polygon(0 0,100% 0,50% 100%)}
 .zug.gleich{color:var(--leise)}.zug.gleich::before{height:3px}
 #power .glueck{grid-template-columns:1fr 1fr 66px}
 #power .glueck b{font:800 34px/1 SofiaEng,sans-serif}
 #power .glueck .l,#power .glueck .r{height:20px}
 #ueberraschung{margin-top:14px}
+.status{display:inline-block;border-radius:5px;padding:1px 8px;font-weight:650;font-size:15px;margin-left:8px;vertical-align:2px;border:1.5px solid var(--linie);color:var(--leise);white-space:nowrap}
+.status.titel,.status.meister{background:var(--zone);border-color:var(--zone);color:var(--dunkel)}
 @media(max-width:820px){#power li{grid-template-columns:44px 1fr;grid-template-rows:auto 1fr;align-items:start;gap:0 12px}#power .rang{grid-row:1;font-size:42px}#power .zug{grid-area:2/1/3/2;font-size:15px;gap:3px;margin-top:-4px}#power .haupt{grid-area:1/2/3/3}#power .glueck{grid-column:2;margin-top:8px}}
 </style>
 <section id="powerteil"><div class="innen">
@@ -222,10 +237,31 @@ details[open]>summary::before{transform:rotate(45deg)}
 .tipp h3{font-weight:800}.tipp .seiten>:last-child h3{font-weight:600}
 .tipp .eng{font-size:38px}
 .tipp .waage{display:flex;gap:2px;height:18px;margin:6px 0 8px}
-.tipp .waage i{background:light-dark(#2145cf,#8fa6ff);border-radius:4px 0 0 4px}.tipp .waage u{flex:1;background:var(--zone);border-radius:0 4px 4px 0}
+.tipp .waage i{background:var(--plus);border-radius:4px 0 0 4px}.tipp .waage u{flex:1;background:var(--zone);border-radius:0 4px 4px 0}
 .tipp .klein{font-size:16px;color:var(--leise)}
 #quote{margin-top:14px}
 </style>
+<style>
+#rueck{background:var(--hell)}
+#tipps{list-style:none;margin:22px 0 0;padding:0}
+#tipps li{display:grid;grid-template-columns:26px minmax(0,1fr) 260px 62px;gap:0 14px;align-items:center;border-top:1px solid var(--linie);padding:11px 0}
+#tipps li:first-child{border-top:2px solid var(--ink)}
+#tipps svg{display:block}
+#tipps .ok{color:var(--plus)}#tipps .nein{color:var(--rot)}
+#tipps b{font-weight:750}
+#tipps .bahn{height:14px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px;position:relative;overflow:hidden}
+#tipps .bahn i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:currentColor}
+#tipps .bahn u{position:absolute;inset:0 auto 0 50%;width:2px;background:var(--hell)}
+#tipps .eng{font-size:28px;text-align:right}
+#tippFazit{margin-top:16px;display:grid;gap:8px;justify-items:start}
+@media(max-width:720px){#tipps li{grid-template-columns:26px 1fr 58px;gap:5px 10px}#tipps .bahn{grid-area:2/2/3/4;height:10px}}
+</style>
+<section id="rueck"><div class="innen">
+  <h2>Tipps im Rückblick</h2>
+  <p class="vor" id="rueckVor"></p>
+  <ol id="tipps" class="num"></ol>
+  <div id="tippFazit"></div>
+</div></section>
 <section id="vorschau"><div class="innen">
   <h2 id="vorKopf">Vorschau</h2>
   <p class="vor" id="vorVor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
@@ -235,7 +271,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 </div>
 <div class="bereich" id="b-trades" hidden>
 <style>
-#tradeteil{background:light-dark(#eaeffd,#151d42)}
+#tradeteil{background:var(--hell)}
 .beste{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:28px}
 .block{grid-column:1/-1;background:var(--zone);color:var(--dunkel);border-radius:14px;padding:20px 22px 22px}
 .block .kopfz{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
@@ -299,6 +335,70 @@ details[open]>summary::before{transform:rotate(45deg)}
   <div id="fahrten"></div>
 </div></section>
 </div>
+<div class="bereich" id="b-teams" hidden>
+<style>
+#teamliste{list-style:none;margin:22px 0 0;padding:0}
+#teamliste a{display:grid;grid-template-columns:44px minmax(0,1fr) 230px 24px;gap:0 16px;align-items:center;border-top:1px solid var(--linie);padding:12px 0;color:inherit;text-decoration:none}
+#teamliste li:first-child a{border-top:2px solid var(--ink)}
+#teamliste a:hover h3{text-decoration:underline}
+#teamliste .rang{font-size:34px}
+#teamliste h3{font-size:19px}
+#teamliste p{font-size:16px;color:var(--leise)}
+#teamliste svg{display:block;width:100%;height:auto}
+#zurueckTeams{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font-weight:650;text-decoration:none}
+#teamkopf{background:var(--platz);color:#fff}
+#teamkopf .innen{padding-block:14px 40px}
+#teamkopf h1{margin-top:8px}
+#teamkopf .urteil{margin-top:12px;max-width:60ch;font-size:18px}
+.eck{display:flex;flex-wrap:wrap;gap:18px 44px;margin:26px 0 0}
+.eck div{display:flex;flex-direction:column-reverse}
+.eck dt{font-size:16px}.eck dd{margin:0;font:800 46px/1 SofiaEng,sans-serif}
+#kurve{display:block;width:100%;height:auto;margin-top:12px;touch-action:pan-y}
+#kurveText{margin-top:12px;min-height:1.5em}
+#kurveText b{font-weight:750}
+.liste{list-style:none;margin:16px 0 0;padding:0}
+.liste li{display:grid;gap:0 12px;align-items:baseline;border-top:1px solid var(--linie);padding:9px 0}
+.liste li:first-child{border-top:2px solid var(--ink)}
+#ergebnisse li{grid-template-columns:22px 1fr auto}
+#ergebnisse .e{width:20px;height:20px;border-radius:50%;align-self:center;display:grid;place-items:center}
+#ergebnisse .s .e{background:var(--plus);color:var(--bg)}#ergebnisse .n .e{border:2px solid var(--rot);color:var(--rot)}#ergebnisse .u .e{border:2px solid var(--leise)}
+#ergebnisse small,#kaderliste small{display:block;font-size:15px;color:var(--leise);line-height:1.35}
+#ergebnisse .eng{font-size:28px;text-align:right;white-space:nowrap}
+#ergebnisse .eng i{font-style:normal;opacity:.6;font-weight:700}
+#kaderliste li{grid-template-columns:1fr auto}
+#kaderliste b{font-weight:650}
+#kaderliste .eng{font-size:28px;text-align:right}
+#kaderliste .aus{color:var(--rot);font-weight:650}
+#teamtrades{background:var(--hell)}
+@media(max-width:720px){#teamliste a{grid-template-columns:34px minmax(0,1fr) 104px;gap:0 12px}#teamliste a>:last-child{display:none}#teamliste .rang{font-size:30px}.eck{display:grid;grid-template-columns:auto auto;justify-content:start;gap:16px 40px}.eck dd{font-size:38px}}
+</style>
+<section id="teamwahl"><div class="innen">
+  <h2>Alle Teams</h2>
+  <p class="vor" id="teamwahlVor"></p>
+  <ol id="teamliste" class="num"></ol>
+</div></section>
+<div id="teamseite" hidden>
+<section id="teamkopf"><div class="innen">
+  <a id="zurueckTeams" href="#teams"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2 5 9l7 7"/></svg>Alle Teams</a>
+  <h1 id="teamName"></h1>
+  <p class="urteil" id="teamUrteil"></p>
+  <dl class="eck num" id="teamEck"></dl>
+</div></section>
+<section><div class="innen">
+  <h2>Weg durchs Power-Ranking</h2>
+  <p id="kurveText" class="num" aria-live="polite"></p>
+  <svg id="kurve" role="img"></svg>
+</div></section>
+<section style="padding-top:0"><div class="innen" style="padding-top:0"><div class="fuenf">
+  <div><h2>Ergebnisse</h2><ol class="liste num" id="ergebnisse"></ol></div>
+  <div><h2>Kader</h2><p class="leise" id="kaderVor"></p><ol class="liste num" id="kaderliste"></ol></div>
+</div></div></section>
+<section id="teamtrades"><div class="innen">
+  <h2>Trades</h2>
+  <div id="teamtradeliste"></div>
+</div></section>
+</div>
+</div>
 <div class="bereich" id="b-saison" hidden>
 <style>
 #tab{width:100%;border-collapse:collapse;margin-top:24px}
@@ -314,7 +414,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .glueck .l{border-right:2px solid var(--ink)}
 .glueck i{position:absolute;top:0;bottom:0}
 .glueck .l i{right:0;background:var(--rot);border-radius:4px 0 0 4px}
-.glueck .r i{left:0;background:light-dark(#2145cf,#8fa6ff);border-radius:0 4px 4px 0}
+.glueck .r i{left:0;background:var(--plus);border-radius:0 4px 4px 0}
 .glueck b{font-weight:650;text-align:right}
 footer{background:var(--platz);color:#fff;font-size:16px}
 footer .innen{padding-block:26px}
@@ -323,11 +423,37 @@ footer .innen{padding-block:26px}
 #tausch>div{display:grid;grid-template-columns:minmax(0,250px) 1fr minmax(0,330px);gap:0 20px;align-items:center;border-top:1px solid var(--linie);padding:10px 0}
 #tausch .name{font-weight:650}
 #tausch .spur{position:relative;height:18px;background:linear-gradient(var(--linie),var(--linie)) center/100% 2px no-repeat}
-#tausch .spur i{position:absolute;top:3px;height:12px;border-radius:6px;background:light-dark(#2145cf,#8fa6ff);min-width:12px}
+#tausch .spur i{position:absolute;top:3px;height:12px;border-radius:6px;background:var(--plus);min-width:12px}
 #tausch .spur u{position:absolute;top:-1px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ball);border:3px solid var(--dunkel)}
 #tausch p{font-size:16px;color:var(--leise)}
 @media(max-width:820px){#tausch>div{grid-template-columns:1fr;gap:7px}#tausch .spur{margin:0 10px}}
 </style>
+<style>
+#postteil{background:var(--platz);color:#fff}
+#wege{width:100%;border-collapse:separate;border-spacing:0 5px;margin-top:20px}
+#wege th{font-weight:500;font-size:16px;text-align:left;padding:0 8px 2px 0}
+#wege .zw th{font:800 26px/1.1 SofiaEng,sans-serif;padding-top:22px}
+#wege td{padding:7px 8px 7px 0;border-top:1px solid #ffffff38;vertical-align:middle}
+#wege td:first-child{width:34px;font:800 26px/1 SofiaEng,sans-serif}
+#wege .team{font-weight:700;line-height:1.25}
+#wege .r{width:19%}
+#wege .r span{display:block;font-size:15px;line-height:1.3}
+#wege .r b{font:800 25px/1 SofiaEng,sans-serif;display:flex;gap:7px;align-items:center}
+#wege .r svg{width:14px;height:14px;flex:none}
+#wege .r i{font-style:normal}
+#wege .sieg,#wege .frei{background:var(--zone);color:var(--dunkel);border-color:var(--zone);padding-left:10px}
+#wege .aus{border-color:#ffffff38;padding-left:10px;opacity:.8}
+#wege .klein{padding-left:10px}
+#wege .end{width:56px;text-align:right;padding-right:0}
+#wege .end b{font:850 32px/1 SofiaEng,sans-serif}
+#postteil .tl{text-decoration-color:#ffffff50}
+@media(max-width:620px){#wege{table-layout:fixed}#wege td,#wege th{padding-right:4px;font-size:15px}#wege .kopf th{font-size:13px;line-height:1.15;vertical-align:bottom}#wege .kopf th:first-child{width:22px}#wege .kopf .rund{width:62px}#wege td:first-child{font-size:20px}#wege .r b{font-size:20px;gap:4px}#wege .r svg{width:11px;height:11px}#wege .r i{display:none}#wege .r b+span{padding-left:15px}#wege .r span{font-size:13px}#wege .sieg,#wege .frei,#wege .aus,#wege .klein{padding-left:5px}#wege .end{width:34px}#wege .end b{font-size:24px}#wege .team{hyphens:auto}}
+</style>
+<section id="postteil" hidden><div class="innen">
+  <h2 id="postKopf">Der Weg zum Titel</h2>
+  <p class="vor" id="postVor"></p>
+  <table id="wege" class="num"></table>
+</div></section>
 <section id="tabelle"><div class="innen">
   <h2>Tabelle und Glück</h2>
   <p class="vor" id="glueckVor"></p>
@@ -335,13 +461,14 @@ footer .innen{padding-block:26px}
   <table id="tab" class="num"><thead><tr><th></th><th>Team</th><th>Siege</th><th>verdient</th><th>Glück</th></tr></thead><tbody></tbody></table>
   <div id="tauschteil">
     <h2 style="margin-top:56px;font-size:clamp(28px,4.6vw,38px)">Und mit einem anderen Spielplan?</h2>
-    <p class="vor">Jedes Team bekommt nacheinander die Gegner der anderen. Der Balken zeigt, zwischen wie vielen Siegen die Saison dann stünde, der gelbe Punkt die echten Siege.</p>
+    <p class="vor">Jedes Team bekommt nacheinander die Gegner der anderen. Der Balken zeigt, zwischen wie vielen Siegen die Saison dann stünde, der runde Punkt die echten Siege.</p>
     <div id="tausch" class="num"></div>
   </div>
 </div></section>
 
 <style>
-#check{background:var(--ball);color:var(--dunkel);--leise:#121b3f;--linie:#121b3f2e;--ink:#121b3f;--platz:#2145cf;--bg:var(--ball)}
+#check{background:var(--ball);color:var(--dunkel);--leise:var(--dunkel);--linie:color-mix(in srgb,var(--dunkel) 18%,transparent);--ink:var(--dunkel);--bg:var(--ball)}
+#check .balken u{background:var(--ball)}
 #check .raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 64px;align-items:end}
 #prozent{font-size:clamp(120px,24vw,230px);line-height:.8;color:var(--platz)}
 #prozentText{font-size:20px;line-height:1.35;margin-top:20px;max-width:26ch;font-weight:650}
@@ -364,7 +491,7 @@ footer .innen{padding-block:26px}
   <div id="diesmal"></div>
 </div></section>
 <style>
-#rekordteil{background:light-dark(#eaeffd,#151d42)}
+#rekordteil{background:var(--hell)}
 #rekorde{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px;margin-top:26px}
 #rekorde h3{font-size:17px;display:flex;gap:10px;align-items:center;min-height:28px}
 #rekorde .eng{font-size:48px;margin-top:2px}
@@ -425,42 +552,71 @@ const laden = pfad => fetch(pfad, {cache: 'no-cache'}).then(r => { if (!r.ok) th
 let I, alleTrades = false;
 const team = id => I.teams[id]?.name ?? 'Unbekanntes Team';
 const punkte = () => I.typ === 'punkte';
+let nrJetzt = 0;
+const link = id => `<a class="tl" href="${adresse(nrJetzt, 'team-' + id)}">${esc(team(id))}</a>`;
+// In der Postseason heißen die Wochen nach ihrer Runde
+const runde = nr => I.wochen.find(w => w.nr === nr)?.runde;
+const woche = nr => runde(nr) ?? 'Woche ' + nr;
+const nach = nr => runde(nr) ? 'nach dem ' + runde(nr) : 'nach Woche ' + nr;
+const DANACH = {Achtelfinale: 'Viertelfinale', Viertelfinale: 'Halbfinale', Halbfinale: 'Finale'};
+const und = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l.at(-1);
+const HAKEN = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="m3 10.5 5 5L17 5"/></svg>', KREUZ = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>';
 
 /* ---- Spielfeld mit dem Matchup aus der Schlagzeile */
-function feld(m) {
+function feld(m, post) {
   const komma = punkte() && (m.a.score % 1 || m.b.score % 1) ? 1 : 0;
   const s = [zahl(m.a.score, komma), zahl(m.b.score, komma)], d = zahl(m.a.score - m.b.score, 0);
   const was = punkte() ? (d === '1' ? 'Punkt' : 'Punkte') : (d === '1' ? 'Kategorie' : 'Kategorien');
-  $('gegner').innerHTML = [m.a, m.b].map(t => `<div>${esc(team(t.id))}<span class="num">${spiele(t.spiele)}</span></div>`).join('');
+  const setz = id => post?.teams.find(t => t.id === id)?.setz, finale = post && m.name === 'Finale';
+  $('gegner').innerHTML = [m.a, m.b].map(t => `<div>${link(t.id)}<span class="num">${post ? `Nummer ${setz(t.id)}, ` : ''}${spiele(t.spiele)}</span></div>`).join('');
   $('feld').setAttribute('aria-label', `${team(m.a.id)} ${s[0]}, ${team(m.b.id)} ${s[1]}`);
   const seite = spiegel => `<g ${spiegel ? 'transform="matrix(-1 0 0 1 1000 0)"' : ''}>
     <path d="M0 28H310A330 330 0 0 1 310 477H0"/><path d="M322 207A45 45 0 0 1 322 298"/>
-    <rect x="3" y="125" width="319" height="255" fill="var(--zone)"/></g>`;
-  $('feld').innerHTML = `<g fill="none" stroke="#fff" stroke-width="5"><path d="M3 505V3H997V505"/><path d="M500 3V505"/>
-    ${seite()}${seite(1)}</g>
-    <circle cx="500" cy="252" r="78" fill="var(--ball)" stroke="#121b3f" stroke-width="5"/>
-    <g fill="none" stroke="#121b3f" stroke-width="3" opacity=".28"><path d="M500 174V330M422 252H578M447 196Q486 252 447 308M553 196Q514 252 553 308"/></g>
-    <g fill="#121b3f" text-anchor="middle" font-family="SofiaEng,Arial Narrow,sans-serif" font-weight="850">
+    <rect x="3" y="125" width="319" height="255" fill="${spiegel && post && !m.unentschieden ? '#ffffff14' : 'var(--zone)'}"/></g>`;
+  const ball = `<circle cx="500" cy="252" r="78" fill="var(--ball)" stroke="var(--dunkel)" stroke-width="5"/>
+    <g fill="none" stroke="var(--dunkel)" stroke-width="3" opacity=".28"><path d="M500 174V330M422 252H578M447 196Q486 252 447 308M553 196Q514 252 553 308"/></g>`;
+  const pokal = `<g stroke="var(--dunkel)" stroke-width="6" stroke-linejoin="round"><path d="M428 172H384c0 62 22 92 62 96M572 172h44c0 62-22 92-62 96" fill="none" stroke="var(--dunkel)" stroke-width="26"/><path d="M428 172H384c0 62 22 92 62 96M572 172h44c0 62-22 92-62 96" fill="none" stroke="var(--zone)" stroke-width="14"/>
+    <path d="M422 146h156v66c0 62-30 96-78 96s-78-34-78-96z" fill="var(--zone)"/><path d="M484 306h32v36h-32zM444 342h112v26H444z" fill="var(--zone)"/></g>`;
+  let zufall = 7;
+  const w01 = () => (zufall = zufall * 16807 % 2147483647) / 2147483647;
+  const konfetti = !finale ? '' : `<g class="konfetti">${Array.from({length: 110}, () => {
+    const x = 20 + w01() * 950, y = 14 + w01() * 470;
+    return (x < 340 || x > 645) && y > 108 && y < 384 ? '' : `<rect x="${x.toFixed()}" y="${y.toFixed()}" width="16" height="9" rx="2" fill="${['var(--zone)', 'var(--ball)', '#fff', '#b395ff'][Math.floor(w01() * 4)]}" style="transform-box:fill-box;transform-origin:center;rotate:${Math.floor(w01() * 180)}deg;animation-delay:${(w01() * .7).toFixed(2)}s"/>`; }).join('')}</g>`;
+  const boden = !post ? '' : `<g fill="var(--linienfarbe)" stroke="var(--platz)" stroke-width="16" paint-order="stroke" text-anchor="middle" font-family="SofiaEng,Arial Narrow,sans-serif" font-weight="800">
+    <text x="500" y="${finale ? 92 : 104}" font-size="${finale ? 92 : m.name.length > 10 ? 62 : 74}">${esc(m.name)}</text><text x="500" y="448" font-size="44">Playoffs ${I.saison}</text></g>`;
+  $('feld').innerHTML = `<g class="linien" fill="none" stroke="var(--linienfarbe)" stroke-width="5"><path d="M3 505V3H997V505"/><path d="M500 3V505"/>
+    ${seite()}${seite(1)}</g>${konfetti}${boden}
+    ${finale ? pokal : ball}
+    <g fill="var(--dunkel)" text-anchor="middle" font-family="SofiaEng,Arial Narrow,sans-serif" font-weight="850">
     <text x="163" y="${s[0].length > 3 ? 290 : 312}" font-size="${s[0].length > 3 ? 112 : 180}">${s[0]}</text>
-    <text x="838" y="${s[1].length > 3 ? 290 : 312}" font-size="${s[1].length > 3 ? 112 : 180}">${s[1]}</text>
-    <text x="500" y="${d.length > 3 ? 274 : 278}" font-size="${d.length > 3 ? 62 : 78}">${m.unentschieden ? '=' : '+' + d}</text></g>
+    <text x="838" y="${s[1].length > 3 ? 290 : 312}" ${post && !m.unentschieden ? 'fill="#fff"' : ''} font-size="${s[1].length > 3 ? 112 : 180}">${s[1]}</text>
+    <text x="500" y="${finale ? 246 : d.length > 3 ? 274 : 278}" font-size="${d.length > 3 ? 62 : 78}">${m.unentschieden ? '=' : '+' + d}</text></g>
     <title>${was} Unterschied: ${d}</title>`;
 }
 
 /* ---- Matchups */
 function duell(m) {
   const komma = punkte() && (m.a.score % 1 || m.b.score % 1) ? 1 : 0;
-  const zeile = (t, sieg) => `<div class="zeile ${sieg ? 'sieg' : 'verl'}"><span class="name">${esc(team(t.id))}</span>
+  const zeile = (t, sieg) => `<div class="zeile ${sieg ? 'sieg' : 'verl'}"><span class="name">${link(t.id)}</span>
     <span class="klein num"><span class="${m.mehrSpiele === t.id ? 'mehr' : ''}">${spiele(t.spiele)}</span><span>Ø ${zahl(t.schnitt, 1)}</span></span><span class="score eng num">${zahl(t.score, komma)}</span></div>`;
   const top = t => `<div>${t.top.map(p => `<p><span>${esc(p.name)}</span><b class="num">${zahl(p.punkte)}</b></p>`).join('')}</div>`;
   const wert = (k, x) => k.quote ? zahl(x * 100, 1) + ' %' : zahl(x);
-  const kat = m.kategorien ? `<table class="kat num"><tr><th>${esc(team(m.a.id))}</th><th></th><th>${esc(team(m.b.id))}</th></tr>${m.kategorien.map(k => {
+  const kat = m.kategorien ? `<table class="kat num"><tr><th>${link(m.a.id)}</th><th></th><th>${link(m.b.id)}</th></tr>${m.kategorien.map(k => {
     const a = k.a !== k.b && (k.a > k.b) !== k.weniger, b = k.a !== k.b && !a;
     return `<tr><td class="${a ? 'g' : ''}">${wert(k, k.a)}</td><td>${esc(k.name)}</td><td class="${b ? 'g' : ''}">${wert(k, k.b)}</td></tr>`; }).join('')}</table>` : '';
   return `<article class="duell">${zeile(m.a, true)}${zeile(m.b, m.unentschieden)}
     ${m.unentschieden ? '<p class="notiz">Unentschieden</p>' : ''}
-    ${m.kippt ? `<p class="notiz"><span class="marke">Bei gleicher Spielzahl: Sieg für ${esc(team(m.b.id))}</span></p>` : ''}
+    ${m.art === 'titel' ? `<p class="notiz"><span class="marke" style="background:var(--zone)">${m.name === 'Finale' ? 'Meister: ' : 'Weiter ins ' + DANACH[m.name] + ': '}${link(m.a.id)}</span></p>` : ''}
+    ${m.kippt ? `<p class="notiz"><span class="marke">Bei gleicher Spielzahl: Sieg für ${link(m.b.id)}</span></p>` : ''}
     <details><summary>${kat ? 'Kategorien und beste Spieler' : 'Beste Spieler'}</summary>${kat}<div class="topliste">${top(m.a)}${top(m.b)}</div></details></article>`;
+}
+
+function gruppiert(liste, karte, frei) {
+  if (!liste.some(m => m.name)) return liste.map(karte).join('');
+  return [...new Set(liste.map(m => m.name))].map(name => {
+    const teil = liste.filter(m => m.name === name);
+    return `<div class="grp ${teil.length > 1 ? 'viele' : ''}"><h3 class="gruppe eng">${esc(name)}</h3>${teil[0].art === 'titel' && frei?.length ? `<p class="leise">Freilos: ${und(frei.map(link))}</p>` : ''}
+      <div class="paare">${teil.map(karte).join('')}</div></div>`; }).join('');
 }
 
 /* ---- Spiele-Check */
@@ -476,7 +632,7 @@ function check(w) {
   const mit = w.matchups.filter(m => m.mehrSpiele && !m.unentschieden), gew = mit.filter(m => m.mehrSpiele === m.a.id), kippt = w.matchups.filter(m => m.kippt);
   $('diesmal').innerHTML = `<h3>In Woche ${w.nr} hat ${gew.length} von ${mit.length} Mal das Team mit mehr Spielen gewonnen</h3>` + (kippt.length
     ? `<p class="vor">Pro Spiel gerechnet wären diese Matchups andersherum ausgegangen:</p><ul>${kippt.map(m =>
-      `<li><b>${esc(team(m.b.id))}</b> (Ø\u00a0${zahl(m.b.schnitt, 1)}) statt ${esc(team(m.a.id))} (Ø\u00a0${zahl(m.a.schnitt, 1)})</li>`).join('')}</ul>`
+      `<li><b>${link(m.b.id)}</b> (Ø\u00a0${zahl(m.b.schnitt, 1)}) statt ${link(m.a.id)} (Ø\u00a0${zahl(m.a.schnitt, 1)})</li>`).join('')}</ul>`
     : '<p class="vor">Auch pro Spiel gerechnet hätten überall dieselben Teams gewonnen.</p>');
 }
 
@@ -484,6 +640,13 @@ function check(w) {
 const note = n => `<span class="note n${n}" role="img" aria-label="Note ${n}">${n}</span>`;
 const dabei = p => p.moeglich ? `${p.spiele} von ${p.moeglich}` : '0';
 const namen = s => s.bekommt.map(p => esc(p.name)).join(', ');
+const tradeKarte = (t, w) => `<article class="trade"><div class="kopfz"><b>${tag(t.datum, {day: 'numeric', month: 'long', year: 'numeric'})}</b>
+    ${t.woche === w.nr ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
+    ${t.vorlaeufig ? '<span class="leise">Noten noch vorläufig</span>' : ''}</div>
+    <div class="seiten">${t.seiten.map(s => `<div class="seite"><div class="oben">${note(s.note)}<h3>${link(s.id)}</h3></div>
+      <table class="num"><thead><tr><th>bekommt</th><th>Schnitt vorher</th><th>Schnitt seitdem</th><th>Spiele</th></tr></thead><tbody>${s.bekommt.map(p =>
+        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}${p.prognose ? '*' : ''}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${dabei(p)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+    <p class="urteil">${esc(t.text)}</p>${t.seiten.some(s => s.bekommt.some(p => p.prognose)) ? '<p class="leise" style="font-size:16px;margin-top:6px">* Vorsaison oder ESPN-Prognose eingerechnet, weil es vor dem Trade kaum Spiele gab.</p>' : ''}</article>`;
 function trades(w) {
   const T = w.trades;
   $('beste').innerHTML = ''; $('erklaer').hidden = !T.length;
@@ -496,23 +659,116 @@ function trades(w) {
   const alle = (reif.length ? reif : T).flatMap(t => t.seiten.map(s => ({...s, t})));
   const gut = alle.reduce((x, y) => y.anteil > x.anteil ? y : x), schlecht = alle.reduce((x, y) => y.anteil < x.anteil ? y : x);
   const gross = T.find(t => t.blockbuster);
-  const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}${s.t.seiten.length === 2 ? ' für ' + namen(s.t.seiten.find(x => x.id !== s.id)) : ''}</p></div>`;
+  const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${link(s.id)}</p></div><p class="klein">bekam ${namen(s)}${s.t.seiten.length === 2 ? ' für ' + namen(s.t.seiten.find(x => x.id !== s.id)) : ''}</p></div>`;
   const stars = s => [...s.bekommt].sort((x, y) => (y.seit ?? -1) - (x.seit ?? -1)).map(p => `<li><span>${esc(p.name)}</span><span class="num">${dabei(p)}</span><span class="num">${p.seit === null ? '' : zahl(p.seit, 1)}</span></li>`).join('');
-  $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}, Stand nach Woche ${w.nr}</span></div>
-    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul><li class="leg"><span>bekommt</span><span>Spiele</span><span>Schnitt</span></li>${stars(s)}</ul></div>`).join('')}</div></div>`
+  $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}, Stand ${nach(w.nr)}</span></div>
+    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${link(s.id)}</p></div><ul><li class="leg"><span>bekommt</span><span>Spiele</span><span>Schnitt</span></li>${stars(s)}</ul></div>`).join('')}</div></div>`
     + (T.length > 1 || gut.anteil > .54 ? deal('Bester Deal', gut) + deal('Schlechtester Deal', schlecht) : '');
   const neu = t => t.woche === w.nr;
   const folge = [...T].sort((x, y) => neu(y) - neu(x));
   const zeigen = alleTrades ? folge : folge.slice(0, Math.max(3, T.filter(neu).length));
-  $('trades').innerHTML = zeigen.map(t => `<article class="trade"><div class="kopfz"><b>${tag(t.datum, {day: 'numeric', month: 'long', year: 'numeric'})}</b>
-    ${neu(t) ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
-    ${t.vorlaeufig ? '<span class="leise">Noten noch vorläufig</span>' : ''}</div>
-    <div class="seiten">${t.seiten.map(s => `<div class="seite"><div class="oben">${note(s.note)}<h3>${esc(team(s.id))}</h3></div>
-      <table class="num"><thead><tr><th>bekommt</th><th>Schnitt vorher</th><th>Schnitt seitdem</th><th>Spiele</th></tr></thead><tbody>${s.bekommt.map(p =>
-        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}${p.prognose ? '*' : ''}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${dabei(p)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
-    <p class="urteil">${esc(t.text)}</p>${t.seiten.some(s => s.bekommt.some(p => p.prognose)) ? '<p class="leise" style="font-size:16px;margin-top:6px">* Vorsaison oder ESPN-Prognose eingerechnet, weil es vor dem Trade kaum Spiele gab.</p>' : ''}</article>`).join('');
+  $('trades').innerHTML = zeigen.map(t => tradeKarte(t, w)).join('');
   $('mehrTrades').hidden = zeigen.length === T.length;
   $('mehrTrades').textContent = `Alle ${T.length} Trades anzeigen`;
+}
+
+/* ---- Postseason: Wer ist noch dabei? */
+function lage(w, id) {
+  const t = w.post?.teams.find(t => t.id === id);
+  if (!t) return [];
+  if (t.status === 'meister') return ['meister', 'Meister'];
+  if (t.status === 'titel') return ['titel', `im ${DANACH[w.post.runde] ?? w.post.runde}`];
+  if (t.status === 'trost') return ['trost', 'Consolation Ladder'];
+  const i = t.weg.findIndex(x => x?.art === 'titel' && !x.sieg);
+  return ['raus', w.post.runden[i].name === 'Finale' ? 'Finale verloren' : `raus im ${w.post.runden[i].name}`];
+}
+function wege(w) {
+  const P = w.post;
+  $('postteil').hidden = !P;
+  if (!P) return;
+  const ende = P.runde === 'Finale', namen = P.runden.map(r => r.name);
+  if (!ende) for (let n = P.runde; DANACH[n];) namen.push(n = DANACH[n]);
+  $('postKopf').textContent = ende ? 'So lief die Postseason' : 'Der Weg zum Titel';
+  $('postVor').textContent = ende ? 'Gold steht für einen Sieg auf dem Weg zum Titel. Ganz rechts der Endplatz.' : `Stand ${nach(w.nr)}. Gold heißt: weiter. Wer verliert, spielt um die Plätze.`;
+  const zelle = x => {
+    if (!x) return '<td class="r"></td>';
+    if (x.art === 'frei') return '<td class="r frei"><b>Freilos</b></td>';
+    const k = x.art !== 'titel' ? 'klein' : x.sieg ? 'sieg' : 'aus';
+    return `<td class="r ${k}"><b><span role="img" aria-label="${x.sieg ? 'Sieg' : 'verloren'}">${x.sieg ? HAKEN : KREUZ}</span>${zahl(x.punkte, 0, 0)}</b><span><i>gegen </i>${zahl(x.gegen, 0, 0)}</span></td>`;
+  };
+  const spalten = namen.map(n => `<th class="rund">${esc(n).replace('finale', '&shy;finale')}</th>`).join('') + (ende ? '<th class="end">Platz</th>' : '');
+  const zeilen = l => l.map(t => `<tr><td>${t.setz}</td><td class="team">${link(t.id)}</td>${namen.map((_, i) => zelle(t.weg[i])).join('')}${ende ? `<td class="end"><b>${t.platz ?? ''}</b></td>` : ''}</tr>`).join('');
+  const oben = P.teams.filter(t => t.status !== 'trost'), unten = P.teams.filter(t => t.status === 'trost');
+  $('wege').innerHTML = `<thead class="kopf"><tr><th></th><th>Team</th>${spalten}</tr></thead><tbody>${zeilen(oben)}</tbody>${unten.length ? `<tbody><tr class="zw"><th colspan="${namen.length + 2 + ende}">Consolation Ladder</th></tr>${zeilen(unten)}</tbody>` : ''}`;
+}
+
+/* ---- Tipps im Rückblick */
+function rueckblick(w) {
+  const T = w.tipps, B = w.vorschau?.bilanz;
+  $('rueck').hidden = !T;
+  if (!T) return;
+  const n = T.duelle.filter(d => d.richtig).length, letzte = T.duelle[0], s = T.saison;
+  $('rueckVor').textContent = `${n === T.duelle.length ? 'Alle' : n || 'Keiner der'} ${n === T.duelle.length ? '' : n ? 'von ' : ''}${T.duelle.length} Tipps für ${runde(w.nr) ? 'das ' + runde(w.nr) : 'Woche ' + w.nr} ${n === 1 ? 'war' : 'waren'} richtig. Der Balken zeigt, welche Chance der spätere Sieger vorher hatte.`;
+  $('tipps').innerHTML = T.duelle.map(d => `<li><span class="${d.richtig ? 'ok' : 'nein'}" role="img" aria-label="${d.richtig ? 'richtig getippt' : 'falsch getippt'}">${d.richtig ? HAKEN : KREUZ}</span>
+    <span><b>${link(d.sieger)}</b> gegen ${link(d.verlierer)}</span><span class="bahn ${d.richtig ? 'ok' : 'nein'}"><i style="width:${d.chance * 100}%"></i><u></u></span><span class="eng">${Math.round(d.chance * 100)} %</span></li>`).join('');
+  $('tippFazit').innerHTML = (letzte.chance < .5 ? `<span class="marke">Überraschung der Woche: ${link(letzte.sieger)} mit nur ${Math.round(letzte.chance * 100)} % Siegchance</span>` : '')
+    + (s.chance < .5 && s.woche !== w.nr ? `<p>Größte Überraschung der Saison bleibt ${link(s.sieger)} gegen ${link(s.verlierer)} in Woche ${s.woche}, mit ${Math.round(s.chance * 100)} %.</p>` : s.chance < .5 ? '<p>Das ist die größte Überraschung der Saison bisher.</p>' : '')
+    + (B?.gesamt ? `<p>Seit Woche 2 waren ${B.richtig} von ${B.gesamt} Tipps richtig.</p>` : '');
+}
+
+/* ---- Teams */
+const bilanz = t => `${zahl(t.ist)} ${t.ist === 1 ? 'Sieg' : 'Siege'}, ${zahl(t.niederlagen)} ${t.niederlagen === 1 ? 'Niederlage' : 'Niederlagen'}`;
+function teams(w) {
+  const da = !!w.verlauf;
+  document.querySelector('#reiter [data-b=teams]').hidden = !da;
+  if (!da) return;
+  $('teamwahlVor').textContent = `Tippe auf ein Team für Ergebnisse, Kader und Trades. Die Linie zeigt den Weg durchs Power-Ranking, oben ist Platz 1.`;
+  const n = w.tabelle.length, rang = id => w.power.liste.find(z => z.id === id).platz;
+  const mini = v => { const x = i => 6 + (v.length < 2 ? 1 : i / (v.length - 1)) * 206, y = r => 6 + (r - 1) / (n - 1) * 32;
+    return `<svg viewBox="0 0 220 44" aria-hidden="true"><path d="M6 6H214M6 38H214" stroke="var(--linie)"/><path d="M${v.map((z, i) => `${x(i).toFixed(1)} ${y(z.rang).toFixed(1)}`).join('L')}" fill="none" stroke="var(--plus)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(v.length - 1)}" cy="${y(v.at(-1).rang)}" r="5" fill="var(--plus)"/></svg>`; };
+  $('teamliste').innerHTML = w.tabelle.map(t => `<li><a href="${adresse(w.nr, 'team-' + t.id)}"><span class="rang eng">${t.platz}</span><span><h3>${esc(team(t.id))}</h3><p>${bilanz(t)}, Power-Ranking Platz ${rang(t.id)}</p></span>${mini(w.verlauf[t.id])}
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 2 7 7-7 7"/></svg></a></li>`).join('');
+}
+function teamSeite(w, id) {
+  const t = w.tabelle.find(z => z.id === id), z = w.power.liste.find(z => z.id === id), v = w.verlauf[id], n = w.tabelle.length;
+  const P = w.playoffs_chancen?.liste.find(x => x.id === id), post = w.post?.teams.find(x => x.id === id), [, text] = lage(w, id);
+  $('zurueckTeams').href = adresse(w.nr, 'teams');
+  $('teamName').textContent = team(id);
+  $('teamUrteil').textContent = `Stand ${nach(w.nr)}. ${post ? (post.status === 'meister' ? 'Meister! ' : text[0].toUpperCase() + text.slice(1) + '. ') : ''}${z.urteil}`;
+  const eck = [[`${zahl(t.ist)}:${zahl(t.niederlagen)}`, post ? 'reguläre Saison' : 'Siege und Niederlagen'], post ? ['Nr. ' + post.setz, 'der Setzliste'] : [t.platz + '.', 'in der Tabelle'], [z.platz + '.', 'im Power-Ranking']];
+  if (post) { if (post.platz) eck.push([post.platz + '.', 'im Endstand']); } else if (P) eck.push([prozent(P.playoffs, w.playoffs_chancen.restwochen === 0), 'Playoff-Chance']);
+  $('teamEck').innerHTML = eck.map(([a, b]) => `<div><dt>${esc(b)}</dt><dd>${esc(a)}</dd></div>`).join('');
+
+  // Kurve: Rang pro Woche, ein Punkt ist gewählt und wird im Satz darüber erklärt
+  const breit = innerWidth > 720, B = breit ? 1040 : 380, H = breit ? 300 : 230, L = 30, x = i => L + 14 + (v.length < 2 ? .5 : i / (v.length - 1)) * (B - L - 34), y = r => 18 + (r - 1) / (n - 1) * (H - 58);
+  const K = $('kurve'); K.setAttribute('viewBox', `0 0 ${B} ${H}`);
+  K.setAttribute('aria-label', 'Platz im Power-Ranking: ' + v.map(z => `Woche ${z.nr} Platz ${z.rang}`).join(', '));
+  const jede = Math.ceil(v.length / (breit ? 22 : 9)), raster = [1, Math.ceil(n / 2), n];
+  K.innerHTML = raster.map(r => `<path d="M${L} ${y(r)}H${B - 4}" stroke="var(--linie)"/><text x="${L - 8}" y="${y(r) + 5}" text-anchor="end" font-size="15" fill="var(--leise)">${r}</text>`).join('')
+    + v.map((z, i) => i % jede === (v.length - 1) % jede ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="15" fill="var(--leise)">${z.nr}</text>` : '').join('')
+    + `<path id="faden" stroke="var(--leise)" stroke-dasharray="3 4"/><path d="M${v.map((z, i) => `${x(i).toFixed(1)} ${y(z.rang).toFixed(1)}`).join('L')}" fill="none" stroke="var(--plus)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`
+    + v.map((z, i) => `<circle cx="${x(i)}" cy="${y(z.rang)}" r="5" fill="var(--plus)" stroke="var(--bg)" stroke-width="2"/>`).join('') + '<circle id="punkt" r="9" fill="var(--ball)" stroke="var(--ink)" stroke-width="3"/>';
+  const zeige = i => {
+    const z = v[i];
+    $('faden').setAttribute('d', `M${x(i)} 8V${H - 28}`); $('punkt').setAttribute('cx', x(i)); $('punkt').setAttribute('cy', y(z.rang));
+    $('kurveText').innerHTML = `<b>${esc(woche(z.nr))}: Platz ${z.rang}</b> mit Power-Wert ${Math.round(z.power)}, in der Tabelle Platz ${z.tabelle}`;
+  };
+  const waehle = e => { const b = K.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * B; zeige(v.reduce((best, _, i) => Math.abs(x(i) - px) < Math.abs(x(best) - px) ? i : best, 0)); };
+  K.onpointermove = K.onpointerdown = waehle; K.onpointerleave = () => zeige(v.length - 1);
+  zeige(v.length - 1);
+
+  $('ergebnisse').innerHTML = [...v].reverse().map(z => {
+    if (z.gegner === null) return `<li class="u"><span class="e"></span><span>${esc(woche(z.nr))}<small>Freilos</small></span><span></span></li>`;
+    const mehr = z.spiele - z.gegenSpiele, wo = z.name ? (z.name === runde(z.nr) ? z.name : `${z.name}, Woche ${z.nr}`) : 'Woche ' + z.nr;
+    return `<li class="${z.ergebnis > 0 ? 's' : z.ergebnis < 0 ? 'n' : 'u'}"><span class="e" role="img" aria-label="${z.ergebnis > 0 ? 'Sieg' : z.ergebnis < 0 ? 'Niederlage' : 'Unentschieden'}">${(z.ergebnis > 0 ? HAKEN : z.ergebnis < 0 ? KREUZ : '').replace(/width="20" height="20"/, 'width="11" height="11"')}</span>
+      <span>gegen ${link(z.gegner)}<small>${esc(wo)}, ${mehr ? spiele(Math.abs(mehr)) + (mehr > 0 ? ' mehr' : ' weniger') : 'gleich viele Spiele'}</small></span><span class="eng">${zahl(z.punkte, 0, 0)}<i>:${zahl(z.gegen, 0, 0)}</i></span></li>`; }).join('');
+  $('kaderVor').textContent = `Stand ${kurz(w.bis)}, ${punkte() ? 'Fantasy-Punkte' : 'Wertpunkte'} pro Spiel`;
+  $('kaderliste').innerHTML = w.kader[id].map(p => {
+    const aus = !p.aus ? '' : p.aus.spiele ? `fehlte zuletzt ${p.aus.spiele} Spiele` : p.aus.bis ? `verletzt, etwa bis ${kurz(p.aus.bis)}` : 'verletzt';
+    const klein = [spiele(p.spiele), p.trade ? 'per Trade seit ' + kurz(p.trade) : ''].filter(Boolean).join(', ');
+    return `<li><span><b>${esc(p.name)}</b><small>${klein}${aus ? `, <span class="aus">${aus}</span>` : ''}</small></span><span class="eng">${p.schnitt === null ? '' : zahl(p.schnitt, 1)}</span></li>`; }).join('');
+  const T = w.trades.filter(t => t.seiten.some(s => s.id === id));
+  $('teamtradeliste').innerHTML = T.length ? T.map(t => tradeKarte(t, w)).join('') : '<p class="vor">Noch kein Trade in dieser Saison.</p>';
 }
 
 /* ---- Power-Ranking */
@@ -520,16 +776,17 @@ function powerRanking(w) {
   const P = w.power?.liste;
   $('powerteil').hidden = !P;
   if (!P) return;
-  $('powerVor').textContent = `Wer ist gerade wirklich stark, egal was die Tabelle sagt? 100 ist der Schnitt der Liga, 110 heißt 10 % stärker. Stand nach Woche ${w.nr}, mit allen Trades und Ausfällen bis zum ${kurz(w.power.stand)}.`;
-  const platz = id => w.tabelle.find(t => t.id === id)?.platz;
+  $('powerVor').textContent = `Wer ist gerade wirklich stark${w.playoffs ? '' : ', egal was die Tabelle sagt'}? 100 ist der Schnitt der Liga, 110 heißt 10 % stärker. Stand ${nach(w.nr)}, mit allen Trades und Ausfällen bis zum ${kurz(w.power.stand)}.`;
+  const platz = id => w.post ? w.post.teams.find(t => t.id === id).setz : w.tabelle.find(t => t.id === id)?.platz;
+  const status = id => { const [art, text] = lage(w, id); return art ? `<span class="status ${art}">${esc(text)}</span>` : ''; };
   const auf = P.map(z => ({z, d: platz(z.id) - z.platz})).sort((x, y) => Math.abs(y.d) - Math.abs(x.d))[0];
   $('ueberraschung').hidden = !(auf && Math.abs(auf.d) >= 3);
-  if (auf) $('ueberraschung').innerHTML = `<span class="marke">Größter Unterschied zur Tabelle: ${esc(team(auf.z.id))}, dort Platz ${platz(auf.z.id)}, hier Platz ${auf.z.platz}</span>`;
+  if (auf) $('ueberraschung').innerHTML = `<span class="marke">Größter Unterschied zur ${w.post ? 'Setzliste' : 'Tabelle'}: ${link(auf.z.id)}, dort Platz ${platz(auf.z.id)}, hier Platz ${auf.z.platz}</span>`;
   const max = Math.max(5, ...P.map(z => Math.abs(z.power - 100)));
   $('power').innerHTML = P.map(z => {
     const d = z.vorher ? z.vorher - z.platz : 0, b = Math.abs(z.power - 100) / max * 100;
     const zug = !z.vorher ? '<span class="zug"></span>' : `<span class="zug ${d > 0 ? 'auf' : d < 0 ? 'ab' : 'gleich'}" role="img" aria-label="${d ? Math.abs(d) + (Math.abs(d) === 1 ? ' Platz ' : ' Plätze ') + (d > 0 ? 'hoch' : 'runter') : 'unverändert'}">${d ? Math.abs(d) : ''}</span>`;
-    return `<li><span class="rang eng num">${z.platz}</span>${zug}<div class="haupt"><h3>${esc(team(z.id))}</h3><p class="urteil">${esc(z.urteil)}</p>
+    return `<li><span class="rang eng num">${z.platz}</span>${zug}<div class="haupt"><h3>${link(z.id)}${status(z.id)}</h3><p class="urteil">${esc(z.urteil)}</p>
       <p class="daten num"><span>Kader Platz ${z.kaderPlatz}</span><span>Ergebnisse Platz ${z.formPlatz}</span>${z.stuetze ? `<span>Bester Spieler: ${esc(z.stuetze.name)}, Ø ${zahl(z.stuetze.schnitt, 1)}</span>` : ''}</p></div>
       <div class="glueck num"><span class="l">${z.power < 99.5 ? `<i style="width:${b}%"></i>` : ''}</span><span class="r">${z.power > 100.5 ? `<i style="width:${b}%"></i>` : ''}</span><b>${Math.round(z.power)}</b></div></li>`;
   }).join('');
@@ -538,17 +795,17 @@ function powerRanking(w) {
 /* ---- Tabelle */
 function glueckErklaeren(w) {
   const andere = w.tabelle.length - 1;
-  $('glueckVor').textContent = `${w.playoffs ? 'Endstand der regulären Saison' : 'Stand nach Woche ' + w.nr}. Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
+  $('glueckVor').textContent = `${w.playoffs ? 'Endstand der regulären Saison' : 'Stand ' + nach(w.nr)}. Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
   const verlierer = w.matchups.filter(m => !m.unentschieden).map(m => m.b).sort((x, y) => w.alle[y.id].siege - w.alle[x.id].siege)[0];
   if (!verlierer || w.playoffs) { $('glueckBeispiel').textContent = ''; return; }
   const r = w.alle[verlierer.id], n = r.siege + r.niederlagen + r.unentschieden, v = r.siege + r.unentschieden / 2;
-  $('glueckBeispiel').innerHTML = `<b>Beispiel aus Woche ${w.nr}:</b> ${esc(team(verlierer.id))} hätte ${zahl(v)} der ${n} anderen Teams geschlagen, das sind ${zahl(v / n, 2, 2)} verdiente Siege. Das eigene Matchup ging trotzdem verloren, also 0 echte Siege. Für diese Woche heißt das: ${zahl(v / n, 2, 2)} Siege Pech.`;
+  $('glueckBeispiel').innerHTML = `<b>Beispiel aus Woche ${w.nr}:</b> ${link(verlierer.id)} hätte ${zahl(v)} der ${n} anderen Teams geschlagen, das sind ${zahl(v / n, 2, 2)} verdiente Siege. Das eigene Matchup ging trotzdem verloren, also 0 echte Siege. Für diese Woche heißt das: ${zahl(v / n, 2, 2)} Siege Pech.`;
 }
 function tabelle(w) {
   const max = Math.max(1, ...w.tabelle.map(z => Math.abs(z.glueck)));
   $('tab').tBodies[0].innerHTML = w.tabelle.map(z => {
     const b = Math.abs(z.glueck) / max * 100;
-    return `<tr><td>${z.platz}</td><td class="team">${esc(team(z.id))}</td><td class="bil">${zahl(z.ist)}</td><td class="bil">${zahl(z.soll, 1)}</td>
+    return `<tr><td>${z.platz}</td><td class="team">${link(z.id)}</td><td class="bil">${zahl(z.ist)}</td><td class="bil">${zahl(z.soll, 1)}</td>
       <td class="gl"><div class="glueck"><span class="l">${z.glueck < -.05 ? `<i style="width:${b}%"></i>` : ''}</span><span class="r">${z.glueck > .05 ? `<i style="width:${b}%"></i>` : ''}</span><b>${z.glueck > .05 ? '+' : ''}${zahl(z.glueck, 1)}</b></div></td></tr>`;
   }).join('');
 }
@@ -561,10 +818,10 @@ function playoffs(w) {
   if (!P) return;
   const fest = P.restwochen === 0;
   $('poVor').textContent = fest ? `Die reguläre Saison ist vorbei, die besten ${P.plaetze} spielen um den Titel.`
-    : `Die restlichen ${P.restwochen === 1 ? 'Matchups der letzten Woche' : P.restwochen + ' Wochen'} der regulären Saison wurden 5.000-mal durchgespielt, mit dem echten Spielplan und den Teams, wie sie nach Woche ${w.nr} dastehen. ${P.plaetze} Teams kommen in die Playoffs, die Divisionssieger sind sicher dabei.`;
+    : `Die restlichen ${P.restwochen === 1 ? 'Matchups der letzten Woche' : P.restwochen + ' Wochen'} der regulären Saison wurden 5.000-mal durchgespielt, mit dem echten Spielplan und den Teams, wie sie ${nach(w.nr)} dastehen. ${P.plaetze} Teams kommen in die Playoffs, die Divisionssieger sind sicher dabei.`;
   $('po').innerHTML = `<div class="leg"><span>Team</span><span class="bahnkopf"></span><span>Playoffs</span><span></span><span>Titel</span></div>` + P.liste.map(z => {
     const d = z.vorher == null ? 0 : Math.round((z.playoffs - z.vorher) * 100);
-    return `<div><span class="name">${esc(team(z.id))}</span><span class="bahn"><i style="width:${z.playoffs * 100}%"></i></span><span class="eng">${esc(prozent(z.playoffs, fest))}</span>
+    return `<div><span class="name">${link(z.id)}</span><span class="bahn"><i style="width:${z.playoffs * 100}%"></i></span><span class="eng">${esc(prozent(z.playoffs, fest))}</span>
       ${d ? `<span class="zug ${d > 0 ? 'auf' : 'ab'}" role="img" aria-label="${Math.abs(d)} Prozentpunkte ${d > 0 ? 'mehr' : 'weniger'} als in der Vorwoche">${Math.abs(d)}</span>` : '<span></span>'}<span class="titel">${esc(prozent(z.titel))}</span></div>`;
   }).join('');
 }
@@ -572,14 +829,14 @@ function vorschau(w) {
   const V = w.vorschau;
   $('vorschau').hidden = !V || !V.duelle.length;
   if (!V) return;
-  $('vorKopf').textContent = `Vorschau auf Woche ${V.nr}`;
+  $('vorKopf').textContent = `Vorschau auf ${V.runde ? 'das ' + V.runde : 'Woche ' + V.nr}`;
   $('vorVor').textContent = `${kurz(V.von)} bis ${kurz(V.bis)}${doppelt(V) ? ', eine Doppelwoche' : ''}. Wer gewinnt? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.`;
-  $('quote').hidden = !V.bilanz.gesamt;
+  $('quote').hidden = !V.bilanz.gesamt || !!w.tipps;
   $('quote').innerHTML = `<span class="marke">Bisher richtig getippt: ${V.bilanz.richtig} von ${V.bilanz.gesamt} Matchups</span>`;
-  const seite = (t, c) => `<div><h3>${esc(team(t.id))}</h3><p class="eng num">${Math.round(c * 100)} %</p></div>`;
+  const seite = (t, c) => `<div><h3>${link(t.id)}</h3><p class="eng num">${Math.round(c * 100)} %</p></div>`;
   const info = t => `<p class="klein num">etwa ${spiele(t.spiele)}${punkte() ? `<br>rund ${zahl(Math.round(t.punkte / 10) * 10)} Punkte` : ''}</p>`;
-  $('duelle2').innerHTML = V.duelle.map(d => `<article class="tipp"><div class="seiten">${seite(d.a, d.chance)}${seite(d.b, 1 - Math.round(d.chance * 100) / 100)}</div>
-    <div class="waage"><i style="width:${d.chance * 100}%"></i><u></u></div><div class="seiten">${info(d.a)}${info(d.b)}</div></article>`).join('');
+  $('duelle2').innerHTML = gruppiert(V.duelle, d => `<article class="tipp"><div class="seiten">${seite(d.a, d.chance)}${seite(d.b, 1 - Math.round(d.chance * 100) / 100)}</div>
+    <div class="waage"><i style="width:${d.chance * 100}%"></i><u></u></div><div class="seiten">${info(d.a)}${info(d.b)}</div></article>`, V.frei);
 }
 
 /* ---- Zusätze im Bereich Woche */
@@ -589,14 +846,14 @@ function aufstellung(w) {
   if (!A) return;
   const T = A.teams.map(t => ({...t, weg: Math.max(0, t.best - t.echt)})).sort((x, y) => x.weg - y.weg), max = Math.max(1, ...T.map(t => t.weg));
   $('aufst').innerHTML = '<div class="leg"><span>Team</span><span class="bahnkopf"></span><span>verschenkt</span><span>Saison</span></div>' + T.map(t =>
-    `<div><span class="name">${esc(team(t.id))}</span><span class="bahn"><i class="${t.weg < .05 ? 'null' : ''}" style="width:${t.weg / max * 100}%"></i></span><b>${zahl(t.weg)}</b><em>${zahl(t.quoteGesamt * 100, 0, 0)} %</em></div>`).join('');
-  $('gekippt').innerHTML = A.gekippt.map(g => `<span class="marke">Mit der besten Aufstellung hätte ${esc(team(g.id))} gegen ${esc(team(g.gegen))} gewonnen (${zahl(g.best, 0, 0)} zu ${zahl(g.gegner, 0, 0)})</span>`).join('');
+    `<div><span class="name">${link(t.id)}</span><span class="bahn"><i class="${t.weg < .05 ? 'null' : ''}" style="width:${t.weg / max * 100}%"></i></span><b>${zahl(t.weg)}</b><em>${zahl(t.quoteGesamt * 100, 0, 0)} %</em></div>`).join('');
+  $('gekippt').innerHTML = A.gekippt.map(g => `<span class="marke">Mit der besten Aufstellung hätte ${link(g.id)} gegen ${link(g.gegen)} gewonnen (${zahl(g.best, 0, 0)} zu ${zahl(g.gegner, 0, 0)})</span>`).join('');
 }
 function fuenf(w) {
   const F = w.traumteam;
   $('traumteil').hidden = !F;
   if (!F) return;
-  const zeile = wert => x => `<li><span class="pos">${esc(x.pos)}</span><div><h3>${esc(x.name)}</h3><p>${esc(team(x.team))}, ${spiele(x.spiele)}</p></div><span class="eng num">${wert(x)}</span></li>`;
+  const zeile = wert => x => `<li><span class="pos">${esc(x.pos)}</span><div><h3>${esc(x.name)}</h3><p>${link(x.team)}, ${spiele(x.spiele)}</p></div><span class="eng num">${wert(x)}</span></li>`;
   $('traum').innerHTML = F.traum.map(zeile(x => zahl(x.punkte, 0))).join('');
   $('gurken').innerHTML = F.gurken.map(zeile(x => 'Ø ' + zahl(x.schnitt, 1))).join('');
 }
@@ -609,7 +866,7 @@ function karussell(w) {
   const t = K.teams[0];
   $('karVor').textContent = `${K.spieler.length ? 'Diese Spieler wurden schon mindestens zweimal getauscht, mit ihrem Schnitt bei jeder Station.' : 'Noch wurde kein Spieler zweimal getauscht.'} Am aktivsten auf dem Markt: ${team(t.id)}, an ${t.trades} von ${K.gesamt} Trades beteiligt.`;
   $('fahrten').innerHTML = K.spieler.map(x => `<article class="fahrt"><div class="oben"><h3>${esc(x.name)}</h3><span class="leise">${x.trades} Trades${x.nochDa ? '' : ', inzwischen entlassen'}</span></div>
-    <ol>${x.stationen.map(s => `<li><b>${esc(team(s.team))}</b><span>${s.seit ? 'ab ' + kurz(s.seit) : 'ab Saisonstart'}</span><span class="num">${s.schnitt === null ? 'kein Spiel' : `Ø ${zahl(s.schnitt, 1)} in ${s.spiele} ${s.spiele === 1 ? 'Spiel' : 'Spielen'}`}</span></li>`).join('')}</ol></article>`).join('');
+    <ol>${x.stationen.map(s => `<li><b>${link(s.team)}</b><span>${s.seit ? 'ab ' + kurz(s.seit) : 'ab Saisonstart'}</span><span class="num">${s.schnitt === null ? 'kein Spiel' : `Ø ${zahl(s.schnitt, 1)} in ${s.spiele} ${s.spiele === 1 ? 'Spiel' : 'Spielen'}`}</span></li>`).join('')}</ol></article>`).join('');
 }
 
 /* ---- Zusätze im Bereich Saison */
@@ -619,7 +876,7 @@ function saison(w) {
   if (w.tausch) $('tausch').innerHTML = w.tausch.map(t => {
     const von = Math.min(t.schlecht, t.echt), bis = Math.max(t.best, t.echt);
     const satz = von === bis ? `immer ${zahl(von)} Siege, egal mit welchem Plan` : `${zahl(von)} bis ${zahl(bis)} Siege, ${t.best > t.echt ? 'am besten mit dem Plan von ' + team(t.bestPlan) : 'besser geht es mit keinem anderen Plan'}`;
-    return `<div><span class="name">${esc(team(t.id))}</span><span class="spur" role="img" aria-label="echt ${zahl(t.echt)}, möglich ${zahl(von)} bis ${zahl(bis)}"><i style="left:${von / n * 100}%;width:${(bis - von) / n * 100}%"></i><u style="left:${t.echt / n * 100}%"></u></span><p>${esc(satz)}</p></div>`;
+    return `<div><span class="name">${link(t.id)}</span><span class="spur" role="img" aria-label="echt ${zahl(t.echt)}, möglich ${zahl(von)} bis ${zahl(bis)}"><i style="left:${von / n * 100}%;width:${(bis - von) / n * 100}%"></i><u style="left:${t.echt / n * 100}%"></u></span><p>${esc(satz)}</p></div>`;
   }).join('');
   const C = w.conferences;
   $('conferences').hidden = !C;
@@ -637,7 +894,7 @@ function saison(w) {
   if (D) {
     const a = D.teams[0], z = D.teams.at(-1);
     $('draftTeams').textContent = `Bester Draft bisher: ${team(a.id)}. Am wenigsten kam bisher bei ${team(z.id)} heraus.`;
-    const zeile = x => `<li><span class="pos">#${x.pick}</span><div><h3>${esc(x.name)}</h3><p>${esc(team(x.team))}, heute Rang ${x.rang}, ${spiele(x.spiele)}</p></div><span class="eng num">${x.mehr > 0 ? '+' : ''}${zahl(x.mehr, 0, 0)}</span></li>`;
+    const zeile = x => `<li><span class="pos">#${x.pick}</span><div><h3>${esc(x.name)}</h3><p>${link(x.team)}, heute Rang ${x.rang}, ${spiele(x.spiele)}</p></div><span class="eng num">${x.mehr > 0 ? '+' : ''}${zahl(x.mehr, 0, 0)}</span></li>`;
     $('draftGut').innerHTML = D.gut.map(zeile).join('');
     $('draftFlop').innerHTML = D.flop.map(zeile).join('');
   }
@@ -647,41 +904,51 @@ function saison(w) {
 async function zeige(nr) {
   const i = I.wochen.findIndex(w => w.nr === nr);
   const w = await laden(`data/${I.saison}/woche-${String(nr).padStart(2, '0')}.json`);
-  $('woche').value = nr;
+  $('woche').value = nrJetzt = nr;
+  W = w;
+  document.documentElement.toggleAttribute('data-modus', w.playoffs);
+  if (w.playoffs) document.documentElement.dataset.modus = 'post';
   $('zurueck').disabled = i <= 0;
   $('weiter').disabled = i >= I.wochen.length - 1;
   $('schlagzeile').textContent = w.schlagzeile;
   $('text').textContent = w.text;
-  feld(w.matchups[w.hauptspiel ?? 0]);
-  $('duelle').innerHTML = w.matchups.map(duell).join('');
+  feld(w.matchups[w.hauptspiel ?? 0], w.post);
+  $('duelle').innerHTML = gruppiert(w.matchups, duell, w.post?.teams.filter(t => t.weg.at(-1)?.art === 'frei').map(t => t.id));
   $('titel').innerHTML = w.titel.map(t => `<div><h3>${esc(t.titel)}</h3><p class="wert eng num">${esc(t.wert)}</p><p class="wer">${esc(t.wer)}</p><p class="was">${esc(t.text)}</p></div>`).join('');
   aufstellung(w); fuenf(w);
-  powerRanking(w); playoffs(w); vorschau(w);
+  powerRanking(w); playoffs(w); rueckblick(w); vorschau(w);
   trades(w); karussell(w);
+  teams(w); wege(w);
   glueckErklaeren(w); tabelle(w); check(w); saison(w);
   geladen = nr;
-  document.title = `Woche ${nr}, ${I.liga}`;
 }
-const BEREICHE = ['woche', 'ranking', 'trades', 'saison'];
-let geladen = 0;
+const BEREICHE = ['woche', 'ranking', 'trades', 'teams', 'team', 'saison'];
+let geladen = 0, W;
 function ausHash() {
-  const m = location.hash.match(/^#(?:woche-(\d+)-?)?([a-z]*)$/), n = +(m?.[1] ?? 0);
-  return {nr: I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr, bereich: BEREICHE.includes(m?.[2]) ? m[2] : 'woche'};
+  const m = location.hash.match(/^#(?:woche-(\d+)-?)?([a-z]*)(?:-(\d+))?$/), n = +(m?.[1] ?? 0);
+  let bereich = BEREICHE.includes(m?.[2]) ? m[2] : 'woche';
+  if (bereich === 'team') bereich = I.teams[m[3]] ? 'team-' + m[3] : 'teams';
+  return {nr: I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr, bereich};
 }
 // Die neueste Woche steht ohne Nummer in der Adresse, damit ein Lesezeichen nächste Woche nicht veraltet.
 const adresse = (nr, bereich) => nr === I.wochen.at(-1).nr ? '#' + bereich : `#woche-${nr}${bereich === 'woche' ? '' : '-' + bereich}`;
 const gehe = nr => { location.hash = adresse(nr, ausHash().bereich); };
 const schritt = d => { const i = I.wochen.findIndex(w => w.nr === geladen) + d; if (I.wochen[i]) gehe(I.wochen[i].nr); };
+let zuletzt = '';
 async function wechsle() {
-  const {nr, bereich} = ausHash(), vorher = document.querySelector('.bereich:not([hidden])').id;
-  BEREICHE.forEach(b => { $('b-' + b).hidden = b !== bereich; });
+  const {nr, bereich} = ausHash(), haupt = bereich.startsWith('team') ? 'teams' : bereich, id = +bereich.split('-')[1];
+  if (geladen !== nr) await zeige(nr);
+  BEREICHE.filter(b => b !== 'team').forEach(b => { $('b-' + b).hidden = b !== haupt; });
   for (const a of $('reiter').querySelectorAll('a')) {
     a.setAttribute('href', adresse(nr, a.dataset.b));
-    a.dataset.b === bereich ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    a.dataset.b === haupt ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
-  if (geladen !== nr) await zeige(nr);
+  $('teamseite').hidden = !id; $('teamwahl').hidden = !!id;
+  if (id) teamSeite(W, id);
+  document.title = `${id ? team(id) : woche(nr)}, ${I.liga}`;
   const oben = $('kopf').offsetHeight;
-  if (vorher !== 'b-' + bereich && scrollY > oben) scrollTo(0, oben);
+  if (zuletzt && zuletzt !== bereich && scrollY > oben) scrollTo(0, oben);
+  zuletzt = bereich;
 }
 
 (async () => {
@@ -697,7 +964,7 @@ async function wechsle() {
       document.querySelector('.wahl').hidden = true;
       return;
     }
-    $('woche').innerHTML = [...I.wochen].reverse().map(w => `<option value="${w.nr}">Woche ${w.nr}, bis ${kurz(w.bis)}</option>`).join('');
+    $('woche').innerHTML = [...I.wochen].reverse().map(w => `<option value="${w.nr}">${woche(w.nr)}, bis ${kurz(w.bis)}</option>`).join('');
     $('woche').onchange = e => gehe(e.target.value);
     $('zurueck').onclick = () => schritt(-1);
     $('weiter').onclick = () => schritt(1);

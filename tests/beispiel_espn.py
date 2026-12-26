@@ -131,7 +131,7 @@ class BeispielESPN:
             liste = [fest] + rest
             paare.append([(liste[i], liste[9 - i]) for i in range(5)])
         self.paare = paare * 3
-        self.aufstellung = {}
+        self.aufstellung, self.endstand = {}, {}
         self._schedule()
 
     def _statline(self, p, tag):
@@ -268,15 +268,20 @@ class BeispielESPN:
              ((f[6], f[9]), trost), ((f[7], f[8]), trost)])]
         self.schedule += a
         if jetzt > 20:
+            platz = "WINNERS_CONSOLATION_LADDER"
             b = [self._match(210 + i, 21, p, art=t) for i, (p, t) in enumerate(
                 [((f[0], sieger(a[3])), haupt), ((f[1], sieger(a[2])), haupt),
-                 ((verlierer(a[2]), verlierer(a[3])), "WINNERS_CONSOLATION_LADDER"),
+                 ((verlierer(a[2]), verlierer(a[3])), platz),
                  ((sieger(a[4]), sieger(a[5])), trost), ((verlierer(a[4]), verlierer(a[5])), trost)])]
             self.schedule += b
         if jetzt > 21:
             self.schedule += [self._match(220 + i, 22, p, art=t) for i, (p, t) in enumerate(
-                [((sieger(b[0]), sieger(b[1])), haupt), ((verlierer(b[0]), verlierer(b[1])), "WINNERS_CONSOLATION_LADDER"),
-                 ((f[6], f[7]), trost), ((f[8], f[9]), trost)])]
+                [((sieger(b[0]), sieger(b[1])), haupt), ((verlierer(b[0]), verlierer(b[1])), platz),
+                 ((verlierer(a[2]), verlierer(a[3])), platz),
+                 ((sieger(b[4]), verlierer(b[3])), trost), ((sieger(b[3]), verlierer(b[4])), trost)])]
+        if self.heute > ENDE:  # Endstand, wie ESPN ihn nach dem Finale einträgt
+            letzte = self.schedule[-5:]
+            self.endstand = {t: i for i, t in enumerate([x for m in letzte for x in (sieger(m), verlierer(m))], 1)}
 
     # ---- Antworten
 
@@ -315,6 +320,7 @@ class BeispielESPN:
                     "scoringItems": [{"statId": s, "isReverseItem": s == 11, "points": 1.0}
                                      for s in (0, 6, 3, 2, 1, 17, 19, 20, 11)]}},
             "teams": [{"id": i, "name": n, "abbrev": k, "divisionId": i % 2, "playoffSeed": folge.index(i) + 1,
+                       "rankCalculatedFinal": self.endstand.get(i, 0),
                        "record": {"overall": {"wins": rekord[i][0], "losses": rekord[i][1], "ties": 0}},
                        "transactionCounter": {"trades": sum(any(i in w[:2] for w in wege) for tag, wege in self.trades if tag <= self.trades_bis)},
                        "roster": {"entries": [self._eintrag(p, 0, []) for p in self.kader_tag[self.heute][i]]}}

@@ -43,6 +43,7 @@ Welche Tage zu welcher Woche gehören, kommt von ESPN. Woche 18 (All-Star-Pause)
 - `ausblick.py` rechnet Playoff-Chancen und die Vorschau auf die nächste Woche.
 - `extras.py` enthält Karussell, Spielplan-Tausch, Traumteam, Aufstellungs-Check, Draft-Rückblick, Conference-Duell und Rekordbuch.
 - `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
+- `postseason.py` kennt Runden, Freilose und Consolation Ladder. Sobald ESPN die Playoffs startet, schaltet die Website von selbst in den Postseason-Look.
 - `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
 - `tests/test_ganze_saison.py` spielt damit jeden Montag und Dienstag der Saison durch, samt Playoffs und Sommerpause.
 - `tests/generalprobe.py` rechnet mit den echten Daten den nächsten Montag durch, ohne die Website zu ändern (unter Actions: „Generalprobe“).

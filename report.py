@@ -34,6 +34,7 @@ from espn_api.requests.espn_requests import (
 
 import ausblick
 import extras
+import postseason
 import power
 
 DATEN = Path(os.environ.get("DATEN_ORDNER", Path(__file__).parent / "docs" / "data"))
@@ -55,7 +56,7 @@ GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
 
 # Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
 NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
-VERSION = 6  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
+VERSION = 7  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
 
 VORLAUF = 5  # Bis zu so vielen möglichen Spielen hilft der Schnitt von vor dem Trade aus
 ERSATZ = 0.85  # Vergleichswert: dieser Anteil vom Schnitt der zehn besten freien Spieler
@@ -412,7 +413,11 @@ def werte_woche_aus(liga, mp, tage):
             "mehrSpiele": mehr and mehr["id"],
             "kippt": ergebnis != 0 and gleich < 0,  # bei gleicher Spielzahl hätte b gewonnen
         })
-    matchups.sort(key=lambda m: abs(m["a"]["score"] - m["b"]["score"]))
+    if playoffs:
+        namen = postseason.benennen(liga, mp)
+        for m in matchups:
+            m["art"], m["name"] = namen[frozenset((m["a"]["id"], m["b"]["id"]))]
+    matchups.sort(key=lambda m: (postseason.FOLGE.get(m.get("art"), 0), m.get("name", ""), abs(m["a"]["score"] - m["b"]["score"])))
 
     # Jeder gegen jeden: Wie wäre die Woche gegen alle anderen gelaufen?
     alle = {}
@@ -464,8 +469,24 @@ def titel(liga, w):
         karte("team", "Team der Woche", n(best["id"]), f"{staerke(best)} von {andere}",
               "So viele Gegner wären geschlagen worden")
 
+    mit_top = [t for t in dabei if t["top"]]
+
+    def spieler(art, name, teams):
+        teams = [t for t in teams if t["top"]]
+        if teams:
+            t = max(teams, key=lambda t: t["top"][0]["punkte"])
+            p = t["top"][0]
+            karte(art, name, p["name"], zahl(p["punkte"]),
+                  f"{einheit} in {p['spiele']} {'Spiel' if p['spiele'] == 1 else 'Spielen'} für {n(t['id'])}")
+
+    if w["playoffs"]:  # Glück und Pech im Spielplan gibt es in der Postseason nicht mehr
+        runde = postseason.runde(liga, w["nr"])
+        titelspiele = [m for m in w["matchups"] if m["art"] == "titel"]
+        spieler("mvp", "Finals-MVP" if runde == "Finale" else f"MVP im {runde}",
+                [m["a"] for m in titelspiele] if runde == "Finale" else [m[k] for m in titelspiele for k in "ab"])
+        spieler("trost", "Star der Consolation Ladder", [m[k] for m in w["matchups"] if m["art"] == "trost" for k in "ab"])
     verlierer = [m["b"] for m in ms]
-    if verlierer:
+    if verlierer and not w["playoffs"]:
         pech = max(verlierer, key=staerke)
         haette = w["alle"][pech["id"]]["siege"]
         if haette >= andere / 2:
@@ -476,7 +497,7 @@ def titel(liga, w):
         if haette <= andere / 2:
             karte("glueck", "Glückspilz", n(glueck["id"]), f"{haette} von {andere}",
                   "So wenige Gegner wären schlagbar gewesen, einer reicht")
-
+    if verlierer:
         diff = lambda m: m["a"]["score"] - m["b"]["score"]
         eng, klatsche = min(ms, key=diff), max(ms, key=diff)
         was = ("Punkt", "Punkte") if liga.punkte_liga else ("Kategorie", "Kategorien")
@@ -484,12 +505,9 @@ def titel(liga, w):
             karte(art, name, f"{n(m['a']['id'])} gegen {n(m['b']['id'])}",
                   zahl(diff(m)), f"{was[zahl(diff(m)) != '1']} Unterschied")
 
-    mit_top = [t for t in dabei if t["top"]]
+    if not w["playoffs"]:
+        spieler("spieler", "Spieler der Woche", dabei)
     if mit_top:
-        t = max(mit_top, key=lambda t: t["top"][0]["punkte"])
-        p = t["top"][0]
-        karte("spieler", "Spieler der Woche", p["name"], zahl(p["punkte"]),
-              f"{einheit} in {p['spiele']} {'Spiel' if p['spiele'] == 1 else 'Spielen'} für {n(t['id'])}")
         t = max(mit_top, key=lambda t: t["bestes"]["punkte"])
         karte("spiel", "Bestes Einzelspiel", t["bestes"]["name"], zahl(t["bestes"]["punkte"]),
               f"{einheit} an einem Abend für {n(t['id'])}")
@@ -515,6 +533,10 @@ def erzaehle(liga, w):
         else f"{m[k]['score']:,.1f}".translate(str.maketrans(",.", ".,")) for k in "ab")
     kippt = [m for m in ms if m["kippt"]]
     held = next(m for m in w["matchups"] if rang[0] in (m["a"], m["b"]))
+    if w["playoffs"]:
+        return postseason.erzaehle(liga, w, stand)
+    abstand = lambda m: (menge(diff(m), "Punkt", "Punkten") if liga.punkte_liga
+                         else menge(diff(m), "Kategorie", "Kategorien"))
 
     if liga.punkte_liga and diff(eng) <= 0.015 * eng["a"]["score"]:
         kopf = f"Nur {menge(diff(eng), 'Punkt', 'Punkte')} zwischen {n(eng['a'])} und {n(eng['b'])}"
@@ -539,8 +561,6 @@ def erzaehle(liga, w):
         kopf = f"Stärkstes Team der Woche: {n(rang[0])}"
         saetze = []
 
-    abstand = lambda m: (menge(diff(m), "Punkt", "Punkten") if liga.punkte_liga
-                         else menge(diff(m), "Kategorie", "Kategorien"))
     if held is not klatsche:
         saetze.append(f"Am deutlichsten wurde es bei {n(klatsche['a'])} gegen {n(klatsche['b'])} "
                       f"mit {abstand(klatsche)} Unterschied.")
@@ -687,6 +707,17 @@ def rueckblick(liga, wochen, stand, meldungen):
     w["vorschau"] = vorschau(liga, wochen, rechner, kader, tag, {z["id"]: z["form"] for z in liste})
     w["playoffs_chancen"] = playoff_chancen(liga, w, liste, davor)
 
+    w["tipps"] = extras.tipp_rueckblick(wochen)
+    w["verlauf"] = extras.verlauf(wochen, list(liga.teams))
+    w["kader"] = {t: extras.kaderliste(rechner, ids, trades, t, tag, liga.datum) for t, ids in kader.items()}
+    if w["playoffs"]:
+        w["post"] = postseason.ueberblick(liga, wochen)
+        b = postseason.breakout(rechner, liga.starter[w["nr"]], liga.tag(dt.date.fromisoformat(w["von"])))
+        if b:
+            w["text"] += f" Breakout der Woche: {b['name']} mit {zahl(b['schnitt'])} pro Spiel, vorher waren es {zahl(b['vorher'])}."
+            w["titel"].insert(2, {"art": "breakout", "titel": "Breakout der Woche", "wer": b["name"], "wert": f"+{zahl(b['mehr'])}",
+                                  "text": f"pro Spiel über dem eigenen Schnitt, für {liga.teamname(b['team'])}"})
+
     w["karussell"] = extras.karussell(rechner, kader, trades, liga.datum, tag)
     w["traumteam"] = extras.traumteam(rechner, liga.starter[w["nr"]])
     w["draft"] = extras.draft_rueckblick(rechner, liga.picks, tag)
@@ -821,6 +852,7 @@ def vorschau(liga, wochen, rechner, kader, tag, form):
     nr = wochen[-1]["nr"] + 1
     paare = [(m["home"]["teamId"], m["away"]["teamId"]) for m in liga.roh["schedule"]
              if m["matchupPeriodId"] == nr and m.get("home") and m.get("away")]
+    namen, runde = postseason.benennen(liga, nr), postseason.runde(liga, nr)
     tage = liga.kalendertage(nr)
     if not paare or not tage:
         return None
@@ -833,11 +865,12 @@ def vorschau(liga, wochen, rechner, kader, tag, form):
         chance = ausblick.siegchance(erwartet[x]["index"], erwartet[y]["index"], laenge)
         if chance < 0.5:
             x, y, chance = y, x, 1 - chance
-        duelle.append({"chance": round(chance, 3), **{
+        art, name = namen.get(frozenset((x, y)), (None, None))
+        duelle.append({"chance": round(chance, 3), **({"art": art, "name": name} if art else {}), **{
             k: {"id": t, "spiele": round(erwartet[t]["spiele"]), "punkte": round(erwartet[t]["punkte"])}
             for k, t in (("a", x), ("b", y))}})
-    duelle.sort(key=lambda d: d["chance"])
-    return {"nr": nr, "von": liga.datum(tage[0]).isoformat(), "bis": liga.datum(tage[-1]).isoformat(),
+    duelle.sort(key=lambda d: (postseason.FOLGE.get(d.get("art"), 0), d.get("name", ""), d["chance"]))
+    return {"nr": nr, "runde": runde, "frei": postseason.freilose(liga, nr), "von": liga.datum(tage[0]).isoformat(), "bis": liga.datum(tage[-1]).isoformat(),
             "duelle": duelle, "bilanz": {"richtig": richtig, "gesamt": gesamt}}
 
 
@@ -1011,7 +1044,8 @@ def main(beispiel=False):
         "stand": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "typ": "punkte" if liga.punkte_liga else "kategorien",
         "teams": {str(i): {"name": liga.teamname(i), "kurz": t.get("abbrev", "")} for i, t in liga.teams.items()},
-        "wochen": [{"nr": w["nr"], "von": w["von"], "bis": w["bis"]} for w in wochen],
+        "wochen": [{"nr": w["nr"], "von": w["von"], "bis": w["bis"],
+                    **({"runde": w["post"]["runde"]} if w["playoffs"] else {})} for w in wochen],
         "tradeFehler": trade_fehler,
     })
     bericht = f"Fertig: {len(wochen)} Wochen ({len(neu)} neu berechnet), {len(wochen[-1]['trades']) if wochen else 0} Trades."

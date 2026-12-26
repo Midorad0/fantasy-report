@@ -74,6 +74,31 @@ while montag <= dt.date(2027, 4, 12):
         if P:
             assert abs(sum(z["playoffs"] for z in P["liste"]) - 6) < 0.01 and abs(sum(z["titel"] for z in P["liste"]) - 1) < 0.01
             assert P["restwochen"] == 19 - soll
+        # Team-Seiten und Tipp-Rückblick passen zu Tabelle und Matchups
+        for z in w["tabelle"]:
+            v = w["verlauf"][str(z["id"])]
+            assert len(v) == soll and sum(x.get("ergebnis", 0) > 0 for x in v[:19]) == z["ist"], (tag, z["id"])
+            assert 12 <= len(w["kader"][str(z["id"])]) <= 15
+        assert bool(w["tipps"]) == (soll > 1)
+        if soll > 1:
+            assert len(w["tipps"]["duelle"]) == len(w["matchups"])
+            davor = nachher[f"woche-{soll - 1:02d}.json"]["vorschau"]["bilanz"]["richtig"]
+            if V:
+                assert V["bilanz"]["richtig"] == davor + sum(d["richtig"] for d in w["tipps"]["duelle"])
+        assert ("post" in w) == (soll > 19)
+        if soll > 19:
+            post = w["post"]
+            assert post["runde"] == ("Viertelfinale", "Halbfinale", "Finale")[soll - 20] == index["wochen"][-1]["runde"]
+            status = [t["status"] for t in post["teams"]]
+            assert status.count("trost") == 4 and status.count("titel") == (4, 2, 0)[soll - 20], status
+            assert [m["name"] for m in w["matchups"]] == (
+                ["Viertelfinale"] * 2 + ["Consolation Ladder"] * 2, ["Halbfinale"] * 2 + ["Platzierungsspiel"] + ["Consolation Ladder"] * 2,
+                ["Finale", "Spiel um Platz 3", "Spiel um Platz 5"] + ["Consolation Ladder"] * 2)[soll - 20]
+            if soll == 22:
+                assert sorted(t["platz"] for t in post["teams"]) == list(range(1, 11))
+                assert next(t for t in post["teams"] if t["platz"] == 1)["status"] == "meister"
+        if soll == 19:
+            assert V["runde"] == "Viertelfinale" and len(V["frei"]) == 2 and len(V["duelle"]) == 4
         if neu:
             print(f"{tag}: Woche {soll} ({w['von']} bis {w['bis']}), {len(w['matchups'])} Matchups, "
                   f"Vorschau auf {V['nr'] if V else 'nichts'}, Tipps {V['bilanz'] if V else ''}")

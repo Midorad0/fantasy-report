@@ -208,3 +208,61 @@ def rekorde(wochen):
         if n >= 2:
             karte(titel, n, t, nr, art="serie")
     return raus
+
+
+def tipp_rueckblick(wochen):
+    """Was aus den Tipps der Vorwoche wurde: Siegchance des späteren Siegers, unwahrscheinlichster Sieg zuerst."""
+    def vergleiche(alt, neu):
+        chancen = {frozenset((d["a"]["id"], d["b"]["id"])): (d["a"]["id"], d["chance"])
+                   for d in (alt.get("vorschau") or {}).get("duelle", [])}
+        for m in neu["matchups"]:
+            tipp = chancen.get(frozenset((m["a"]["id"], m["b"]["id"])))
+            if tipp and not m["unentschieden"]:
+                chance = tipp[1] if tipp[0] == m["a"]["id"] else 1 - tipp[1]
+                yield {"sieger": m["a"]["id"], "verlierer": m["b"]["id"], "chance": round(chance, 3),
+                       "richtig": tipp[0] == m["a"]["id"], "woche": neu["nr"]}
+
+    alle = [list(vergleiche(alt, neu)) for alt, neu in zip(wochen, wochen[1:])]
+    if not alle or not alle[-1]:
+        return None
+    return {"duelle": sorted(alle[-1], key=lambda d: d["chance"]),
+            "saison": min((d for woche in alle for d in woche), key=lambda d: d["chance"])}
+
+
+def verlauf(wochen, teams):
+    """Für die Team-Seiten: jede Woche mit Gegner, Ergebnis, Power-Ranking und Tabellenplatz."""
+    raus = {t: [] for t in teams}
+    for w in wochen:
+        spiel = {}
+        for m in w["matchups"]:
+            for ich, er, e in ((m["a"], m["b"], 1), (m["b"], m["a"], -1)):
+                spiel[ich["id"]] = {"gegner": er["id"], "punkte": ich["score"], "gegen": er["score"], "spiele": ich["spiele"],
+                                    "gegenSpiele": er["spiele"], "ergebnis": 0 if m["unentschieden"] else e,
+                                    **({"name": m["name"]} if m.get("name") else {})}
+        power = {z["id"]: z for z in w["power"]["liste"]}
+        platz = {z["id"]: z["platz"] for z in w["tabelle"]}
+        for t in teams:
+            raus[t].append({"nr": w["nr"], **spiel.get(t, {"gegner": None}),
+                            "rang": power[t]["platz"], "power": power[t]["power"], "tabelle": platz[t]})
+    return raus
+
+
+def kaderliste(rechner, ids, trades, team, tag, datum):
+    """Kader nach Saisonschnitt, mit Ausfällen und dem Tag, an dem jemand per Trade kam."""
+    liste = []
+    for p in ids:
+        s = rechner.spieler[p]
+        werte = [v for d, v in s["tage"].items() if d <= tag]
+        aus = None
+        if rechner.ausfaelle is not None:
+            a = rechner.ausfaelle.get(p)
+            if a and a["zurueck"] and a["zurueck"] > tag + 1:
+                aus = {"bis": datum(a["zurueck"]).isoformat()}
+            elif a and a["status"] == "OUT":
+                aus = {"bis": None}
+        elif rechner.verpasst(p, tag) >= 3:
+            aus = {"spiele": rechner.verpasst(p, tag)}
+        kam = max((t["tag"] for t in trades for _, zu, pid in t["wege"] if pid == p and zu == team), default=None)
+        liste.append({"name": s["name"], "spiele": len(werte), "schnitt": round(sum(werte) / len(werte), 1) if werte else None,
+                      "aus": aus, "trade": datum(kam).isoformat() if kam else None})
+    return sorted(liste, key=lambda x: -(x["schnitt"] or 0))
