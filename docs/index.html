@@ -137,7 +137,7 @@ details[open]>summary::before{transform:rotate(45deg)}
   <p id="ueberraschung" hidden></p>
   <ol id="power"></ol>
   <details class="erklaer"><summary>So entsteht das Ranking</summary>
-    <p><b>Zur Hälfte zählt der Kader:</b> Wie viele Punkte pro Woche sind mit den heutigen Spielern zu erwarten? Dafür werden die NBA-Leistungen jedes Spielers, Verletzungen und Ausfälle und die besten Aufstellungen für jeden Tag der nächsten drei Wochen durchgerechnet. Trades wirken also sofort.</p>
+    <p><b>Zur Hälfte zählt der Kader:</b> Wie viele Punkte pro Woche sind mit den aktuellen Spielern zu erwarten? Dafür werden die NBA-Leistungen jedes Spielers, Verletzungen und Ausfälle und die besten Aufstellungen für jeden Tag der nächsten drei Wochen durchgerechnet. Trades wirken also sofort.</p>
     <p><b>Zur Hälfte zählen die Ergebnisse</b> der letzten drei Wochen, verglichen mit dem Ligaschnitt der jeweiligen Woche. Die neueste Woche zählt dreifach, die davor doppelt.</p>
     <p>Diese Mischung hat in den Wochen 1 bis 9 die Punkte der jeweils nächsten Woche besser vorhergesagt als nur die letzte Woche oder nur der Kader. Heiße Phasen einzelner Spieler halfen dagegen nicht, deshalb zählt bei Spielern der Saisonschnitt.</p>
   </details>
@@ -176,7 +176,8 @@ details[open]>summary::before{transform:rotate(45deg)}
 .block .seiten{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;margin-top:10px}
 .block .mitNote .eng{font-size:32px;margin-top:0}
 .block ul{list-style:none;margin:12px 0 0;padding:0}
-.block li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #121b3f40;font-size:17px}
+.block li{display:grid;grid-template-columns:1fr 84px 62px;gap:8px;padding:7px 0;border-top:1px solid #121b3f40;font-size:17px}
+.block li span+span{text-align:right}
 .block .leg{border:0;font-size:15px;padding:0 0 4px}
 .block li:not(.leg) span:first-child{font-weight:650}
 .beste h3{font-size:17px}
@@ -193,7 +194,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .seite table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
 .seite th{font-weight:500;color:var(--leise);text-align:right;font-size:15px;padding:0 0 4px 10px;vertical-align:bottom;line-height:1.2}
 .seite td{padding:6px 0 6px 10px;text-align:right;border-top:1px solid var(--linie);vertical-align:top}
-.seite th:not(:first-child){width:72px}
+.seite th:not(:first-child){width:74px}.seite th:last-child{width:84px}.seite td:last-child{white-space:nowrap}
 .seite th:first-child,.seite td:first-child{text-align:left;padding-left:0}
 .seite td:first-child{font-weight:650}
 .trade .urteil{margin-top:18px;font-size:17px;max-width:66ch}
@@ -209,7 +210,7 @@ details[open]>summary::before{transform:rotate(45deg)}
   <div id="trades"></div>
   <button id="mehrTrades" hidden>Alle Trades anzeigen</button>
   <details class="erklaer" id="erklaer"><summary>So entstehen die Noten</summary>
-    <p>Für jeden Spieler zählt, wie viel er pro Spiel mehr bringt als ein ordentlicher freier Spieler, mal der Zahl seiner Spiele seit dem Trade. Damit ein einzelner Abend nicht alles entscheidet, fließt sein Schnitt von vorher mit fünf Spielen ein. Ob ein Team ihn später weitergibt, spielt keine Rolle.</p>
+    <p>Für jeden Spieler zählt, wie viel er pro Spiel mehr bringt als ein ordentlicher freier Spieler, mal der Zahl seiner Spiele seit dem Trade. Ein guter Schnitt hilft also wenig, wenn jemand meistens fehlt. Damit kurz nach dem Trade kein einzelner Abend alles entscheidet, fließt der Schnitt von vorher mit ein. Ob ein Team ihn später weitergibt, spielt keine Rolle.</p>
     <p>Dann wird verglichen: Welchen Anteil am Gesamtwert des Trades hat ein Team bekommen? Ab 65 % gibt es eine 1, ab 54 % eine 2, ab 46 % eine 3, ab 38 % eine 4, ab 28 % eine 5, darunter eine 6. Was ein Team auf einer Position gebraucht hat, weiß die Formel nicht. Den besten und den schlechtesten Deal gibt es erst, wenn ein Trade zwei Wochen alt ist.</p>
     <p id="katHinweis" hidden>Eure Liga spielt mit Kategorien. Für die Trades und die Spieler-Titel wird eine Statline deshalb in Wertpunkte umgerechnet: Punkte ×1, Rebounds ×1,2, Assists ×1,5, Steals und Blocks ×3, Dreier ×0,5, Turnover ×−1.</p>
   </details>
@@ -241,7 +242,47 @@ footer .innen{padding-block:26px}
   <p class="vor" id="glueckBeispiel"></p>
   <table id="tab" class="num"><thead><tr><th></th><th>Team</th><th>Siege</th><th>verdient</th><th>Glück</th></tr></thead><tbody></tbody></table>
 </div></section>
-<footer><div class="innen"><p id="stand"></p></div></footer>
+
+<style>
+#playoffs{background:var(--platz);color:#fff}
+.po{margin-top:24px}
+.po>div{display:grid;grid-template-columns:minmax(0,260px) 1fr 74px 54px 74px;gap:0 16px;align-items:center;padding:9px 0;border-top:1px solid #ffffff40}
+.po>.leg{border:0;padding:0 0 4px;font-size:16px}
+.po .name{font-weight:700}
+.po .bahn{height:18px;background:#ffffff2e;border-radius:4px;overflow:hidden}
+.po .bahn i{display:block;height:100%;background:var(--ball);border-radius:0 4px 4px 0}
+.po .eng{font-size:28px;text-align:right}
+.po .titel{text-align:right}
+.po .leg span:nth-child(n+3){text-align:right}
+.po .zug,.po .zug.ab,.po .zug.auf{color:#fff}
+#playoffs .leise,#playoffs summary{color:#fff}
+@media(max-width:720px){.po>div{grid-template-columns:1fr 62px 46px 56px;gap:4px 8px}.po .name,.po .leg span:first-child{grid-column:1}.po .bahn{grid-column:1/-1;grid-row:2;height:12px}.po .leg .bahnkopf{display:none}}
+</style>
+<section id="playoffs"><div class="innen">
+  <h2>Playoff-Chancen</h2>
+  <p class="vor" id="poVor"></p>
+  <div class="po num" id="po"></div>
+</div></section>
+
+<style>
+#duelle2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 48px;margin-top:26px}
+.tipp{border-top:2px solid var(--ink);padding-top:12px}
+.tipp .seiten{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tipp .seiten>:last-child{text-align:right}
+.tipp h3{font-weight:800}.tipp .seiten>:last-child h3{font-weight:600}
+.tipp .eng{font-size:38px}
+.tipp .waage{display:flex;gap:2px;height:18px;margin:6px 0 8px}
+.tipp .waage i{background:light-dark(#2145cf,#8fa6ff);border-radius:4px 0 0 4px}.tipp .waage u{flex:1;background:var(--zone);border-radius:0 4px 4px 0}
+.tipp .klein{font-size:16px;color:var(--leise)}
+#quote{margin-top:14px}
+</style>
+<section id="vorschau"><div class="innen">
+  <h2 id="vorKopf">Vorschau</h2>
+  <p class="vor">Wer gewinnt nächste Woche? Zur Hälfte zählt der Kader mit den echten Spielen dieser Woche, zur Hälfte die Ergebnisse der letzten drei Wochen.</p>
+  <p id="quote" hidden></p>
+  <div id="duelle2"></div>
+</div></section>
+<footer><div class="innen"><p id="stand"></p><p style="margin-top:6px">Jede Woche zeigt nur, was am Ende dieser Woche bekannt war, auch bei Noten, Rankings und Chancen.</p></div></footer>
 
 <script>
 {
@@ -295,14 +336,14 @@ function duell(m) {
 
 /* ---- Spiele-Check */
 function check(w) {
-  const c = I.check;
+  const c = w.check;
   if (!c.gesamt) { $('check').hidden = true; return; }
   $('check').hidden = false;
   $('prozent').textContent = Math.round(c.gewonnen / c.gesamt * 100) + ' %';
-  $('prozentText').textContent = `So oft hat in dieser Saison das Team mit mehr Spielen gewonnen: ${c.gewonnen} von ${c.gesamt} Matchups.`;
+  $('prozentText').textContent = `So oft hat ${w.nr > 1 ? 'in den Wochen 1 bis ' + w.nr : 'in Woche 1'} das Team mit mehr Spielen gewonnen: ${c.gewonnen} von ${c.gesamt} Matchups.`;
   $('stufen').innerHTML = c.stufen.filter(s => s.gesamt).map(s => `<div class="stufe"><p><span>${s.name}</span><b class="num">${s.gewonnen} von ${s.gesamt} gewonnen</b></p>
     <div class="balken" title="${Math.round(s.gewonnen / s.gesamt * 100)} %"><i style="width:${s.gewonnen / s.gesamt * 100}%"></i><u></u></div></div>`).join('')
-    + '<p class="leise" style="font-size:16px;margin-top:10px">Die helle Linie in der Mitte steht für 50 %, also reinen Zufall.</p>';
+    + '<p class="leise" style="font-size:16px;margin-top:10px">Der Strich in der Mitte steht für 50 %, also reinen Zufall.</p>';
   const mit = w.matchups.filter(m => m.mehrSpiele && !m.unentschieden), gew = mit.filter(m => m.mehrSpiele === m.a.id), kippt = w.matchups.filter(m => m.kippt);
   $('diesmal').innerHTML = `<h3>In Woche ${w.nr} hat ${gew.length} von ${mit.length} Mal das Team mit mehr Spielen gewonnen</h3>` + (kippt.length
     ? `<p class="vor">Pro Spiel gerechnet wären diese Matchups andersherum ausgegangen:</p><ul>${kippt.map(m =>
@@ -312,13 +353,14 @@ function check(w) {
 
 /* ---- Trades */
 const note = n => `<span class="note n${n}" role="img" aria-label="Note ${n}">${n}</span>`;
+const dabei = p => p.moeglich ? `${p.spiele} von ${p.moeglich}` : '0';
 const namen = s => s.bekommt.map(p => esc(p.name)).join(', ');
 function trades(w) {
-  const T = I.trades;
+  const T = w.trades;
   $('beste').innerHTML = ''; $('erklaer').hidden = !T.length;
   $('katHinweis').hidden = punkte();
   if (!T.length) {
-    $('tradeVor').textContent = I.tradeFehler ? 'Die Trades konnten nicht geladen werden. Wahrscheinlich sind die ESPN-Cookies abgelaufen.' : 'Bisher hat sich niemand getraut. Sobald der erste Trade durch ist, gibt es hier Noten.';
+    $('tradeVor').textContent = I.tradeFehler ? 'Die Trades konnten nicht geladen werden. Wahrscheinlich sind die ESPN-Cookies abgelaufen.' : 'Bis hierhin hat sich niemand getraut. Sobald der erste Trade durch ist, gibt es Noten.';
     $('trades').innerHTML = ''; $('mehrTrades').hidden = true; return;
   }
   const reif = T.filter(t => !t.vorlaeufig);
@@ -326,22 +368,20 @@ function trades(w) {
   const gut = alle.reduce((x, y) => y.anteil > x.anteil ? y : x), schlecht = alle.reduce((x, y) => y.anteil < x.anteil ? y : x);
   const gross = T.find(t => t.blockbuster);
   const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}${s.t.seiten.length === 2 ? ' für ' + namen(s.t.seiten.find(x => x.id !== s.id)) : ''}</p></div>`;
-  const stars = s => [...s.bekommt].sort((x, y) => (y.seit ?? -1) - (x.seit ?? -1)).map(p => `<li><span>${esc(p.name)}</span><span class="num">${p.seit === null ? 'kein Spiel' : zahl(p.seit, 1)}</span></li>`).join('');
-  $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}</span></div>
-    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul><li class="leg"><span>bekommt</span><span>Schnitt seitdem</span></li>${stars(s)}</ul></div>`).join('')}</div></div>`
+  const stars = s => [...s.bekommt].sort((x, y) => (y.seit ?? -1) - (x.seit ?? -1)).map(p => `<li><span>${esc(p.name)}</span><span class="num">${dabei(p)}</span><span class="num">${p.seit === null ? '' : zahl(p.seit, 1)}</span></li>`).join('');
+  $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}, Stand nach Woche ${w.nr}</span></div>
+    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul><li class="leg"><span>bekommt</span><span>Spiele</span><span>Schnitt</span></li>${stars(s)}</ul></div>`).join('')}</div></div>`
     + (T.length > 1 || gut.anteil > .54 ? deal('Bester Deal', gut) + deal('Schlechtester Deal', schlecht) : '');
-  const letzte = w.nr === I.wochen.at(-1).nr;
-  const frisch = t => letzte && t.datum > w.bis;
-  const neu = t => t.woche === w.nr || frisch(t);
+  const neu = t => t.woche === w.nr;
   const folge = [...T].sort((x, y) => neu(y) - neu(x));
   const zeigen = alleTrades ? folge : folge.slice(0, Math.max(3, T.filter(neu).length));
   $('trades').innerHTML = zeigen.map(t => `<article class="trade"><div class="kopfz"><b>${tag(t.datum, {day: 'numeric', month: 'long', year: 'numeric'})}</b>
-    ${frisch(t) ? '<span class="marke">Gerade erst passiert</span>' : neu(t) ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
+    ${neu(t) ? `<span class="marke">Neu in Woche ${w.nr}</span>` : ''}${t.blockbuster ? '<span class="marke" style="background:var(--zone)">Blockbuster</span>' : ''}
     ${t.vorlaeufig ? '<span class="leise">Noten noch vorläufig</span>' : ''}</div>
     <div class="seiten">${t.seiten.map(s => `<div class="seite"><div class="oben">${note(s.note)}<h3>${esc(team(s.id))}</h3></div>
       <table class="num"><thead><tr><th>bekommt</th><th>Schnitt vorher</th><th>Schnitt seitdem</th><th>Spiele</th></tr></thead><tbody>${s.bekommt.map(p =>
-        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}${p.prognose ? '*' : ''}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${p.spiele}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
-    <p class="urteil">${esc(t.text)}</p>${t.seiten.some(s => s.bekommt.some(p => p.prognose)) ? '<p class="leise" style="font-size:16px;margin-top:6px">* ESPN-Prognose, weil es vor dem Trade kaum Spiele gab.</p>' : ''}</article>`).join('');
+        `<tr><td>${esc(p.name)}</td><td>${zahl(p.vorher, 1)}${p.prognose ? '*' : ''}</td><td>${p.seit === null ? 'keins' : zahl(p.seit, 1)}</td><td>${dabei(p)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+    <p class="urteil">${esc(t.text)}</p>${t.seiten.some(s => s.bekommt.some(p => p.prognose)) ? '<p class="leise" style="font-size:16px;margin-top:6px">* Vorsaison oder ESPN-Prognose eingerechnet, weil es vor dem Trade kaum Spiele gab.</p>' : ''}</article>`).join('');
   $('mehrTrades').hidden = zeigen.length === T.length;
   $('mehrTrades').textContent = `Alle ${T.length} Trades anzeigen`;
 }
@@ -351,10 +391,9 @@ function powerRanking(w) {
   const P = w.power?.liste;
   $('powerteil').hidden = !P;
   if (!P) return;
-  const letzte = w.nr === I.wochen.at(-1).nr;
-  $('powerVor').textContent = `Wer ist gerade wirklich stark, egal was die Tabelle sagt? 100 ist der Schnitt der Liga, 110 heißt 10 % stärker. Stand ${kurz(w.power.stand)}, mit allen Trades und Verletzungen bis dahin.`;
-  const platz = id => I.tabelle.find(t => t.id === id)?.platz;
-  const auf = letzte ? P.map(z => ({z, d: platz(z.id) - z.platz})).sort((x, y) => Math.abs(y.d) - Math.abs(x.d))[0] : null;
+  $('powerVor').textContent = `Wer ist gerade wirklich stark, egal was die Tabelle sagt? 100 ist der Schnitt der Liga, 110 heißt 10 % stärker. Stand nach Woche ${w.nr}, mit allen Trades und Ausfällen bis zum ${kurz(w.power.stand)}.`;
+  const platz = id => w.tabelle.find(t => t.id === id)?.platz;
+  const auf = P.map(z => ({z, d: platz(z.id) - z.platz})).sort((x, y) => Math.abs(y.d) - Math.abs(x.d))[0];
   $('ueberraschung').hidden = !(auf && Math.abs(auf.d) >= 3);
   if (auf) $('ueberraschung').innerHTML = `<span class="marke">Größter Unterschied zur Tabelle: ${esc(team(auf.z.id))}, dort Platz ${platz(auf.z.id)}, hier Platz ${auf.z.platz}</span>`;
   const max = Math.max(5, ...P.map(z => Math.abs(z.power - 100)));
@@ -369,20 +408,48 @@ function powerRanking(w) {
 
 /* ---- Tabelle */
 function glueckErklaeren(w) {
-  const andere = I.tabelle.length - 1;
-  $('glueckVor').textContent = `Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
+  const andere = w.tabelle.length - 1;
+  $('glueckVor').textContent = `Stand nach Woche ${w.nr}. Im Matchup entscheidet auch, wen man zufällig als Gegner bekommt. Deshalb wird jede Woche zusätzlich gerechnet: Wie viele der ${andere} anderen Teams hätte man mit derselben Leistung geschlagen? Alle ${andere} sind ein ganzer verdienter Sieg, keins ist 0, dazwischen gibt es Teile. Glück ist der Unterschied zwischen echten und verdienten Siegen.`;
   const verlierer = w.matchups.filter(m => !m.unentschieden).map(m => m.b).sort((x, y) => w.alle[y.id].siege - w.alle[x.id].siege)[0];
   if (!verlierer) { $('glueckBeispiel').textContent = ''; return; }
   const r = w.alle[verlierer.id], n = r.siege + r.niederlagen + r.unentschieden, v = r.siege + r.unentschieden / 2;
   $('glueckBeispiel').innerHTML = `<b>Beispiel aus Woche ${w.nr}:</b> ${esc(team(verlierer.id))} hätte ${zahl(v)} der ${n} anderen Teams geschlagen, das sind ${zahl(v / n, 2, 2)} verdiente Siege. Das eigene Matchup ging trotzdem verloren, also 0 echte Siege. Für diese Woche heißt das: ${zahl(v / n, 2, 2)} Siege Pech.`;
 }
-function tabelle() {
-  const max = Math.max(1, ...I.tabelle.map(z => Math.abs(z.glueck)));
-  $('tab').tBodies[0].innerHTML = I.tabelle.map(z => {
+function tabelle(w) {
+  const max = Math.max(1, ...w.tabelle.map(z => Math.abs(z.glueck)));
+  $('tab').tBodies[0].innerHTML = w.tabelle.map(z => {
     const b = Math.abs(z.glueck) / max * 100;
     return `<tr><td>${z.platz}</td><td class="team">${esc(team(z.id))}</td><td class="bil">${zahl(z.ist)}</td><td class="bil">${zahl(z.soll, 1)}</td>
       <td class="gl"><div class="glueck"><span class="l">${z.glueck < -.05 ? `<i style="width:${b}%"></i>` : ''}</span><span class="r">${z.glueck > .05 ? `<i style="width:${b}%"></i>` : ''}</span><b>${z.glueck > .05 ? '+' : ''}${zahl(z.glueck, 1)}</b></div></td></tr>`;
   }).join('');
+}
+
+/* ---- Ausblick */
+const prozent = (x, fest) => fest ? Math.round(x * 100) + ' %' : x < .01 ? '<1 %' : x > .99 ? '>99 %' : Math.round(x * 100) + ' %';
+function playoffs(w) {
+  const P = w.playoffs_chancen;
+  $('playoffs').hidden = !P;
+  if (!P) return;
+  const fest = P.restwochen === 0;
+  $('poVor').textContent = fest ? `Die reguläre Saison ist vorbei, die besten ${P.plaetze} spielen um den Titel.`
+    : `Die restlichen ${P.restwochen === 1 ? 'Matchups der letzten Woche' : P.restwochen + ' Wochen'} der regulären Saison wurden 5.000-mal durchgespielt, mit dem echten Spielplan und den Teams, wie sie nach Woche ${w.nr} dastehen. ${P.plaetze} Teams kommen in die Playoffs, die Divisionssieger sind sicher dabei.`;
+  $('po').innerHTML = `<div class="leg"><span>Team</span><span class="bahnkopf"></span><span>Playoffs</span><span></span><span>Titel</span></div>` + P.liste.map(z => {
+    const d = z.vorher == null ? 0 : Math.round((z.playoffs - z.vorher) * 100);
+    return `<div><span class="name">${esc(team(z.id))}</span><span class="bahn"><i style="width:${z.playoffs * 100}%"></i></span><span class="eng">${esc(prozent(z.playoffs, fest))}</span>
+      ${d ? `<span class="zug ${d > 0 ? 'auf' : 'ab'}" role="img" aria-label="${Math.abs(d)} Prozentpunkte ${d > 0 ? 'mehr' : 'weniger'} als in der Vorwoche">${Math.abs(d)}</span>` : '<span></span>'}<span class="titel">${esc(prozent(z.titel))}</span></div>`;
+  }).join('');
+}
+function vorschau(w) {
+  const V = w.vorschau;
+  $('vorschau').hidden = !V || !V.duelle.length;
+  if (!V) return;
+  $('vorKopf').textContent = `Vorschau auf Woche ${V.nr}`;
+  $('quote').hidden = !V.bilanz.gesamt;
+  $('quote').innerHTML = `<span class="marke">Bisher richtig getippt: ${V.bilanz.richtig} von ${V.bilanz.gesamt} Matchups</span>`;
+  const seite = (t, c) => `<div><h3>${esc(team(t.id))}</h3><p class="eng num">${Math.round(c * 100)} %</p></div>`;
+  const info = t => `<p class="klein num">etwa ${spiele(t.spiele)}${punkte() ? `<br>rund ${zahl(Math.round(t.punkte / 10) * 10)} Punkte` : ''}</p>`;
+  $('duelle2').innerHTML = V.duelle.map(d => `<article class="tipp"><div class="seiten">${seite(d.a, d.chance)}${seite(d.b, 1 - Math.round(d.chance * 100) / 100)}</div>
+    <div class="waage"><i style="width:${d.chance * 100}%"></i><u></u></div><div class="seiten">${info(d.a)}${info(d.b)}</div></article>`).join('');
 }
 
 /* ---- Woche wechseln */
@@ -397,7 +464,7 @@ async function zeige(nr) {
   feld(w.matchups[w.hauptspiel ?? 0]);
   $('duelle').innerHTML = w.matchups.map(duell).join('');
   $('titel').innerHTML = w.titel.map(t => `<div><h3>${esc(t.titel)}</h3><p class="wert eng num">${esc(t.wert)}</p><p class="wer">${esc(t.wer)}</p><p class="was">${esc(t.text)}</p></div>`).join('');
-  powerRanking(w); check(w); trades(w); glueckErklaeren(w);
+  powerRanking(w); check(w); trades(w); glueckErklaeren(w); tabelle(w); playoffs(w); vorschau(w);
   document.title = `Woche ${nr}, ${I.liga}`;
 }
 const ausHash = () => { const n = +(location.hash.match(/^#woche-(\d+)$/)?.[1] ?? 0); return I.wochen.some(w => w.nr === n) ? n : I.wochen.at(-1).nr; };
@@ -413,7 +480,7 @@ const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').va
     if (!I.wochen.length) {
       $('schlagzeile').textContent = 'Noch ist keine Woche fertig';
       $('text').textContent = 'Der erste Report erscheint, sobald das erste Matchup vorbei ist.';
-      ['matchups', 'titelteil', 'powerteil', 'check', 'tradeteil', 'tabelle', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
+      ['matchups', 'titelteil', 'powerteil', 'check', 'tradeteil', 'tabelle', 'playoffs', 'vorschau', 'feld'].forEach(x => $(x).setAttribute('hidden', ''));
       document.querySelector('.wahl').hidden = true;
       return;
     }
@@ -423,7 +490,6 @@ const schritt = d => { const i = I.wochen.findIndex(w => w.nr === +$('woche').va
     $('weiter').onclick = () => schritt(1);
     $('mehrTrades').onclick = () => { alleTrades = true; zeige(+$('woche').value); };
     addEventListener('hashchange', () => zeige(ausHash()));
-    tabelle();
     await zeige(ausHash());
   } catch (f) {
     $('schlagzeile').textContent = 'Der Report lädt gerade nicht';

@@ -44,6 +44,7 @@ class BeispielESPN:
         self.r = random.Random(23)
         self.kategorien, self.tage_melden = kategorien, tage_melden
         self.heute = (HEUTE - START).days + 1
+        self.trades_bis = self.heute
         self._welt()
 
     # ---- Welt erfinden
@@ -128,7 +129,7 @@ class BeispielESPN:
         self._schedule()
 
     def _statline(self, p, tag):
-        r = self.r
+        r = random.Random(f"{p['name']}{tag}")
         ziel = max(4, r.gauss(p["staerke"] + p["form"].get(tag, 0), p["staerke"] * 0.3))
         f = ziel / 40
         reb, ast = round(8 * f * r.uniform(0.5, 1.5)), round(5 * f * r.uniform(0.4, 1.6))
@@ -257,14 +258,16 @@ class BeispielESPN:
             "status": {"currentMatchupPeriod": self._woche(self.heute), "firstScoringPeriod": 1, "finalScoringPeriod": TAGE},
             "settings": {
                 "name": "Beispiel-Liga",
-                "scheduleSettings": {"matchupPeriods": {str(w): [w] for w in range(1, 25)}, "periodTypeId": 2},
+                "scheduleSettings": {"matchupPeriods": {str(w): [w] for w in range(1, 25)}, "periodTypeId": 2,
+                                     "matchupPeriodCount": 19, "playoffTeamCount": 6,
+                                     "playoffMatchupPeriodLengthByRound": {"1": 1, "2": 1, "3": 2}},
                 "rosterSettings": {"lineupSlotCounts": {"0": 1, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "11": 3, "12": 3, "13": 1},
                                    "lineupSlotStatLimits": {"15": {"limitValue": 5.714285714285714, "statId": 42}}},
                 "scoringSettings": {
                     "scoringType": "H2H_MOST_CATEGORIES" if self.kategorien else "H2H_POINTS",
                     "scoringItems": [{"statId": s, "isReverseItem": s == 11, "points": 1.0}
                                      for s in (0, 6, 3, 2, 1, 17, 19, 20, 11)]}},
-            "teams": [{"id": i, "name": n, "abbrev": k, "playoffSeed": folge.index(i) + 1,
+            "teams": [{"id": i, "name": n, "abbrev": k, "divisionId": i % 2, "playoffSeed": folge.index(i) + 1,
                        "record": {"overall": {"wins": rekord[i][0], "losses": rekord[i][1], "ties": 0}},
                        "transactionCounter": {"trades": sum(any(i in w[:2] for w in wege) for _, wege in self.trades)},
                        "roster": {"entries": [self._eintrag(p, 0, []) for p in self.kader_tag[self.heute][i]]}}
@@ -283,11 +286,14 @@ class BeispielESPN:
         stats.append({"id": f"10{SAISON}", "scoringPeriodId": 0, "seasonId": SAISON, "statSourceId": 1, "statSplitTypeId": 0,
                       "stats": {"0": 1500.0, "42": 60.0}, "appliedAverage": self.spieler[pid]["staerke"],
                       "appliedTotal": self.spieler[pid]["staerke"] * 60})
+        if pid % 7:  # jeder siebte ist ein Rookie ohne Vorsaison
+            stats.append({"id": f"00{SAISON - 1}", "scoringPeriodId": 0, "seasonId": SAISON - 1, "statSourceId": 0, "statSplitTypeId": 0,
+                          "stats": {"0": 1400.0, "42": 70.0}, "appliedTotal": self.spieler[pid]["staerke"] * 66})
         stats += [self._stat(pid, t) for t in range(1, self.heute) if t in self.spielplan[self.spieler[pid]["club"]]]
         return {"id": pid, "player": {"id": pid, "fullName": self.spieler[pid]["name"], "stats": stats,
                                       "proTeamId": self.spieler[pid]["club"], "eligibleSlots": [pid % 5, 5 if pid % 5 < 2 else 6, 11, 12, 13]}}
 
-    def get_player_card(self, ids, _):
+    def get_player_card(self, ids, _, zusatz=()):
         return {"players": [self._karte(p) for p in ids]}
 
     def league_get(self, params=None, headers=None, extend=""):
@@ -297,7 +303,7 @@ class BeispielESPN:
                 return {"topics": []}
             return {"topics": [{"date": ms(START + dt.timedelta(tag - 1), 12), "messages": [
                 {"messageTypeId": 244, "from": v, "to": n, "targetId": p} for v, n, p in wege]}
-                for tag, wege in reversed(self.trades)]}
+                for tag, wege in reversed(self.trades) if tag <= self.trades_bis]}
         if params["view"] == "kona_player_info":
             vergeben = {p for x in self.kader_tag[self.heute].values() for p in x}
             return {"players": [self._karte(p) for p in self.spieler if p not in vergeben]}

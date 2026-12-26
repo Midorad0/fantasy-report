@@ -12,7 +12,7 @@ einzelner Spieler bringen dagegen nichts, deshalb zählt bei Spielern der Saison
 
 ANTEIL_KADER = 0.5
 WOCHEN = (3, 2, 1)  # Gewicht der letzten drei Wochen, neueste zuerst
-VORSPRUNG = 10      # So viele Spiele zählt die ESPN-Prognose beim Spielerniveau mit
+VORSPRUNG = 10      # So viele Spiele zählt der Startwert (ESPN-Prognose oder Vorsaison) beim Niveau mit
 HORIZONT = 3        # Kader über so viele Wochen Spielplan mitteln, damit er kein Glück ist
 
 # Wer die letzten n Clubspiele verpasst hat, spielt danach mit dieser Wahrscheinlichkeit
@@ -63,23 +63,27 @@ class Kaderrechner:
 
         return [p for p in kandidaten if setzen(p, set())]
 
-    def pro_woche(self, kader, tag, status=None):
-        """Erwartete Punkte pro Woche, gemittelt über die nächsten Wochen."""
+    def punkte(self, kader, tag, tage, status=None):
+        """Erwartete Punkte und Spiele an diesen Tagen, mit dem Wissen vom Tag tag."""
         status = status or {}
         chance = {p: self.spielt(p, tag, status.get(p)) for p in kader}
         erwartet = {p: self.niveau(p, tag) * chance[p] for p in kader}
-        summe = 0
-        for w in range(HORIZONT):
-            spiele = 0
-            for d in range(tag + 1 + 7 * w, tag + 8 + 7 * w):
-                if self.limit and spiele >= self.limit:
-                    break
-                dabei = sorted((p for p in kader if d in self.plan.get(self.spieler[p]["club"], ())),
-                               key=lambda p: -erwartet[p])
-                for p in self.aufstellung(dabei):
-                    summe += erwartet[p]
-                    spiele += chance[p]
-        return summe / HORIZONT
+        limit = self.limit and self.limit * max(1, round(len(tage) / 7))
+        summe = spiele = 0
+        for d in tage:
+            if limit and spiele >= limit:
+                break
+            dabei = sorted((p for p in kader if d in self.plan.get(self.spieler[p]["club"], ())),
+                           key=lambda p: -erwartet[p])
+            for p in self.aufstellung(dabei):
+                summe += erwartet[p]
+                spiele += chance[p]
+        return summe, spiele
+
+    def pro_woche(self, kader, tag, status=None):
+        """Erwartete Punkte pro Woche, gemittelt über die nächsten Wochen."""
+        return sum(self.punkte(kader, tag, range(tag + 1 + 7 * w, tag + 8 + 7 * w), status)[0]
+                   for w in range(HORIZONT)) / HORIZONT
 
 
 def ergebnis_index(punkte_je_woche, team):

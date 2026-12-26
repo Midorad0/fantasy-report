@@ -24,10 +24,15 @@ Ab dann läuft alles von selbst.
 - **Falsche Saison:** Unter Settings → Secrets and variables → Actions → Variables eine Variable `SEASON` anlegen. 2027 steht für die Saison 2026/27.
 - **Alte Wochen neu berechnen:** Beim manuellen Start „Alle Wochen neu berechnen“ ankreuzen.
 
+## Das Archiv kennt die Zukunft nicht
+
+Jede Woche wird so gerechnet, als wäre es der Montag danach, und bleibt dann so stehen. In `stand-XX.json` liegt, was sich später nicht mehr nachschlagen lässt: Kader, Verletzungsmeldungen und ESPN-Prognosen von diesem Montag. `tests/test_kein_blick_in_die_zukunft.py` prüft, dass spätere Daten an einer alten Woche nichts ändern.
+
 ## Was wo steht
 
 - `report.py` holt und rechnet. Die Grenzen für die Trade-Noten stehen oben bei `NOTEN`.
 - `power.py` berechnet das Power-Ranking (halb Kader, halb Ergebnisse der letzten drei Wochen).
+- `ausblick.py` rechnet Playoff-Chancen und die Vorschau auf die nächste Woche.
 - `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
 - `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
 - Die Schrift Sofia Sans liegt mit im Repo (Lizenz: SIL Open Font License), damit die Seite nichts von fremden Servern lädt.

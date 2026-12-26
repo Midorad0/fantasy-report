@@ -30,6 +30,7 @@ from espn_api.requests.espn_requests import (
     EspnFantasyRequests,
 )
 
+import ausblick
 import power
 
 DATEN = Path(os.environ.get("DATEN_ORDNER", Path(__file__).parent / "docs" / "data"))
@@ -51,6 +52,8 @@ GEWICHTE = {"0": 1, "6": 1.2, "3": 1.5, "2": 3, "1": 3, "11": -1, "17": 0.5}
 
 # Trade-Noten: Anteil am Gesamtwert des Trades, ab dem es die Note gibt.
 NOTEN = [(0.65, 1), (0.54, 2), (0.46, 3), (0.38, 4), (0.28, 5), (0, 6)]
+VERSION = 3  # Hochzählen, wenn sich die Auswertung ändert: dann werden alle Wochen neu gerechnet
+
 VORLAUF = 5  # So viele Spiele zählt der Schnitt von vor dem Trade mit
 ERSATZ = 0.85  # Vergleichswert: dieser Anteil vom Schnitt der zehn besten freien Spieler
 
@@ -112,7 +115,8 @@ class Liga:
         self.teams = {t["id"]: t for t in self.roh["teams"]}
         self.plan = {}  # Club -> Tage mit Spiel
         self.versatz = self._versatz()
-        self.kartei = {}
+        self.kartei = {}      # Spieler-ID -> Spielerkarte
+        self.kader_ende = {}  # Woche -> Kader am letzten Tag
 
     # ---- Kalender: ESPN zählt Tage durch (Tag 1 = Saisonstart)
 
@@ -143,14 +147,17 @@ class Liga:
                 for tag in (m.get(seite) or {}).get("pointsByScoringPeriod") or {}:
                     tage[m["matchupPeriodId"]].add(int(tag))
         # Manche Kategorien-Ligen liefern keine Tage: dann über Kalenderwochen.
-        perioden = self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {})
+        for mp in self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {}):
+            if int(mp) not in tage:
+                tage[int(mp)] = set(self.kalendertage(int(mp)))
+        return {mp: sorted(t) for mp, t in tage.items() if t}
+
+    def kalendertage(self, mp):
+        """Alle Tage eines Matchups nach Kalender (Montag bis Sonntag), auch für die Zukunft."""
+        wochen = self.roh["settings"]["scheduleSettings"].get("matchupPeriods", {}).get(str(mp), [])
         start = (self.datum(1).toordinal() - 1) // 7
-        for tag in range(1, self.letzter_tag + 1):
-            woche = (self.datum(tag).toordinal() - 1) // 7 - start + 1
-            for mp, wochen in perioden.items():
-                if int(mp) not in tage and woche in wochen:
-                    tage[-int(mp)].add(tag)
-        return {abs(mp): sorted(t) for mp, t in tage.items()}
+        return [tag for tag in range(1, self.letzter_tag + 1)
+                if (self.datum(tag).toordinal() - 1) // 7 - start + 1 in wochen]
 
     def fertige_matchups(self):
         aktuell = self.status["currentMatchupPeriod"]
@@ -174,7 +181,8 @@ class Liga:
     def spielerkarten(self, ids):
         fehlt = sorted(set(ids) - set(self.kartei))
         for i in range(0, len(fehlt), 40):
-            for k in self.espn.get_player_card(fehlt[i:i + 40], self.letzter_tag)["players"]:
+            for k in self.espn.get_player_card(
+                    fehlt[i:i + 40], self.letzter_tag, [f"00{self.saison - 1}"])["players"]:
                 self.kartei[k.get("id") or k["player"]["id"]] = k
         return {i: self.kartei[i] for i in ids if i in self.kartei}
 
@@ -307,6 +315,8 @@ def werte_woche_aus(liga, mp, tage):
                 t = seiten.setdefault(s["teamId"], {"spieler": {}, "bank": 0, "bestes": None})
                 t["roh"] = s
                 kader = (s.get("rosterForCurrentScoringPeriod") or {}).get("entries", [])
+                if tag == tage[-1]:
+                    liga.kader_ende.setdefault(mp, {})[s["teamId"]] = [e["playerId"] for e in kader]
                 for e in kader:
                     p = e["playerPoolEntry"]["player"]
                     stat = next((x for x in p.get("stats", [])
@@ -525,7 +535,12 @@ def erzaehle(liga, w):
     return kopf, " ".join(saetze), held
 
 
-# ---------------------------------------------------------------- Trades benoten
+# ---------------------------------------------------------------- Was wusste man damals?
+#
+# Jede Woche ist so gerechnet, als wäre es der Montag danach. Spielerwerte zählen nur bis
+# zum letzten Tag der Woche. Was sich nicht zurückrechnen lässt (Verletzungsstatus,
+# ESPN-Prognosen), wird am Montag in stand-XX.json festgehalten. Für Wochen, die erst
+# später berechnet wurden, gelten stattdessen verpasste Spiele und die Vorsaison.
 
 def tageswerte(liga, karte):
     werte = {}
@@ -536,61 +551,136 @@ def tageswerte(liga, karte):
     return werte
 
 
-def saisonschnitt(liga, spieler):
+def saisonschnitt(liga, spieler, saison, quelle=0, mindestens=1):
+    """Schnitt pro Spiel über eine ganze Saison. quelle 0 = echte Werte, 1 = ESPN-Prognose"""
     for s in spieler.get("stats", []):
-        if s.get("statSourceId") == 0 and s.get("statSplitTypeId") == 0 and s.get("seasonId") == liga.saison:
+        if s.get("statSourceId") == quelle and s.get("statSplitTypeId") == 0 and s.get("seasonId") == saison:
             spiele = (s.get("stats") or {}).get("42") or 0
-            if spiele >= 5:
+            if spiele >= mindestens:
                 return liga.wert(s) / spiele
+            if quelle == 1:
+                return s.get("appliedAverage") or None
     return None
 
 
 def prognose(liga, spieler):
-    """ESPNs Vorhersage pro Spiel, für alle, die diese Saison kaum gespielt haben."""
-    for s in spieler.get("stats", []):
-        if s.get("statSourceId") == 1 and s.get("statSplitTypeId") == 0 and s.get("seasonId") == liga.saison:
-            spiele = (s.get("stats") or {}).get("42") or 0
-            return liga.wert(s) / spiele if spiele else (s.get("appliedAverage") or None)
-    return None
+    return saisonschnitt(liga, spieler, liga.saison, quelle=1)
 
 
-def ersatzniveau(liga):
-    """Was ein ordentlicher freier Spieler bringt. Nur was darüber liegt, ist im Trade etwas wert."""
-    werte = [saisonschnitt(liga, p["player"]) for p in liga.freie_spieler()]
-    beste = sorted((w for w in werte if w), reverse=True)[:10]
+def kader_am_ende(liga, nr, bis, meldungen):
+    """Kader am letzten Tag der Woche, Trades vom Wochenende eingerechnet."""
+    kader = {t: list(ids) for t, ids in liga.kader_ende[nr].items()}
+    for t, team in liga.teams.items():  # Teams ohne Matchup (Freilos in den Playoffs)
+        kader.setdefault(t, [e["playerId"] for e in (team.get("roster") or {}).get("entries", [])])
+    for t in meldungen:
+        if 0 <= bis - liga.tag(liga.datum_us(t["datum"])) <= 1:
+            for von, nach, pid in t["wege"]:
+                if pid in kader[von] and pid not in kader[nach]:
+                    kader[von].remove(pid)
+                    kader[nach].append(pid)
+    return kader
+
+
+def festhalten(liga, nr, bis, meldungen, live):
+    kader = kader_am_ende(liga, nr, bis, meldungen)
+    stand = {"kader": {str(t): ids for t, ids in kader.items()}, "status": {}, "prognose": {}}
+    if live:
+        alle = {p for ids in kader.values() for p in ids} | {w[2] for t in meldungen for w in t["wege"]}
+        for pid, karte in liga.spielerkarten(alle).items():
+            p = karte["player"]
+            if p.get("injuryStatus") not in (None, "ACTIVE"):
+                stand["status"][str(pid)] = p["injuryStatus"]
+            wert = prognose(liga, p)
+            if wert:
+                stand["prognose"][str(pid)] = rund(wert)
+    return stand
+
+
+def kaderrechner(liga, stand):
+    spieler = {}
+    for pid, karte in liga.kartei.items():
+        p = karte["player"]
+        start = (stand["prognose"].get(str(pid)) or saisonschnitt(liga, p, liga.saison - 1, mindestens=20)
+                 or prognose(liga, p))
+        spieler[pid] = {"name": re.sub(r"\s+", " ", p["fullName"]), "club": p.get("proTeamId"),
+                        "slots": p.get("eligibleSlots") or [], "prognose": start, "tage": tageswerte(liga, karte)}
+    return power.Kaderrechner(spieler, liga.plan, *liga.plaetze())
+
+
+def leistungen(liga, wochen):
+    return [{t["id"]: t["score"] if liga.punkte_liga else t["schnitt"] * t["spiele"]
+             for m in w["matchups"] for t in (m["a"], m["b"])} for w in wochen]
+
+
+def rueckblick(liga, wochen, stand, meldungen):
+    """Alles, was mehr als diese eine Woche braucht, mit dem Wissen vom Ende der letzten Woche in der Liste."""
+    w = wochen[-1]
+    tag = liga.tag(dt.date.fromisoformat(w["bis"]))
+    rechner = kaderrechner(liga, stand)
+    kader = {int(t): [p for p in ids if p in rechner.spieler] for t, ids in stand["kader"].items()}
+    status = {int(p): s for p, s in stand["status"].items()}
+    if stand["status"]:  # Montags festgehalten: Wer nicht auf der Liste steht, war fit gemeldet
+        status = {p: status.get(p, "ACTIVE") for ids in kader.values() for p in ids}
+    davor = wochen[-2] if len(wochen) > 1 else {}
+
+    w["check"] = spiele_check(wochen)
+    w["trades"] = bewerte_trades(liga, wochen, meldungen, rechner, kader, tag)
+    w["tabelle"] = tabelle(liga, wochen)
+
+    punkte = leistungen(liga, wochen)
+    liste = power.rangliste(rechner, kader, tag, punkte, status)
+    plaetze = {z["id"]: z["platz"] for z in davor.get("power", {}).get("liste", [])}
+    for z in liste:
+        z["vorher"] = plaetze.get(z["id"])
+    w["power"] = {"stand": w["bis"], "liste": liste}
+
+    w["vorschau"] = vorschau(liga, wochen, rechner, kader, status, tag)
+    w["playoffs_chancen"] = playoff_chancen(liga, w, liste, davor)
+
+
+# ---------------------------------------------------------------- Trades benoten
+
+def ersatzniveau(rechner, kader, tag):
+    """Was ein ordentlicher freier Spieler damals brachte. Nur was darüber liegt, ist im Trade etwas wert."""
+    vergeben = {p for ids in kader.values() for p in ids}
+    beste = sorted((rechner.niveau(p, tag) for p, s in rechner.spieler.items()
+                    if p not in vergeben and sum(d <= tag for d in s["tage"]) >= 3), reverse=True)[:10]
     return ERSATZ * sum(beste) / len(beste) if beste else 0
 
 
-def bewerte_trades(liga, wochen):
-    meldungen = liga.trade_meldungen()
-    if not meldungen:
-        return []
-    karten = liga.spielerkarten({w[2] for t in meldungen for w in t["wege"]})
-    ersatz = ersatzniveau(liga)
+def bewerte_trades(liga, wochen, meldungen, rechner, kader, heute):
+    """Alle Trades bis zum Tag heute, benotet mit den Leistungen bis zum Tag heute."""
+    ersatz = ersatzniveau(rechner, kader, heute)
     trades = []
     for t in meldungen:
-        tag = liga.tag(liga.datum_us(t["datum"]))
+        datum = liga.datum_us(t["datum"])
+        tag = liga.tag(datum)
+        if tag > heute:
+            continue
         spieler = {}
         for _, _, pid in t["wege"]:
-            karte = karten.get(pid)
-            if not karte:
+            s = rechner.spieler.get(pid)
+            if not s:
                 spieler[pid] = {"name": "Unbekannt", "vorher": 0, "prognose": False,
-                                "seit": None, "spiele": 0, "wert": 0, "ruf": 0}
+                                "seit": None, "spiele": 0, "moeglich": 0, "wert": 0, "ruf": 0}
                 continue
-            werte = tageswerte(liga, karte)
-            davor = [v for d, v in werte.items() if d <= tag]
-            danach = [v for d, v in werte.items() if d > tag]
-            vorher = (sum(davor) / len(davor) if len(davor) >= 3 else saisonschnitt(liga, karte["player"]))
-            geschaetzt = None if vorher else prognose(liga, karte["player"])
-            vorher = vorher or geschaetzt or (sum(werte.values()) / len(werte) if werte else 0)
+            davor = [v for d, v in s["tage"].items() if d <= tag]
+            danach = [v for d, v in s["tage"].items() if tag < d <= heute]
+            geschaetzt = len(davor) < 3
+            vorher = rechner.niveau(pid, tag) if geschaetzt else sum(davor) / len(davor)
             niveau = (sum(danach) + VORLAUF * vorher) / (len(danach) + VORLAUF)
+            # Wer nicht spielt, bringt nichts: Es zählen die echten Spiele. Nur kurz nach dem
+            # Trade gibt es einen Puffer, der nach zehn möglichen Spielen aufgebraucht ist.
+            moeglich = max(len(danach), sum(tag < d <= heute for d in rechner.plan.get(s["club"], ())))
+            zaehlt = len(danach) + max(0, VORLAUF - moeglich / 2)
             spieler[pid] = {
-                "name": re.sub(r"\s+", " ", karte["player"]["fullName"]),
+                "name": s["name"],
                 "vorher": rund(vorher),
-                "prognose": bool(geschaetzt),
+                "prognose": geschaetzt,
                 "seit": rund(sum(danach) / len(danach)) if danach else None,
                 "spiele": len(danach),
-                "wert": max(0, niveau - ersatz) * (len(danach) + VORLAUF),
+                "moeglich": moeglich,
+                "wert": max(0, niveau - ersatz) * zaehlt,
                 "ruf": max(0, vorher - ersatz * 0.5),
             }
         seiten = []
@@ -604,25 +694,34 @@ def bewerte_trades(liga, wochen):
                 "note": next(note for grenze, note in NOTEN if anteil >= grenze),
                 "anteil": round(anteil, 3),
                 "bilanz": rund(plus - minus),
-                "bekommt": [{k: p[k] for k in ("name", "vorher", "prognose", "seit", "spiele")} for p in rein],
+                "bekommt": [{k: p[k] for k in ("name", "vorher", "prognose", "seit", "spiele", "moeglich")} for p in rein],
             })
         seiten.sort(key=lambda s: -s["bilanz"])
-        spiele_seit = [p["spiele"] for p in spieler.values()]
-        datum = liga.datum_us(t["datum"])
         trades.append({
             "datum": datum.isoformat(),
-            "woche": next((w["nr"] for w in wochen if w["von"] <= datum.isoformat() <= w["bis"]), None),
-            "vorlaeufig": (liga.datum(min(liga.heute, liga.letzter_tag)) - datum).days < 14,
+            "woche": next(w["nr"] for w in wochen if datum.isoformat() <= w["bis"]),
+            "vorlaeufig": heute - tag < 14,
             "groesse": rund(sum(p["ruf"] for p in spieler.values())),
             "seiten": seiten,
-            "text": trade_text(liga, seiten, max(spiele_seit, default=0)),
+            "text": trade_text(liga, seiten, max((p["spiele"] for p in spieler.values()), default=0), spieler.values()),
         })
     trades.sort(key=lambda t: t["datum"], reverse=True)
-    max(trades, key=lambda t: t["groesse"])["blockbuster"] = True
+    if trades:
+        max(trades, key=lambda t: t["groesse"])["blockbuster"] = True
     return trades
 
 
-def trade_text(liga, seiten, spiele):
+def trade_text(liga, seiten, spiele, spieler):
+    satz = trade_urteil(liga, seiten, spiele)
+    # Lange Ausfälle gehören dazu, sonst sieht der Schnitt besser aus, als der Trade war.
+    selten = [p for p in spieler if 0 < p["spiele"] < p["moeglich"] / 2 and p["moeglich"] >= 5]
+    if selten and spiele >= 3:
+        p = max(selten, key=lambda p: p["ruf"])
+        satz += f" {p['name']} war seitdem nur in {p['spiele']} von {p['moeglich']} Spielen dabei."
+    return satz
+
+
+def trade_urteil(liga, seiten, spiele):
     oben, unten = seiten[0], seiten[-1]
     a, b = liga.teamname(oben["id"]), liga.teamname(unten["id"])
     if spiele == 0:
@@ -645,40 +744,62 @@ def trade_text(liga, seiten, spiele):
     return f"Eng beieinander, mit kleinem Vorteil für {a}."
 
 
-# ---------------------------------------------------------------- Power-Ranking
+# ---------------------------------------------------------------- Ausblick
 
-def power_ranking(liga, wochen, aktuell):
-    """Ranking nach der letzten Woche in der Liste. aktuell: mit den Kadern und Verletzungen von heute."""
-    nr = wochen[-1]["nr"]
-    status = {}
-    if aktuell:
-        tag = min(liga.heute - 1, liga.letzter_tag)
-        kader = {}
-        for tid, t in liga.teams.items():
-            eintraege = (t.get("roster") or {}).get("entries", [])
-            kader[tid] = [e["playerId"] for e in eintraege]
-            for e in eintraege:
-                status[e["playerId"]] = e["playerPoolEntry"]["player"].get("injuryStatus")
-    else:  # frühere Wochen: Kader vom ersten Tag der Folgewoche
-        folge = liga.tage_je_matchup()[nr + 1][0]
-        tag = folge - 1
-        kader = {m[ort]["teamId"]: [e["playerId"] for e in m[ort]["rosterForCurrentScoringPeriod"]["entries"]]
-                 for m in liga.box(nr + 1, folge) for ort in ("home", "away") if m.get(ort)}
-    spieler = {}
-    for pid, karte in liga.spielerkarten({p for ids in kader.values() for p in ids}).items():
-        p = karte["player"]
-        spieler[pid] = {"name": re.sub(r"\s+", " ", p["fullName"]), "club": p.get("proTeamId"),
-                        "slots": p.get("eligibleSlots") or [], "prognose": prognose(liga, p),
-                        "tage": tageswerte(liga, karte)}
-    kader = {t: [p for p in ids if p in spieler] for t, ids in kader.items()}
-    leistung = [{t["id"]: t["score"] if liga.punkte_liga else t["schnitt"] * t["spiele"]
-                 for m in w["matchups"] for t in (m["a"], m["b"])} for w in wochen]
-    rechner = power.Kaderrechner(spieler, liga.plan, *liga.plaetze())
-    liste = power.rangliste(rechner, kader, tag, leistung, status)
-    davor = {z["id"]: z["platz"] for z in ((wochen[-2].get("power") or {}).get("liste", []) if len(wochen) > 1 else [])}
-    for z in liste:
-        z["vorher"] = davor.get(z["id"])
-    return {"stand": liga.datum(tag + 1 if aktuell else tag).isoformat(), "liste": liste}
+def vorschau(liga, wochen, rechner, kader, status, tag):
+    """Favoriten für die nächste Woche und wie oft die Vorschau bisher richtig lag."""
+    richtig = gesamt = 0
+    for alt, neu in zip(wochen, wochen[1:]):
+        getippt = {frozenset((d["a"]["id"], d["b"]["id"])): d["a"]["id"]
+                   for d in (alt.get("vorschau") or {}).get("duelle", [])}
+        for m in neu["matchups"]:
+            tipp = getippt.get(frozenset((m["a"]["id"], m["b"]["id"])))
+            if tipp and not m["unentschieden"]:
+                gesamt += 1
+                richtig += tipp == m["a"]["id"]
+
+    nr = wochen[-1]["nr"] + 1
+    paare = [(m["home"]["teamId"], m["away"]["teamId"]) for m in liga.roh["schedule"]
+             if m["matchupPeriodId"] == nr and m.get("home") and m.get("away")]
+    tage = liga.kalendertage(nr)
+    if not paare or not tage:
+        return None
+    erwartet = ausblick.naechste_woche(rechner, kader, tag, tage, status, leistungen(liga, wochen))
+    duelle = []
+    for x, y in paare:
+        if x not in erwartet or y not in erwartet:
+            continue
+        chance = ausblick.siegchance(erwartet[x]["index"], erwartet[y]["index"])
+        if chance < 0.5:
+            x, y, chance = y, x, 1 - chance
+        duelle.append({"chance": round(chance, 3), **{
+            k: {"id": t, "spiele": round(erwartet[t]["spiele"]), "punkte": round(erwartet[t]["punkte"])}
+            for k, t in (("a", x), ("b", y))}})
+    duelle.sort(key=lambda d: d["chance"])
+    return {"nr": nr, "von": liga.datum(tage[0]).isoformat(), "bis": liga.datum(tage[-1]).isoformat(),
+            "duelle": duelle, "bilanz": {"richtig": richtig, "gesamt": gesamt}}
+
+
+def playoff_chancen(liga, w, liste, davor):
+    plan = liga.roh["settings"]["scheduleSettings"]
+    letzte, plaetze = plan.get("matchupPeriodCount") or 0, plan.get("playoffTeamCount") or 0
+    if w["nr"] > letzte or not plaetze:
+        return None
+    rest = defaultdict(list)
+    for m in liga.roh["schedule"]:
+        if w["nr"] < m["matchupPeriodId"] <= letzte and m.get("home") and m.get("away"):
+            rest[m["matchupPeriodId"]].append((m["home"]["teamId"], m["away"]["teamId"]))
+    laengen = plan.get("playoffMatchupPeriodLengthByRound") or {}
+    chancen = ausblick.saison_durchspielen(
+        staerke={z["id"]: z["power"] for z in liste},
+        tabelle={z["id"]: (z["ist"], z["punkte"] / w["nr"]) for z in w["tabelle"]},
+        gespielt=w["nr"], rest=[rest[k] for k in sorted(rest)], plaetze=plaetze,
+        divisionen={t: x.get("divisionId") for t, x in liga.teams.items()},
+        laengen=[laengen[k] for k in sorted(laengen, key=int)], zufall=w["nr"])
+    vorher = {z["id"]: z["playoffs"] for z in ((davor.get("playoffs_chancen") or {}).get("liste", []))}
+    zeilen = [{"id": t, **c, "vorher": vorher.get(t)} for t, c in chancen.items()]
+    zeilen.sort(key=lambda z: (-z["playoffs"], -z["titel"]))
+    return {"plaetze": plaetze, "restwochen": letzte - w["nr"], "liste": zeilen}
 
 
 # ---------------------------------------------------------------- Saison
@@ -704,24 +825,26 @@ def spiele_check(wochen):
 
 
 def tabelle(liga, wochen):
+    """Tabelle nach diesen Wochen: Siege, dann Gesamtpunkte (Kategorien-Ligen: gewonnene Kategorien)."""
     zeilen = []
-    for tid, t in liga.teams.items():
-        siege = soll = 0
+    for tid in liga.teams:
+        ist = soll = punkte = niederlagen = 0
         for w in wochen:
             for m in w["matchups"]:
                 if tid not in (m["a"]["id"], m["b"]["id"]):
                     continue
-                siege += 0.5 if m["unentschieden"] else m["a"]["id"] == tid
+                sieger = m["a"]["id"] == tid
+                ist += 0.5 if m["unentschieden"] else sieger
+                niederlagen += not m["unentschieden"] and not sieger
+                punkte += (m["a"] if sieger else m["b"])["score"]
                 r = w["alle"].get(tid) or w["alle"].get(str(tid))
                 soll += (r["siege"] + r["unentschieden"] / 2) / max(sum(r.values()), 1)
-        rekord = t["record"]["overall"]
-        zeilen.append({
-            "id": tid,
-            "platz": t.get("playoffSeed") or 0,
-            "siege": rekord["wins"], "niederlagen": rekord["losses"], "unentschieden": rekord["ties"],
-            "soll": rund(soll), "ist": rund(siege), "glueck": rund(siege - soll),
-        })
-    return sorted(zeilen, key=lambda z: z["platz"])
+        zeilen.append({"id": tid, "ist": ist, "niederlagen": niederlagen, "soll": rund(soll),
+                       "glueck": rund(ist - soll), "punkte": rund(punkte)})
+    zeilen.sort(key=lambda z: (-z["ist"], z["niederlagen"], -z["punkte"]))
+    for i, z in enumerate(zeilen, 1):
+        z["platz"] = i
+    return zeilen
 
 
 # ---------------------------------------------------------------- Ablauf
@@ -762,26 +885,47 @@ def main(beispiel=False):
 
     ordner = DATEN / str(saison)
     fertig = liga.fertige_matchups()
-    wochen = []
-    for mp, tage in fertig.items():
-        pfad = ordner / f"woche-{mp:02d}.json"
-        woche = lies(pfad)
-        # Die letzte Woche immer neu holen: ESPN korrigiert Stats manchmal nachträglich.
-        neu = woche is None or mp == max(fertig) or os.environ.get("ALLES_NEU") == "1"
-        if neu:
-            print(f"Woche {mp}: {liga.datum(tage[0])} bis {liga.datum(tage[-1])}")
-            woche = werte_woche_aus(liga, mp, tage)
-        wochen.append(woche)
-        if neu or "power" not in woche:
-            woche["power"] = power_ranking(liga, wochen, aktuell=mp == max(fertig))
-            schreibe(pfad, woche)
-
-    trades, trade_fehler = [], False
+    trade_fehler, meldungen = False, []
     try:
-        trades = bewerte_trades(liga, wochen)
+        meldungen = liga.trade_meldungen()
     except ESPNAccessDenied:
         trade_fehler = True
         print("::warning::Die Trades sind nur mit gültigen Cookies lesbar, der Rest ist fertig.")
+
+    # 1. Welche Wochen fehlen? Fertige bleiben, wie sie sind. Nur direkt nach dem Wochenende
+    #    wird die letzte noch einmal geholt, weil ESPN Stats manchmal nachträglich korrigiert.
+    wochen, offen, neu = [], {}, set()
+    for mp, tage in fertig.items():
+        woche, stand = lies(ordner / f"woche-{mp:02d}.json"), lies(ordner / f"stand-{mp:02d}.json")
+        frisch = mp == max(fertig) and liga.heute - tage[-1] <= 3
+        if (neu or woche is None or stand is None or frisch or woche.get("version") != VERSION
+                or os.environ.get("ALLES_NEU") == "1"):
+            print(f"Woche {mp}: {liga.datum(tage[0])} bis {liga.datum(tage[-1])}")
+            woche = werte_woche_aus(liga, mp, tage)
+            woche["version"] = VERSION
+            offen[mp] = (stand, frisch)
+            neu.add(mp)
+        wochen.append(woche)
+
+    # 2. Spielerkarten für alle, die irgendwo gebraucht werden
+    if neu:
+        gebraucht = {p for k in liga.kader_ende.values() for ids in k.values() for p in ids}
+        gebraucht |= {w[2] for t in meldungen for w in t["wege"]}
+        gebraucht |= {p.get("id") or p["player"]["id"] for p in liga.freie_spieler()}
+        gebraucht |= {e["playerId"] for t in liga.teams.values() for e in (t.get("roster") or {}).get("entries", [])}
+        liga.spielerkarten(gebraucht)
+
+    # 3. Der Reihe nach auswerten, jede Woche nur mit dem Wissen von damals
+    for i, w in enumerate(wochen):
+        if w["nr"] not in neu:
+            continue
+        stand, frisch = offen[w["nr"]]
+        bis = liga.tag(dt.date.fromisoformat(w["bis"]))
+        if stand is None:
+            stand = festhalten(liga, w["nr"], bis, meldungen, live=frisch)
+        rueckblick(liga, wochen[:i + 1], stand, meldungen)
+        schreibe(ordner / f"woche-{w['nr']:02d}.json", w)
+        schreibe(ordner / f"stand-{w['nr']:02d}.json", stand)
 
     schreibe(DATEN / "index.json", {
         "beispiel": beispiel,
@@ -791,12 +935,9 @@ def main(beispiel=False):
         "typ": "punkte" if liga.punkte_liga else "kategorien",
         "teams": {str(i): {"name": liga.teamname(i), "kurz": t.get("abbrev", "")} for i, t in liga.teams.items()},
         "wochen": [{"nr": w["nr"], "von": w["von"], "bis": w["bis"]} for w in wochen],
-        "check": spiele_check(wochen),
-        "tabelle": tabelle(liga, wochen),
-        "trades": trades,
         "tradeFehler": trade_fehler,
     })
-    bericht = f"Fertig: {len(wochen)} Wochen, {len(trades)} Trades."
+    bericht = f"Fertig: {len(wochen)} Wochen ({len(neu)} neu berechnet), {len(wochen[-1]['trades']) if wochen else 0} Trades."
     print(bericht)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
