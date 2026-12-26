@@ -28,6 +28,14 @@ Ab dann läuft alles von selbst.
 
 Jede Woche wird so gerechnet, als wäre es der Montag danach, und bleibt dann so stehen. In `stand-XX.json` liegt, was sich später nicht mehr nachschlagen lässt: Kader, Verletzungsliste mit Rückkehrterminen und ESPN-Prognosen von diesem Montag. `tests/test_kein_blick_in_die_zukunft.py` prüft, dass spätere Daten an einer alten Woche nichts ändern.
 
+Auch die Tipps der Vorschau bleiben so, wie sie zuerst online standen, selbst wenn sich die Formel später ändert.
+
+## Wann der Report kommt
+
+ESPN schließt die Woche in der Nacht zum Montag ab, gegen 9:30 Uhr deutscher Zeit. Der Report startet montags um 12:17 Uhr und noch einmal um 15:47 Uhr, falls beim ersten Mal etwas hakt. Dienstags um 12:17 Uhr holt er Stat-Korrekturen nach. GitHub startet geplante Läufe manchmal mit Verspätung.
+
+Welche Tage zu welcher Woche gehören, kommt von ESPN. Woche 18 (All-Star-Pause) und das Finale dauern zwei Wochen.
+
 ## Was wo steht
 
 - `report.py` holt und rechnet. Die Grenzen für die Trade-Noten stehen oben bei `NOTEN`.
@@ -36,4 +44,6 @@ Jede Woche wird so gerechnet, als wäre es der Montag danach, und bleibt dann so
 - `extras.py` enthält Karussell, Spielplan-Tausch, Traumteam, Aufstellungs-Check, Draft-Rückblick, Conference-Duell und Rekordbuch.
 - `docs/index.html` ist die Website, `docs/data` sind die Ergebnisse.
 - `tests/beispiel_espn.py` erfindet eine Liga und erzeugt daraus Beispieldaten.
+- `tests/test_ganze_saison.py` spielt damit jeden Montag und Dienstag der Saison durch, samt Playoffs und Sommerpause.
+- `tests/generalprobe.py` rechnet mit den echten Daten den nächsten Montag durch, ohne die Website zu ändern (unter Actions: „Generalprobe“).
 - Die Schrift Sofia Sans liegt mit im Repo (Lizenz: SIL Open Font License), damit die Seite nichts von fremden Servern lädt.
