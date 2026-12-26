@@ -423,7 +423,8 @@
  "schlagzeile": "Zweitstärkstes Team der Woche und trotzdem verloren: LeShaqs Hodensack",
  "text": "Einzig Valentin's Spirited Team war noch stärker, und genau das war der Gegner. Am deutlichsten wurde es bei Collecting Hoopers gegen 13 Angry Men mit 169,2 Punkten Unterschied. Bei gleicher Spielzahl hätte LeShaqs Hodensack gegen Valentin's Spirited Team gewonnen.",
  "hauptspiel": 0,
- "version": 6,
+ "version": 7,
+ "regulaer": 1,
  "check": {
   "gesamt": 5,
   "gewonnen": 3,
@@ -858,6 +859,8 @@
  },
  "vorschau": {
   "nr": 2,
+  "runde": null,
+  "frei": [],
   "von": "2026-10-26",
   "bis": "2026-11-01",
   "duelle": [
@@ -995,6 +998,1118 @@
     "playoffs": 0.1782,
     "titel": 0.0096,
     "vorher": null
+   }
+  ]
+ },
+ "tipps": null,
+ "verlauf": {
+  "1": [
+   {
+    "nr": 1,
+    "gegner": 2,
+    "punkte": 705.0,
+    "gegen": 874.2,
+    "spiele": 30,
+    "gegenSpiele": 34,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 91.2,
+    "tabelle": 10
+   }
+  ],
+  "2": [
+   {
+    "nr": 1,
+    "gegner": 1,
+    "punkte": 874.2,
+    "gegen": 705.0,
+    "spiele": 34,
+    "gegenSpiele": 30,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 104.9,
+    "tabelle": 3
+   }
+  ],
+  "3": [
+   {
+    "nr": 1,
+    "gegner": 5,
+    "punkte": 953.7,
+    "gegen": 972.0,
+    "spiele": 33,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 2,
+    "power": 107.2,
+    "tabelle": 6
+   }
+  ],
+  "4": [
+   {
+    "nr": 1,
+    "gegner": 7,
+    "punkte": 768.3,
+    "gegen": 803.4,
+    "spiele": 29,
+    "gegenSpiele": 26,
+    "ergebnis": -1,
+    "rang": 5,
+    "power": 99.1,
+    "tabelle": 8
+   }
+  ],
+  "5": [
+   {
+    "nr": 1,
+    "gegner": 3,
+    "punkte": 972.0,
+    "gegen": 953.7,
+    "spiele": 36,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 108.9,
+    "tabelle": 1
+   }
+  ],
+  "6": [
+   {
+    "nr": 1,
+    "gegner": 9,
+    "punkte": 803.5,
+    "gegen": 718.7,
+    "spiele": 32,
+    "gegenSpiele": 34,
+    "ergebnis": 1,
+    "rang": 7,
+    "power": 98.0,
+    "tabelle": 4
+   }
+  ],
+  "7": [
+   {
+    "nr": 1,
+    "gegner": 4,
+    "punkte": 803.4,
+    "gegen": 768.3,
+    "spiele": 26,
+    "gegenSpiele": 29,
+    "ergebnis": 1,
+    "rang": 6,
+    "power": 98.4,
+    "tabelle": 5
+   }
+  ],
+  "9": [
+   {
+    "nr": 1,
+    "gegner": 6,
+    "punkte": 718.7,
+    "gegen": 803.5,
+    "spiele": 34,
+    "gegenSpiele": 32,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 91.0,
+    "tabelle": 9
+   }
+  ],
+  "10": [
+   {
+    "nr": 1,
+    "gegner": 11,
+    "punkte": 946.6,
+    "gegen": 805.7,
+    "spiele": 36,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 105.7,
+    "tabelle": 2
+   }
+  ],
+  "11": [
+   {
+    "nr": 1,
+    "gegner": 10,
+    "punkte": 805.7,
+    "gegen": 946.6,
+    "spiele": 33,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 96.8,
+    "tabelle": 7
+   }
+  ]
+ },
+ "kader": {
+  "4": [
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "spiele": 3,
+    "schnitt": 35.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Evan Mobley",
+    "spiele": 2,
+    "schnitt": 34.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Amen Thompson",
+    "spiele": 3,
+    "schnitt": 34.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Alperen Sengun",
+    "spiele": 3,
+    "schnitt": 34.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Keyonte George",
+    "spiele": 3,
+    "schnitt": 31.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Derrick White",
+    "spiele": 2,
+    "schnitt": 23.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kyshawn George",
+    "spiele": 3,
+    "schnitt": 23.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ayo Dosunmu",
+    "spiele": 3,
+    "schnitt": 21.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Trey Murphy III",
+    "spiele": 3,
+    "schnitt": 20.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kel'el Ware",
+    "spiele": 3,
+    "schnitt": 19.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Miles Bridges",
+    "spiele": 2,
+    "schnitt": 17.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darius Acuff Jr.",
+    "spiele": 3,
+    "schnitt": 16.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Nic Claxton",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   }
+  ],
+  "7": [
+   {
+    "name": "Jalen Johnson",
+    "spiele": 3,
+    "schnitt": 41.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ty Jerome",
+    "spiele": 3,
+    "schnitt": 41.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Cooper Flagg",
+    "spiele": 2,
+    "schnitt": 38.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Nickeil Alexander-Walker",
+    "spiele": 3,
+    "schnitt": 30.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Josh Hart",
+    "spiele": 3,
+    "schnitt": 27.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Anthony Davis",
+    "spiele": 3,
+    "schnitt": 27.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "LaMelo Ball",
+    "spiele": 3,
+    "schnitt": 26.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zach Edey",
+    "spiele": 2,
+    "schnitt": 25.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Donovan Clingan",
+    "spiele": 2,
+    "schnitt": 24.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brandin Podziemski",
+    "spiele": 1,
+    "schnitt": 23.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darius Garland",
+    "spiele": 3,
+    "schnitt": 23.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Egor Demin",
+    "spiele": 3,
+    "schnitt": 13.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kristaps Porzingis",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   }
+  ],
+  "9": [
+   {
+    "name": "Dyson Daniels",
+    "spiele": 3,
+    "schnitt": 37.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Karl-Anthony Towns",
+    "spiele": 3,
+    "schnitt": 34.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Giannis Antetokounmpo",
+    "spiele": 3,
+    "schnitt": 33.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Trae Young",
+    "spiele": 3,
+    "schnitt": 32.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Yves Missi",
+    "spiele": 2,
+    "schnitt": 29.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Moussa Diabate",
+    "spiele": 3,
+    "schnitt": 24.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Immanuel Quickley",
+    "spiele": 3,
+    "schnitt": 22.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Bilal Coulibaly",
+    "spiele": 3,
+    "schnitt": 20.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ivica Zubac",
+    "spiele": 3,
+    "schnitt": 19.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Desmond Bane",
+    "spiele": 3,
+    "schnitt": 15.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "DeMar DeRozan",
+    "spiele": 2,
+    "schnitt": 8.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Anfernee Simons",
+    "spiele": 4,
+    "schnitt": 7.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jeremiah Fears",
+    "spiele": 3,
+    "schnitt": 6.6,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "6": [
+   {
+    "name": "Domantas Sabonis",
+    "spiele": 3,
+    "schnitt": 46.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tyrese Maxey",
+    "spiele": 4,
+    "schnitt": 36.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Deni Avdija",
+    "spiele": 2,
+    "schnitt": 31.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Michael Porter Jr.",
+    "spiele": 3,
+    "schnitt": 27.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "VJ Edgecombe",
+    "spiele": 3,
+    "schnitt": 26.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Lauri Markkanen",
+    "spiele": 3,
+    "schnitt": 25.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "John Collins",
+    "spiele": 3,
+    "schnitt": 23.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "James Harden",
+    "spiele": 2,
+    "schnitt": 21.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Norman Powell",
+    "spiele": 3,
+    "schnitt": 21.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Deandre Ayton",
+    "spiele": 3,
+    "schnitt": 14.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Andrew Wiggins",
+    "spiele": 3,
+    "schnitt": 11.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Keegan Murray",
+    "spiele": 2,
+    "schnitt": 7.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Coby White",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   }
+  ],
+  "5": [
+   {
+    "name": "Nikola Jokic",
+    "spiele": 2,
+    "schnitt": 42.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Paolo Banchero",
+    "spiele": 2,
+    "schnitt": 36.8,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "Walker Kessler",
+    "spiele": 3,
+    "schnitt": 35.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Damian Lillard",
+    "spiele": 2,
+    "schnitt": 29.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "spiele": 3,
+    "schnitt": 29.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ja Morant",
+    "spiele": 2,
+    "schnitt": 28.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Caleb Wilson",
+    "spiele": 3,
+    "schnitt": 27.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaime Jaquez Jr.",
+    "spiele": 3,
+    "schnitt": 27.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Franz Wagner",
+    "spiele": 3,
+    "schnitt": 26.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Alex Caruso",
+    "spiele": 3,
+    "schnitt": 25.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Precious Achiuwa",
+    "spiele": 3,
+    "schnitt": 25.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Dylan Harper",
+    "spiele": 3,
+    "schnitt": 22.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Duncan Robinson",
+    "spiele": 3,
+    "schnitt": 22.4,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "3": [
+   {
+    "name": "Luka Doncic",
+    "spiele": 3,
+    "schnitt": 43.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Devin Booker",
+    "spiele": 2,
+    "schnitt": 40.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Dejounte Murray",
+    "spiele": 3,
+    "schnitt": 35.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kris Dunn",
+    "spiele": 3,
+    "schnitt": 33.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zach LaVine",
+    "spiele": 3,
+    "schnitt": 30.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jarrett Allen",
+    "spiele": 2,
+    "schnitt": 27.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jabari Smith Jr.",
+    "spiele": 3,
+    "schnitt": 27.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaylen Brown",
+    "spiele": 4,
+    "schnitt": 26.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaxson Hayes",
+    "spiele": 3,
+    "schnitt": 26.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaylen Wells",
+    "spiele": 3,
+    "schnitt": 26.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Duren",
+    "spiele": 2,
+    "schnitt": 26.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaren Jackson Jr.",
+    "spiele": 3,
+    "schnitt": 24.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Bam Adebayo",
+    "spiele": 3,
+    "schnitt": 24.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ausar Thompson",
+    "spiele": 2,
+    "schnitt": 21.4,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "2": [
+   {
+    "name": "Tyrese Haliburton",
+    "spiele": 3,
+    "schnitt": 38.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Victor Wembanyama",
+    "spiele": 3,
+    "schnitt": 35.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Julius Randle",
+    "spiele": 3,
+    "schnitt": 30.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kawhi Leonard",
+    "spiele": 2,
+    "schnitt": 29.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaden McDaniels",
+    "spiele": 3,
+    "schnitt": 28.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tyler Herro",
+    "spiele": 3,
+    "schnitt": 26.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Stephon Castle",
+    "spiele": 3,
+    "schnitt": 26.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Cedric Coward",
+    "spiele": 2,
+    "schnitt": 23.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "OG Anunoby",
+    "spiele": 3,
+    "schnitt": 22.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Williams",
+    "spiele": 3,
+    "schnitt": 19.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Matas Buzelis",
+    "spiele": 3,
+    "schnitt": 17.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darryn Peterson",
+    "spiele": 3,
+    "schnitt": 14.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brandon Miller",
+    "spiele": 3,
+    "schnitt": 14.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Shaedon Sharpe",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "1": [
+   {
+    "name": "Anthony Edwards",
+    "spiele": 3,
+    "schnitt": 31.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Chet Holmgren",
+    "spiele": 3,
+    "schnitt": 29.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zion Williamson",
+    "spiele": 3,
+    "schnitt": 28.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jamal Murray",
+    "spiele": 2,
+    "schnitt": 28.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Naz Reid",
+    "spiele": 3,
+    "schnitt": 27.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Reed Sheppard",
+    "spiele": 2,
+    "schnitt": 23.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Brunson",
+    "spiele": 3,
+    "schnitt": 20.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Rudy Gobert",
+    "spiele": 3,
+    "schnitt": 19.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Josh Giddey",
+    "spiele": 3,
+    "schnitt": 17.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Isaiah Hartenstein",
+    "spiele": 3,
+    "schnitt": 16.4,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "CJ McCollum",
+    "spiele": 3,
+    "schnitt": 16.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Mikal Bridges",
+    "spiele": 3,
+    "schnitt": 6.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kon Knueppel",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   },
+   {
+    "name": "Brandon Ingram",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   }
+  ],
+  "11": [
+   {
+    "name": "Donovan Mitchell",
+    "spiele": 2,
+    "schnitt": 35.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Cade Cunningham",
+    "spiele": 3,
+    "schnitt": 35.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "De'Aaron Fox",
+    "spiele": 3,
+    "schnitt": 34.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "LeBron James",
+    "spiele": 3,
+    "schnitt": 28.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brook Lopez",
+    "spiele": 3,
+    "schnitt": 27.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Cameron Boozer",
+    "spiele": 3,
+    "schnitt": 26.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Pascal Siakam",
+    "spiele": 3,
+    "schnitt": 26.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jonathan Kuminga",
+    "spiele": 3,
+    "schnitt": 24.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "RJ Barrett",
+    "spiele": 3,
+    "schnitt": 24.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Alex Sarr",
+    "spiele": 3,
+    "schnitt": 19.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Quentin Grimes",
+    "spiele": 3,
+    "schnitt": 17.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Green",
+    "spiele": 2,
+    "schnitt": 11.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tobias Harris",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   }
+  ],
+  "10": [
+   {
+    "name": "Paul George",
+    "spiele": 2,
+    "schnitt": 39.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Austin Reaves",
+    "spiele": 3,
+    "schnitt": 38.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jayson Tatum",
+    "spiele": 2,
+    "schnitt": 34.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Joel Embiid",
+    "spiele": 3,
+    "schnitt": 33.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Wendell Carter Jr.",
+    "spiele": 3,
+    "schnitt": 31.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kevin Durant",
+    "spiele": 3,
+    "schnitt": 30.0,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "Scottie Barnes",
+    "spiele": 3,
+    "schnitt": 25.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Aaron Gordon",
+    "spiele": 2,
+    "schnitt": 24.4,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   },
+   {
+    "name": "Kyrie Irving",
+    "spiele": 2,
+    "schnitt": 24.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Stephen Curry",
+    "spiele": 2,
+    "schnitt": 23.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Andrew Nembhard",
+    "spiele": 3,
+    "schnitt": 23.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Myles Turner",
+    "spiele": 3,
+    "schnitt": 15.4,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "AJ Dybantsa",
+    "spiele": 0,
+    "schnitt": null,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
    }
   ]
  },

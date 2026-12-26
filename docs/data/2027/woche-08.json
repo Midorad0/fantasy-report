@@ -423,7 +423,8 @@
  "schlagzeile": "Zweitstärkstes Team der Woche und trotzdem verloren: Fabian's Fantastic Team",
  "text": "Einzig WINsanity Monkeys war noch stärker, und genau das war der Gegner. Am deutlichsten wurde es bei David's Loser trupp gegen LeShaqs Hodensack mit 288,2 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Collecting Hoopers gewonnen.",
  "hauptspiel": 0,
- "version": 6,
+ "version": 7,
+ "regulaer": 8,
  "check": {
   "gesamt": 35,
   "gewonnen": 26,
@@ -1330,6 +1331,8 @@
  },
  "vorschau": {
   "nr": 9,
+  "runde": null,
+  "frei": [],
   "von": "2026-12-14",
   "bis": "2026-12-20",
   "duelle": [
@@ -1467,6 +1470,2031 @@
     "playoffs": 0.0242,
     "titel": 0.001,
     "vorher": 0.045
+   }
+  ]
+ },
+ "tipps": {
+  "duelle": [
+   {
+    "sieger": 1,
+    "verlierer": 5,
+    "chance": 0.47,
+    "richtig": false,
+    "woche": 8
+   },
+   {
+    "sieger": 10,
+    "verlierer": 4,
+    "chance": 0.666,
+    "richtig": true,
+    "woche": 8
+   },
+   {
+    "sieger": 2,
+    "verlierer": 7,
+    "chance": 0.833,
+    "richtig": true,
+    "woche": 8
+   },
+   {
+    "sieger": 6,
+    "verlierer": 11,
+    "chance": 0.883,
+    "richtig": true,
+    "woche": 8
+   },
+   {
+    "sieger": 9,
+    "verlierer": 3,
+    "chance": 0.905,
+    "richtig": true,
+    "woche": 8
+   }
+  ],
+  "saison": {
+   "sieger": 2,
+   "verlierer": 10,
+   "chance": 0.126,
+   "richtig": false,
+   "woche": 6
+  }
+ },
+ "verlauf": {
+  "1": [
+   {
+    "nr": 1,
+    "gegner": 2,
+    "punkte": 705.0,
+    "gegen": 874.2,
+    "spiele": 30,
+    "gegenSpiele": 34,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 91.2,
+    "tabelle": 10
+   },
+   {
+    "nr": 2,
+    "gegner": 4,
+    "punkte": 1008.9,
+    "gegen": 954.0,
+    "spiele": 40,
+    "gegenSpiele": 39,
+    "ergebnis": 1,
+    "rang": 9,
+    "power": 94.5,
+    "tabelle": 5
+   },
+   {
+    "nr": 3,
+    "gegner": 10,
+    "punkte": 874.1,
+    "gegen": 1189.5,
+    "spiele": 38,
+    "gegenSpiele": 41,
+    "ergebnis": -1,
+    "rang": 6,
+    "power": 98.3,
+    "tabelle": 6
+   },
+   {
+    "nr": 4,
+    "gegner": 9,
+    "punkte": 918.4,
+    "gegen": 1067.0,
+    "spiele": 39,
+    "gegenSpiele": 39,
+    "ergebnis": -1,
+    "rang": 6,
+    "power": 97.5,
+    "tabelle": 9
+   },
+   {
+    "nr": 5,
+    "gegner": 6,
+    "punkte": 928.5,
+    "gegen": 796.9,
+    "spiele": 37,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 10,
+    "power": 88.3,
+    "tabelle": 8
+   },
+   {
+    "nr": 6,
+    "gegner": 3,
+    "punkte": 743.7,
+    "gegen": 811.9,
+    "spiele": 33,
+    "gegenSpiele": 33,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 89.8,
+    "tabelle": 8
+   },
+   {
+    "nr": 7,
+    "gegner": 7,
+    "punkte": 669.5,
+    "gegen": 720.3,
+    "spiele": 28,
+    "gegenSpiele": 23,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 89.7,
+    "tabelle": 9
+   },
+   {
+    "nr": 8,
+    "gegner": 5,
+    "punkte": 616.1,
+    "gegen": 429.2,
+    "spiele": 21,
+    "gegenSpiele": 19,
+    "ergebnis": 1,
+    "rang": 6,
+    "power": 95.1,
+    "tabelle": 8
+   }
+  ],
+  "2": [
+   {
+    "nr": 1,
+    "gegner": 1,
+    "punkte": 874.2,
+    "gegen": 705.0,
+    "spiele": 34,
+    "gegenSpiele": 30,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 104.9,
+    "tabelle": 3
+   },
+   {
+    "nr": 2,
+    "gegner": 9,
+    "punkte": 992.5,
+    "gegen": 947.8,
+    "spiele": 35,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 99.5,
+    "tabelle": 3
+   },
+   {
+    "nr": 3,
+    "gegner": 6,
+    "punkte": 948.6,
+    "gegen": 887.8,
+    "spiele": 34,
+    "gegenSpiele": 37,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 100.5,
+    "tabelle": 3
+   },
+   {
+    "nr": 4,
+    "gegner": 11,
+    "punkte": 975.8,
+    "gegen": 933.2,
+    "spiele": 35,
+    "gegenSpiele": 36,
+    "ergebnis": 1,
+    "rang": 5,
+    "power": 99.5,
+    "tabelle": 2
+   },
+   {
+    "nr": 5,
+    "gegner": 4,
+    "punkte": 1068.3,
+    "gegen": 935.4,
+    "spiele": 37,
+    "gegenSpiele": 37,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 103.4,
+    "tabelle": 1
+   },
+   {
+    "nr": 6,
+    "gegner": 10,
+    "punkte": 1021.5,
+    "gegen": 982.6,
+    "spiele": 35,
+    "gegenSpiele": 38,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 108.3,
+    "tabelle": 1
+   },
+   {
+    "nr": 7,
+    "gegner": 3,
+    "punkte": 953.9,
+    "gegen": 705.6,
+    "spiele": 30,
+    "gegenSpiele": 23,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 111.5,
+    "tabelle": 1
+   },
+   {
+    "nr": 8,
+    "gegner": 7,
+    "punkte": 610.2,
+    "gegen": 478.8,
+    "spiele": 24,
+    "gegenSpiele": 18,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 108.7,
+    "tabelle": 1
+   }
+  ],
+  "3": [
+   {
+    "nr": 1,
+    "gegner": 5,
+    "punkte": 953.7,
+    "gegen": 972.0,
+    "spiele": 33,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 2,
+    "power": 107.2,
+    "tabelle": 6
+   },
+   {
+    "nr": 2,
+    "gegner": 6,
+    "punkte": 940.7,
+    "gegen": 895.4,
+    "spiele": 35,
+    "gegenSpiele": 38,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 104.1,
+    "tabelle": 4
+   },
+   {
+    "nr": 3,
+    "gegner": 11,
+    "punkte": 983.5,
+    "gegen": 907.4,
+    "spiele": 35,
+    "gegenSpiele": 34,
+    "ergebnis": 1,
+    "rang": 5,
+    "power": 99.0,
+    "tabelle": 4
+   },
+   {
+    "nr": 4,
+    "gegner": 7,
+    "punkte": 829.5,
+    "gegen": 874.1,
+    "spiele": 34,
+    "gegenSpiele": 31,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 94.8,
+    "tabelle": 4
+   },
+   {
+    "nr": 5,
+    "gegner": 10,
+    "punkte": 852.3,
+    "gegen": 1230.4,
+    "spiele": 31,
+    "gegenSpiele": 41,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 92.8,
+    "tabelle": 7
+   },
+   {
+    "nr": 6,
+    "gegner": 1,
+    "punkte": 811.9,
+    "gegen": 743.7,
+    "spiele": 33,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 8,
+    "power": 94.8,
+    "tabelle": 6
+   },
+   {
+    "nr": 7,
+    "gegner": 2,
+    "punkte": 705.6,
+    "gegen": 953.9,
+    "spiele": 23,
+    "gegenSpiele": 30,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 93.8,
+    "tabelle": 7
+   },
+   {
+    "nr": 8,
+    "gegner": 9,
+    "punkte": 355.9,
+    "gegen": 644.1,
+    "spiele": 16,
+    "gegenSpiele": 24,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 86.2,
+    "tabelle": 9
+   }
+  ],
+  "4": [
+   {
+    "nr": 1,
+    "gegner": 7,
+    "punkte": 768.3,
+    "gegen": 803.4,
+    "spiele": 29,
+    "gegenSpiele": 26,
+    "ergebnis": -1,
+    "rang": 5,
+    "power": 99.1,
+    "tabelle": 8
+   },
+   {
+    "nr": 2,
+    "gegner": 1,
+    "punkte": 954.0,
+    "gegen": 1008.9,
+    "spiele": 39,
+    "gegenSpiele": 40,
+    "ergebnis": -1,
+    "rang": 6,
+    "power": 98.8,
+    "tabelle": 8
+   },
+   {
+    "nr": 3,
+    "gegner": 9,
+    "punkte": 977.6,
+    "gegen": 886.0,
+    "spiele": 36,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 100.9,
+    "tabelle": 5
+   },
+   {
+    "nr": 4,
+    "gegner": 6,
+    "punkte": 985.9,
+    "gegen": 975.8,
+    "spiele": 37,
+    "gegenSpiele": 35,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 102.4,
+    "tabelle": 5
+   },
+   {
+    "nr": 5,
+    "gegner": 2,
+    "punkte": 935.4,
+    "gegen": 1068.3,
+    "spiele": 37,
+    "gegenSpiele": 37,
+    "ergebnis": -1,
+    "rang": 5,
+    "power": 99.5,
+    "tabelle": 6
+   },
+   {
+    "nr": 6,
+    "gegner": 5,
+    "punkte": 1004.9,
+    "gegen": 904.9,
+    "spiele": 36,
+    "gegenSpiele": 35,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 107.8,
+    "tabelle": 5
+   },
+   {
+    "nr": 7,
+    "gegner": 11,
+    "punkte": 785.4,
+    "gegen": 631.9,
+    "spiele": 32,
+    "gegenSpiele": 23,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 106.2,
+    "tabelle": 4
+   },
+   {
+    "nr": 8,
+    "gegner": 10,
+    "punkte": 751.2,
+    "gegen": 825.9,
+    "spiele": 26,
+    "gegenSpiele": 26,
+    "ergebnis": -1,
+    "rang": 2,
+    "power": 112.9,
+    "tabelle": 3
+   }
+  ],
+  "5": [
+   {
+    "nr": 1,
+    "gegner": 3,
+    "punkte": 972.0,
+    "gegen": 953.7,
+    "spiele": 36,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 108.9,
+    "tabelle": 1
+   },
+   {
+    "nr": 2,
+    "gegner": 11,
+    "punkte": 958.6,
+    "gegen": 827.2,
+    "spiele": 39,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 103.5,
+    "tabelle": 2
+   },
+   {
+    "nr": 3,
+    "gegner": 7,
+    "punkte": 1012.1,
+    "gegen": 895.3,
+    "spiele": 38,
+    "gegenSpiele": 29,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 106.0,
+    "tabelle": 2
+   },
+   {
+    "nr": 4,
+    "gegner": 10,
+    "punkte": 1068.0,
+    "gegen": 1063.5,
+    "spiele": 41,
+    "gegenSpiele": 42,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 105.6,
+    "tabelle": 1
+   },
+   {
+    "nr": 5,
+    "gegner": 9,
+    "punkte": 865.3,
+    "gegen": 1178.0,
+    "spiele": 32,
+    "gegenSpiele": 40,
+    "ergebnis": -1,
+    "rang": 6,
+    "power": 97.2,
+    "tabelle": 3
+   },
+   {
+    "nr": 6,
+    "gegner": 4,
+    "punkte": 904.9,
+    "gegen": 1004.9,
+    "spiele": 35,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 5,
+    "power": 99.0,
+    "tabelle": 3
+   },
+   {
+    "nr": 7,
+    "gegner": 6,
+    "punkte": 694.8,
+    "gegen": 765.5,
+    "spiele": 26,
+    "gegenSpiele": 26,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 96.5,
+    "tabelle": 3
+   },
+   {
+    "nr": 8,
+    "gegner": 1,
+    "punkte": 429.2,
+    "gegen": 616.1,
+    "spiele": 19,
+    "gegenSpiele": 21,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 89.4,
+    "tabelle": 5
+   }
+  ],
+  "6": [
+   {
+    "nr": 1,
+    "gegner": 9,
+    "punkte": 803.5,
+    "gegen": 718.7,
+    "spiele": 32,
+    "gegenSpiele": 34,
+    "ergebnis": 1,
+    "rang": 7,
+    "power": 98.0,
+    "tabelle": 4
+   },
+   {
+    "nr": 2,
+    "gegner": 3,
+    "punkte": 895.4,
+    "gegen": 940.7,
+    "spiele": 38,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 5,
+    "power": 99.2,
+    "tabelle": 6
+   },
+   {
+    "nr": 3,
+    "gegner": 2,
+    "punkte": 887.8,
+    "gegen": 948.6,
+    "spiele": 37,
+    "gegenSpiele": 34,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 96.7,
+    "tabelle": 7
+   },
+   {
+    "nr": 4,
+    "gegner": 4,
+    "punkte": 975.8,
+    "gegen": 985.9,
+    "spiele": 35,
+    "gegenSpiele": 37,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 97.4,
+    "tabelle": 8
+   },
+   {
+    "nr": 5,
+    "gegner": 1,
+    "punkte": 796.9,
+    "gegen": 928.5,
+    "spiele": 33,
+    "gegenSpiele": 37,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 95.6,
+    "tabelle": 9
+   },
+   {
+    "nr": 6,
+    "gegner": 7,
+    "punkte": 794.3,
+    "gegen": 755.9,
+    "spiele": 33,
+    "gegenSpiele": 25,
+    "ergebnis": 1,
+    "rang": 7,
+    "power": 95.5,
+    "tabelle": 9
+   },
+   {
+    "nr": 7,
+    "gegner": 5,
+    "punkte": 765.5,
+    "gegen": 694.8,
+    "spiele": 26,
+    "gegenSpiele": 26,
+    "ergebnis": 1,
+    "rang": 6,
+    "power": 98.0,
+    "tabelle": 8
+   },
+   {
+    "nr": 8,
+    "gegner": 11,
+    "punkte": 708.8,
+    "gegen": 436.5,
+    "spiele": 25,
+    "gegenSpiele": 19,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 107.3,
+    "tabelle": 6
+   }
+  ],
+  "7": [
+   {
+    "nr": 1,
+    "gegner": 4,
+    "punkte": 803.4,
+    "gegen": 768.3,
+    "spiele": 26,
+    "gegenSpiele": 29,
+    "ergebnis": 1,
+    "rang": 6,
+    "power": 98.4,
+    "tabelle": 5
+   },
+   {
+    "nr": 2,
+    "gegner": 10,
+    "punkte": 819.9,
+    "gegen": 1155.1,
+    "spiele": 33,
+    "gegenSpiele": 41,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 96.4,
+    "tabelle": 7
+   },
+   {
+    "nr": 3,
+    "gegner": 5,
+    "punkte": 895.3,
+    "gegen": 1012.1,
+    "spiele": 29,
+    "gegenSpiele": 38,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 92.3,
+    "tabelle": 8
+   },
+   {
+    "nr": 4,
+    "gegner": 3,
+    "punkte": 874.1,
+    "gegen": 829.5,
+    "spiele": 31,
+    "gegenSpiele": 34,
+    "ergebnis": 1,
+    "rang": 9,
+    "power": 95.4,
+    "tabelle": 6
+   },
+   {
+    "nr": 5,
+    "gegner": 11,
+    "punkte": 1049.3,
+    "gegen": 884.9,
+    "spiele": 41,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 102.5,
+    "tabelle": 4
+   },
+   {
+    "nr": 6,
+    "gegner": 6,
+    "punkte": 755.9,
+    "gegen": 794.3,
+    "spiele": 25,
+    "gegenSpiele": 33,
+    "ergebnis": -1,
+    "rang": 6,
+    "power": 98.4,
+    "tabelle": 7
+   },
+   {
+    "nr": 7,
+    "gegner": 1,
+    "punkte": 720.3,
+    "gegen": 669.5,
+    "spiele": 23,
+    "gegenSpiele": 28,
+    "ergebnis": 1,
+    "rang": 5,
+    "power": 99.9,
+    "tabelle": 5
+   },
+   {
+    "nr": 8,
+    "gegner": 2,
+    "punkte": 478.8,
+    "gegen": 610.2,
+    "spiele": 18,
+    "gegenSpiele": 24,
+    "ergebnis": -1,
+    "rang": 7,
+    "power": 91.7,
+    "tabelle": 7
+   }
+  ],
+  "9": [
+   {
+    "nr": 1,
+    "gegner": 6,
+    "punkte": 718.7,
+    "gegen": 803.5,
+    "spiele": 34,
+    "gegenSpiele": 32,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 91.0,
+    "tabelle": 9
+   },
+   {
+    "nr": 2,
+    "gegner": 2,
+    "punkte": 947.8,
+    "gegen": 992.5,
+    "spiele": 33,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 95.1,
+    "tabelle": 9
+   },
+   {
+    "nr": 3,
+    "gegner": 4,
+    "punkte": 886.0,
+    "gegen": 977.6,
+    "spiele": 33,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 94.2,
+    "tabelle": 9
+   },
+   {
+    "nr": 4,
+    "gegner": 1,
+    "punkte": 1067.0,
+    "gegen": 918.4,
+    "spiele": 39,
+    "gegenSpiele": 39,
+    "ergebnis": 1,
+    "rang": 4,
+    "power": 100.1,
+    "tabelle": 7
+   },
+   {
+    "nr": 5,
+    "gegner": 5,
+    "punkte": 1178.0,
+    "gegen": 865.3,
+    "spiele": 40,
+    "gegenSpiele": 32,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 106.9,
+    "tabelle": 5
+   },
+   {
+    "nr": 6,
+    "gegner": 11,
+    "punkte": 935.9,
+    "gegen": 632.0,
+    "spiele": 35,
+    "gegenSpiele": 23,
+    "ergebnis": 1,
+    "rang": 2,
+    "power": 109.3,
+    "tabelle": 4
+   },
+   {
+    "nr": 7,
+    "gegner": 10,
+    "punkte": 757.6,
+    "gegen": 909.1,
+    "spiele": 28,
+    "gegenSpiele": 34,
+    "ergebnis": -1,
+    "rang": 4,
+    "power": 105.7,
+    "tabelle": 6
+   },
+   {
+    "nr": 8,
+    "gegner": 3,
+    "punkte": 644.1,
+    "gegen": 355.9,
+    "spiele": 24,
+    "gegenSpiele": 16,
+    "ergebnis": 1,
+    "rang": 5,
+    "power": 104.2,
+    "tabelle": 4
+   }
+  ],
+  "10": [
+   {
+    "nr": 1,
+    "gegner": 11,
+    "punkte": 946.6,
+    "gegen": 805.7,
+    "spiele": 36,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 3,
+    "power": 105.7,
+    "tabelle": 2
+   },
+   {
+    "nr": 2,
+    "gegner": 7,
+    "punkte": 1155.1,
+    "gegen": 819.9,
+    "spiele": 41,
+    "gegenSpiele": 33,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 115.9,
+    "tabelle": 1
+   },
+   {
+    "nr": 3,
+    "gegner": 1,
+    "punkte": 1189.5,
+    "gegen": 874.1,
+    "spiele": 41,
+    "gegenSpiele": 38,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 117.0,
+    "tabelle": 1
+   },
+   {
+    "nr": 4,
+    "gegner": 5,
+    "punkte": 1063.5,
+    "gegen": 1068.0,
+    "spiele": 42,
+    "gegenSpiele": 41,
+    "ergebnis": -1,
+    "rang": 1,
+    "power": 111.7,
+    "tabelle": 3
+   },
+   {
+    "nr": 5,
+    "gegner": 3,
+    "punkte": 1230.4,
+    "gegen": 852.3,
+    "spiele": 41,
+    "gegenSpiele": 31,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 119.6,
+    "tabelle": 2
+   },
+   {
+    "nr": 6,
+    "gegner": 2,
+    "punkte": 982.6,
+    "gegen": 1021.5,
+    "spiele": 38,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 1,
+    "power": 118.1,
+    "tabelle": 2
+   },
+   {
+    "nr": 7,
+    "gegner": 9,
+    "punkte": 909.1,
+    "gegen": 757.6,
+    "spiele": 34,
+    "gegenSpiele": 28,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 114.9,
+    "tabelle": 2
+   },
+   {
+    "nr": 8,
+    "gegner": 4,
+    "punkte": 825.9,
+    "gegen": 751.2,
+    "spiele": 26,
+    "gegenSpiele": 26,
+    "ergebnis": 1,
+    "rang": 1,
+    "power": 118.0,
+    "tabelle": 2
+   }
+  ],
+  "11": [
+   {
+    "nr": 1,
+    "gegner": 10,
+    "punkte": 805.7,
+    "gegen": 946.6,
+    "spiele": 33,
+    "gegenSpiele": 36,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 96.8,
+    "tabelle": 7
+   },
+   {
+    "nr": 2,
+    "gegner": 5,
+    "punkte": 827.2,
+    "gegen": 958.6,
+    "spiele": 33,
+    "gegenSpiele": 39,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 93.2,
+    "tabelle": 10
+   },
+   {
+    "nr": 3,
+    "gegner": 3,
+    "punkte": 907.4,
+    "gegen": 983.5,
+    "spiele": 34,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 94.7,
+    "tabelle": 10
+   },
+   {
+    "nr": 4,
+    "gegner": 2,
+    "punkte": 933.2,
+    "gegen": 975.8,
+    "spiele": 36,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 95.6,
+    "tabelle": 10
+   },
+   {
+    "nr": 5,
+    "gegner": 7,
+    "punkte": 884.9,
+    "gegen": 1049.3,
+    "spiele": 33,
+    "gegenSpiele": 41,
+    "ergebnis": -1,
+    "rang": 8,
+    "power": 94.1,
+    "tabelle": 10
+   },
+   {
+    "nr": 6,
+    "gegner": 9,
+    "punkte": 632.0,
+    "gegen": 935.9,
+    "spiele": 23,
+    "gegenSpiele": 35,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 80.8,
+    "tabelle": 10
+   },
+   {
+    "nr": 7,
+    "gegner": 4,
+    "punkte": 631.9,
+    "gegen": 785.4,
+    "spiele": 23,
+    "gegenSpiele": 32,
+    "ergebnis": -1,
+    "rang": 10,
+    "power": 84.2,
+    "tabelle": 10
+   },
+   {
+    "nr": 8,
+    "gegner": 6,
+    "punkte": 436.5,
+    "gegen": 708.8,
+    "spiele": 19,
+    "gegenSpiele": 25,
+    "ergebnis": -1,
+    "rang": 9,
+    "power": 87.0,
+    "tabelle": 10
+   }
+  ]
+ },
+ "kader": {
+  "7": [
+   {
+    "name": "Cooper Flagg",
+    "spiele": 22,
+    "schnitt": 39.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Anthony Davis",
+    "spiele": 22,
+    "schnitt": 38.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Johnson",
+    "spiele": 21,
+    "schnitt": 31.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Donovan Clingan",
+    "spiele": 25,
+    "schnitt": 30.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ty Jerome",
+    "spiele": 19,
+    "schnitt": 25.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "LaMelo Ball",
+    "spiele": 19,
+    "schnitt": 25.3,
+    "aus": {
+     "spiele": 7
+    },
+    "trade": null
+   },
+   {
+    "name": "Brandin Podziemski",
+    "spiele": 22,
+    "schnitt": 25.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darius Garland",
+    "spiele": 24,
+    "schnitt": 24.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Nickeil Alexander-Walker",
+    "spiele": 24,
+    "schnitt": 23.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Derik Queen",
+    "spiele": 26,
+    "schnitt": 22.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Rudy Gobert",
+    "spiele": 24,
+    "schnitt": 22.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Josh Hart",
+    "spiele": 20,
+    "schnitt": 21.1,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "2": [
+   {
+    "name": "Victor Wembanyama",
+    "spiele": 24,
+    "schnitt": 54.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "spiele": 24,
+    "schnitt": 34.4,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Jaden McDaniels",
+    "spiele": 25,
+    "schnitt": 29.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kawhi Leonard",
+    "spiele": 2,
+    "schnitt": 29.2,
+    "aus": {
+     "spiele": 22
+    },
+    "trade": null
+   },
+   {
+    "name": "Jalen Brunson",
+    "spiele": 25,
+    "schnitt": 27.4,
+    "aus": null,
+    "trade": "2026-10-31"
+   },
+   {
+    "name": "Tyler Herro",
+    "spiele": 24,
+    "schnitt": 26.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Onyeka Okongwu",
+    "spiele": 24,
+    "schnitt": 25.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "OG Anunoby",
+    "spiele": 19,
+    "schnitt": 24.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darryn Peterson",
+    "spiele": 26,
+    "schnitt": 23.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Derrick White",
+    "spiele": 24,
+    "schnitt": 22.1,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Ace Bailey",
+    "spiele": 26,
+    "schnitt": 22.0,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Dejounte Murray",
+    "spiele": 11,
+    "schnitt": 22.0,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Jaren Jackson Jr.",
+    "spiele": 4,
+    "schnitt": 20.6,
+    "aus": {
+     "spiele": 22
+    },
+    "trade": null
+   },
+   {
+    "name": "Brandon Miller",
+    "spiele": 21,
+    "schnitt": 20.3,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "3": [
+   {
+    "name": "Luka Doncic",
+    "spiele": 21,
+    "schnitt": 45.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Bam Adebayo",
+    "spiele": 24,
+    "schnitt": 32.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ausar Thompson",
+    "spiele": 23,
+    "schnitt": 30.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaylen Brown",
+    "spiele": 16,
+    "schnitt": 27.7,
+    "aus": {
+     "spiele": 7
+    },
+    "trade": null
+   },
+   {
+    "name": "Devin Booker",
+    "spiele": 24,
+    "schnitt": 27.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Duren",
+    "spiele": 2,
+    "schnitt": 26.0,
+    "aus": {
+     "spiele": 22
+    },
+    "trade": null
+   },
+   {
+    "name": "Jarrett Allen",
+    "spiele": 22,
+    "schnitt": 25.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zach LaVine",
+    "spiele": 17,
+    "schnitt": 24.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jabari Smith Jr.",
+    "spiele": 25,
+    "schnitt": 24.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Daniel Gafford",
+    "spiele": 23,
+    "schnitt": 23.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jonathan Kuminga",
+    "spiele": 25,
+    "schnitt": 21.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "P.J. Washington",
+    "spiele": 21,
+    "schnitt": 21.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Saddiq Bey",
+    "spiele": 26,
+    "schnitt": 19.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Julian Champagnie",
+    "spiele": 26,
+    "schnitt": 17.9,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "9": [
+   {
+    "name": "Giannis Antetokounmpo",
+    "spiele": 22,
+    "schnitt": 43.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Karl-Anthony Towns",
+    "spiele": 23,
+    "schnitt": 39.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Dyson Daniels",
+    "spiele": 24,
+    "schnitt": 30.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Trae Young",
+    "spiele": 25,
+    "schnitt": 28.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Moussa Diabate",
+    "spiele": 20,
+    "schnitt": 28.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Immanuel Quickley",
+    "spiele": 21,
+    "schnitt": 26.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Desmond Bane",
+    "spiele": 22,
+    "schnitt": 23.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Fred VanVleet",
+    "spiele": 21,
+    "schnitt": 23.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jeremiah Fears",
+    "spiele": 26,
+    "schnitt": 23.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Christian Braun",
+    "spiele": 22,
+    "schnitt": 23.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jaxson Hayes",
+    "spiele": 22,
+    "schnitt": 21.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tari Eason",
+    "spiele": 25,
+    "schnitt": 19.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Yves Missi",
+    "spiele": 14,
+    "schnitt": 17.6,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "10": [
+   {
+    "name": "Jamal Murray",
+    "spiele": 22,
+    "schnitt": 36.3,
+    "aus": null,
+    "trade": "2026-11-11"
+   },
+   {
+    "name": "Jayson Tatum",
+    "spiele": 23,
+    "schnitt": 35.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zion Williamson",
+    "spiele": 23,
+    "schnitt": 32.6,
+    "aus": null,
+    "trade": "2026-11-29"
+   },
+   {
+    "name": "Domantas Sabonis",
+    "spiele": 23,
+    "schnitt": 31.1,
+    "aus": null,
+    "trade": "2026-11-16"
+   },
+   {
+    "name": "Joel Embiid",
+    "spiele": 19,
+    "schnitt": 30.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Austin Reaves",
+    "spiele": 18,
+    "schnitt": 28.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "spiele": 24,
+    "schnitt": 28.8,
+    "aus": null,
+    "trade": "2026-11-17"
+   },
+   {
+    "name": "Kevin Durant",
+    "spiele": 25,
+    "schnitt": 28.5,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "James Harden",
+    "spiele": 23,
+    "schnitt": 27.4,
+    "aus": null,
+    "trade": "2026-11-16"
+   },
+   {
+    "name": "De'Aaron Fox",
+    "spiele": 22,
+    "schnitt": 22.6,
+    "aus": null,
+    "trade": "2026-11-21"
+   },
+   {
+    "name": "Devin Vassell",
+    "spiele": 24,
+    "schnitt": 22.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Daniss Jenkins",
+    "spiele": 24,
+    "schnitt": 21.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Neemias Queta",
+    "spiele": 23,
+    "schnitt": 20.8,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "4": [
+   {
+    "name": "Alperen Sengun",
+    "spiele": 23,
+    "schnitt": 38.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tyrese Haliburton",
+    "spiele": 7,
+    "schnitt": 33.7,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Stephon Castle",
+    "spiele": 25,
+    "schnitt": 28.4,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Evan Mobley",
+    "spiele": 14,
+    "schnitt": 27.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kyshawn George",
+    "spiele": 25,
+    "schnitt": 27.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Keyonte George",
+    "spiele": 25,
+    "schnitt": 27.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Darius Acuff Jr.",
+    "spiele": 24,
+    "schnitt": 27.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Amen Thompson",
+    "spiele": 24,
+    "schnitt": 27.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Day'Ron Sharpe",
+    "spiele": 24,
+    "schnitt": 26.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ayo Dosunmu",
+    "spiele": 26,
+    "schnitt": 25.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jalen Smith",
+    "spiele": 21,
+    "schnitt": 25.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Trey Murphy III",
+    "spiele": 17,
+    "schnitt": 24.6,
+    "aus": null,
+    "trade": "2026-12-01"
+   },
+   {
+    "name": "Ja Morant",
+    "spiele": 10,
+    "schnitt": 20.4,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "11": [
+   {
+    "name": "Cade Cunningham",
+    "spiele": 15,
+    "schnitt": 36.3,
+    "aus": {
+     "spiele": 8
+    },
+    "trade": null
+   },
+   {
+    "name": "Donovan Mitchell",
+    "spiele": 24,
+    "schnitt": 32.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "LeBron James",
+    "spiele": 20,
+    "schnitt": 30.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Cameron Boozer",
+    "spiele": 16,
+    "schnitt": 30.0,
+    "aus": {
+     "spiele": 10
+    },
+    "trade": null
+   },
+   {
+    "name": "Julius Randle",
+    "spiele": 24,
+    "schnitt": 28.3,
+    "aus": null,
+    "trade": "2026-11-21"
+   },
+   {
+    "name": "Kyrie Irving",
+    "spiele": 19,
+    "schnitt": 26.6,
+    "aus": null,
+    "trade": "2026-11-21"
+   },
+   {
+    "name": "RJ Barrett",
+    "spiele": 16,
+    "schnitt": 24.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ajay Mitchell",
+    "spiele": 23,
+    "schnitt": 23.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Aday Mara",
+    "spiele": 20,
+    "schnitt": 22.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kel'el Ware",
+    "spiele": 26,
+    "schnitt": 22.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brook Lopez",
+    "spiele": 24,
+    "schnitt": 20.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Coby White",
+    "spiele": 16,
+    "schnitt": 20.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tristan da Silva",
+    "spiele": 21,
+    "schnitt": 18.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tobias Harris",
+    "spiele": 1,
+    "schnitt": 12.8,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "6": [
+   {
+    "name": "Scottie Barnes",
+    "spiele": 18,
+    "schnitt": 38.9,
+    "aus": null,
+    "trade": "2026-11-16"
+   },
+   {
+    "name": "Deni Avdija",
+    "spiele": 23,
+    "schnitt": 33.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Tyrese Maxey",
+    "spiele": 25,
+    "schnitt": 31.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Paul George",
+    "spiele": 20,
+    "schnitt": 27.1,
+    "aus": null,
+    "trade": "2026-11-16"
+   },
+   {
+    "name": "Michael Porter Jr.",
+    "spiele": 23,
+    "schnitt": 27.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "VJ Edgecombe",
+    "spiele": 25,
+    "schnitt": 26.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brandon Ingram",
+    "spiele": 8,
+    "schnitt": 25.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Anthony Black",
+    "spiele": 19,
+    "schnitt": 25.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Ivica Zubac",
+    "spiele": 20,
+    "schnitt": 23.0,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Lauri Markkanen",
+    "spiele": 10,
+    "schnitt": 22.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Myles Turner",
+    "spiele": 19,
+    "schnitt": 21.9,
+    "aus": {
+     "spiele": 5
+    },
+    "trade": null
+   },
+   {
+    "name": "Andrew Nembhard",
+    "spiele": 21,
+    "schnitt": 21.3,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Derrick Jones Jr.",
+    "spiele": 23,
+    "schnitt": 19.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Zach Edey",
+    "spiele": 20,
+    "schnitt": 18.8,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "5": [
+   {
+    "name": "Nikola Jokic",
+    "spiele": 23,
+    "schnitt": 45.5,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Paolo Banchero",
+    "spiele": 2,
+    "schnitt": 36.8,
+    "aus": {
+     "spiele": 21
+    },
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "Franz Wagner",
+    "spiele": 23,
+    "schnitt": 34.7,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Walker Kessler",
+    "spiele": 23,
+    "schnitt": 32.4,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Davion Mitchell",
+    "spiele": 24,
+    "schnitt": 28.8,
+    "aus": null,
+    "trade": "2026-11-17"
+   },
+   {
+    "name": "Dylan Harper",
+    "spiele": 20,
+    "schnitt": 25.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Caleb Wilson",
+    "spiele": 10,
+    "schnitt": 25.2,
+    "aus": {
+     "spiele": 14
+    },
+    "trade": null
+   },
+   {
+    "name": "Wendell Carter Jr.",
+    "spiele": 23,
+    "schnitt": 25.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Damian Lillard",
+    "spiele": 18,
+    "schnitt": 23.4,
+    "aus": {
+     "spiele": 7
+    },
+    "trade": null
+   },
+   {
+    "name": "Naz Reid",
+    "spiele": 23,
+    "schnitt": 22.8,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jrue Holiday",
+    "spiele": 22,
+    "schnitt": 22.4,
+    "aus": {
+     "spiele": 3
+    },
+    "trade": null
+   },
+   {
+    "name": "Norman Powell",
+    "spiele": 14,
+    "schnitt": 20.9,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Isaiah Joe",
+    "spiele": 14,
+    "schnitt": 20.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Brayden Burries",
+    "spiele": 26,
+    "schnitt": 19.1,
+    "aus": null,
+    "trade": null
+   }
+  ],
+  "1": [
+   {
+    "name": "Anthony Edwards",
+    "spiele": 4,
+    "schnitt": 36.5,
+    "aus": {
+     "spiele": 22
+    },
+    "trade": null
+   },
+   {
+    "name": "Stephen Curry",
+    "spiele": 13,
+    "schnitt": 33.8,
+    "aus": null,
+    "trade": "2026-11-11"
+   },
+   {
+    "name": "Chet Holmgren",
+    "spiele": 3,
+    "schnitt": 29.5,
+    "aus": {
+     "spiele": 22
+    },
+    "trade": null
+   },
+   {
+    "name": "Cedric Coward",
+    "spiele": 25,
+    "schnitt": 28.2,
+    "aus": null,
+    "trade": "2026-10-31"
+   },
+   {
+    "name": "Jusuf Nurkic",
+    "spiele": 7,
+    "schnitt": 28.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Pascal Siakam",
+    "spiele": 24,
+    "schnitt": 27.7,
+    "aus": null,
+    "trade": "2026-11-29"
+   },
+   {
+    "name": "Isaiah Hartenstein",
+    "spiele": 24,
+    "schnitt": 25.6,
+    "aus": null,
+    "trade": "2026-10-23"
+   },
+   {
+    "name": "Josh Giddey",
+    "spiele": 22,
+    "schnitt": 25.5,
+    "aus": null,
+    "trade": "2026-11-29"
+   },
+   {
+    "name": "Miles Bridges",
+    "spiele": 24,
+    "schnitt": 25.4,
+    "aus": null,
+    "trade": "2026-11-17"
+   },
+   {
+    "name": "Cam Spencer",
+    "spiele": 26,
+    "schnitt": 24.1,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "AJ Dybantsa",
+    "spiele": 21,
+    "schnitt": 23.6,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Jakob Poeltl",
+    "spiele": 22,
+    "schnitt": 23.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Charles Bassey",
+    "spiele": 22,
+    "schnitt": 19.2,
+    "aus": null,
+    "trade": null
+   },
+   {
+    "name": "Kon Knueppel",
+    "spiele": 1,
+    "schnitt": 0.0,
+    "aus": {
+     "spiele": 14
+    },
+    "trade": null
    }
   ]
  },
