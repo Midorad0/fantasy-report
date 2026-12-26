@@ -147,8 +147,8 @@ details[open]>summary::before{transform:rotate(45deg)}
 .block .mitNote .eng{font-size:32px;margin-top:0}
 .block ul{list-style:none;margin:12px 0 0;padding:0}
 .block li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #121b3f40;font-size:17px}
-.block li:first-child{font-weight:800}
-.block .leg{font-size:16px;margin-top:14px}
+.block .leg{border:0;font-size:15px;padding:0 0 4px}
+.block li:not(.leg) span:first-child{font-weight:650}
 .beste h3{font-size:17px}
 .beste .eng{font-size:32px;margin-top:6px;overflow-wrap:break-word}
 .beste p.klein{font-size:16px;margin-top:6px}
@@ -295,10 +295,9 @@ function trades(w) {
   const gut = alle.reduce((x, y) => y.anteil > x.anteil ? y : x), schlecht = alle.reduce((x, y) => y.anteil < x.anteil ? y : x);
   const gross = T.find(t => t.blockbuster);
   const deal = (titel, s) => `<div><h3>${titel}</h3><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><p class="klein">bekam ${namen(s)}${s.t.seiten.length === 2 ? ' für ' + namen(s.t.seiten.find(x => x.id !== s.id)) : ''}</p></div>`;
-  const stars = s => [...s.bekommt].sort((x, y) => y.vorher - x.vorher).map(p => `<li><span>${esc(p.name)}</span><span class="num">${p.seit === null ? 'kein Spiel' : zahl(p.seit, 1)}</span></li>`).join('');
+  const stars = s => [...s.bekommt].sort((x, y) => (y.seit ?? -1) - (x.seit ?? -1)).map(p => `<li><span>${esc(p.name)}</span><span class="num">${p.seit === null ? 'kein Spiel' : zahl(p.seit, 1)}</span></li>`).join('');
   $('beste').innerHTML = `<div class="block"><div class="kopfz"><h3>Größter Blockbuster</h3><span>${kurz(gross.datum)}</span></div>
-    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul>${stars(s)}</ul></div>`).join('')}</div>
-    <p class="leg">Darunter steht, wen das Team bekommen hat und wie viele Punkte pro Spiel seitdem.</p></div>`
+    <div class="seiten">${gross.seiten.map(s => `<div><div class="mitNote">${note(s.note)}<p class="eng">${esc(team(s.id))}</p></div><ul><li class="leg"><span>bekommt</span><span>Schnitt seitdem</span></li>${stars(s)}</ul></div>`).join('')}</div></div>`
     + (T.length > 1 || gut.anteil > .54 ? deal('Bester Deal', gut) + deal('Schlechtester Deal', schlecht) : '');
   const letzte = w.nr === I.wochen.at(-1).nr;
   const frisch = t => letzte && t.datum > w.bis;
