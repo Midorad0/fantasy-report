@@ -6,121 +6,243 @@
  "matchups": [
   {
    "a": {
-    "id": 2,
-    "spiele": 41,
-    "bank": 0.0,
+    "id": 7,
+    "spiele": 23,
+    "bank": 133.1,
     "bestes": {
-     "name": "Amadou Szabo",
-     "punkte": 70.0
+     "name": "Cooper Flagg",
+     "punkte": 56.1
     },
     "top": [
      {
-      "name": "Bastian Castellan",
-      "punkte": 192.9,
+      "name": "Cooper Flagg",
+      "punkte": 142.4,
       "spiele": 3
      },
      {
-      "name": "Amadou Szabo",
-      "punkte": 185.4,
+      "name": "Anthony Davis",
+      "punkte": 138.5,
       "spiele": 3
      },
      {
-      "name": "Deshon Szabo",
-      "punkte": 147.4,
+      "name": "Jalen Johnson",
+      "punkte": 99.2,
       "spiele": 3
      }
     ],
-    "score": 1559.7,
-    "schnitt": 38.04
+    "score": 720.3,
+    "schnitt": 31.32
    },
    "b": {
-    "id": 3,
-    "spiele": 42,
-    "bank": 84.4,
+    "id": 1,
+    "spiele": 28,
+    "bank": 11.8,
     "bestes": {
-     "name": "Niko Redfern",
-     "punkte": 68.6
+     "name": "Pascal Siakam",
+     "punkte": 43.9
     },
     "top": [
      {
-      "name": "Terrell Redfern",
-      "punkte": 182.9,
-      "spiele": 5
-     },
-     {
-      "name": "Niko Osterholt",
-      "punkte": 176.7,
-      "spiele": 4
-     },
-     {
-      "name": "Niko Redfern",
-      "punkte": 168.4,
+      "name": "AJ Dybantsa",
+      "punkte": 89.6,
       "spiele": 3
+     },
+     {
+      "name": "Cam Spencer",
+      "punkte": 77.9,
+      "spiele": 3
+     },
+     {
+      "name": "Pascal Siakam",
+      "punkte": 76.0,
+      "spiele": 2
      }
     ],
-    "score": 1548.0,
-    "schnitt": 36.86
+    "score": 669.5,
+    "schnitt": 23.91
    },
    "unentschieden": false,
-   "mehrSpiele": 3,
+   "mehrSpiele": 1,
    "kippt": false
   },
   {
    "a": {
-    "id": 4,
-    "spiele": 38,
-    "bank": 0.0,
+    "id": 6,
+    "spiele": 26,
+    "bank": 16.0,
     "bestes": {
-     "name": "Ivo Quill",
-     "punkte": 66.8
+     "name": "Tyrese Maxey",
+     "punkte": 51.2
     },
     "top": [
      {
-      "name": "Niko Lindqvist",
-      "punkte": 168.9,
-      "spiele": 4
-     },
-     {
-      "name": "Quincy Petrovski",
-      "punkte": 159.6,
+      "name": "Deni Avdija",
+      "punkte": 112.9,
       "spiele": 3
      },
      {
-      "name": "Ivo Quill",
-      "punkte": 149.5,
+      "name": "Tyrese Maxey",
+      "punkte": 101.4,
+      "spiele": 3
+     },
+     {
+      "name": "VJ Edgecombe",
+      "punkte": 85.0,
       "spiele": 3
      }
     ],
-    "score": 1268.1,
-    "schnitt": 33.37
+    "score": 765.5,
+    "schnitt": 29.44
    },
    "b": {
-    "id": 10,
-    "spiele": 37,
+    "id": 5,
+    "spiele": 26,
     "bank": 0.0,
     "bestes": {
-     "name": "Amadou Ashgrove",
-     "punkte": 67.3
+     "name": "Nikola Jokic",
+     "punkte": 53.6
     },
     "top": [
      {
-      "name": "Amadou Lindqvist",
-      "punkte": 181.4,
-      "spiele": 4
+      "name": "Nikola Jokic",
+      "punkte": 152.3,
+      "spiele": 3
      },
      {
-      "name": "Bastian Osterholt",
-      "punkte": 142.1,
-      "spiele": 4
+      "name": "Walker Kessler",
+      "punkte": 88.1,
+      "spiele": 3
      },
      {
-      "name": "Jonas Osterholt",
-      "punkte": 134.9,
-      "spiele": 4
+      "name": "Franz Wagner",
+      "punkte": 85.8,
+      "spiele": 2
      }
     ],
-    "score": 1252.8,
-    "schnitt": 33.86
+    "score": 694.8,
+    "schnitt": 26.72
+   },
+   "unentschieden": false,
+   "mehrSpiele": null,
+   "kippt": false
+  },
+  {
+   "a": {
+    "id": 10,
+    "spiele": 34,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Devin Vassell",
+     "punkte": 54.8
+    },
+    "top": [
+     {
+      "name": "Jayson Tatum",
+      "punkte": 101.3,
+      "spiele": 3
+     },
+     {
+      "name": "Devin Vassell",
+      "punkte": 93.8,
+      "spiele": 3
+     },
+     {
+      "name": "Zion Williamson",
+      "punkte": 89.4,
+      "spiele": 2
+     }
+    ],
+    "score": 909.1,
+    "schnitt": 26.74
+   },
+   "b": {
+    "id": 9,
+    "spiele": 28,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Karl-Anthony Towns",
+     "punkte": 43.1
+    },
+    "top": [
+     {
+      "name": "Jaxson Hayes",
+      "punkte": 101.8,
+      "spiele": 3
+     },
+     {
+      "name": "Trae Young",
+      "punkte": 92.7,
+      "spiele": 3
+     },
+     {
+      "name": "Dyson Daniels",
+      "punkte": 88.7,
+      "spiele": 3
+     }
+    ],
+    "score": 757.6,
+    "schnitt": 27.06
+   },
+   "unentschieden": false,
+   "mehrSpiele": 10,
+   "kippt": true
+  },
+  {
+   "a": {
+    "id": 4,
+    "spiele": 32,
+    "bank": 0.0,
+    "bestes": {
+     "name": "Alperen Sengun",
+     "punkte": 51.9
+    },
+    "top": [
+     {
+      "name": "Alperen Sengun",
+      "punkte": 129.0,
+      "spiele": 3
+     },
+     {
+      "name": "Darius Acuff Jr.",
+      "punkte": 88.6,
+      "spiele": 3
+     },
+     {
+      "name": "Kyshawn George",
+      "punkte": 87.1,
+      "spiele": 3
+     }
+    ],
+    "score": 785.4,
+    "schnitt": 24.54
+   },
+   "b": {
+    "id": 11,
+    "spiele": 23,
+    "bank": 39.4,
+    "bestes": {
+     "name": "Kel'el Ware",
+     "punkte": 48.6
+    },
+    "top": [
+     {
+      "name": "Kel'el Ware",
+      "punkte": 116.6,
+      "spiele": 3
+     },
+     {
+      "name": "Donovan Mitchell",
+      "punkte": 91.4,
+      "spiele": 3
+     },
+     {
+      "name": "Ajay Mitchell",
+      "punkte": 74.0,
+      "spiele": 3
+     }
+    ],
+    "score": 631.9,
+    "schnitt": 27.47
    },
    "unentschieden": false,
    "mehrSpiele": 4,
@@ -128,237 +250,115 @@
   },
   {
    "a": {
-    "id": 8,
-    "spiele": 43,
-    "bank": 58.1,
-    "bestes": {
-     "name": "Rasmus Fairweather",
-     "punkte": 91.3
-    },
-    "top": [
-     {
-      "name": "Rasmus Osterholt",
-      "punkte": 211.8,
-      "spiele": 4
-     },
-     {
-      "name": "Rasmus Fairweather",
-      "punkte": 210.2,
-      "spiele": 4
-     },
-     {
-      "name": "Marquis Petrovski",
-      "punkte": 176.5,
-      "spiele": 3
-     }
-    ],
-    "score": 1659.3,
-    "schnitt": 38.59
-   },
-   "b": {
-    "id": 6,
-    "spiele": 47,
-    "bank": 72.2,
-    "bestes": {
-     "name": "Malik Ashgrove",
-     "punkte": 69.5
-    },
-    "top": [
-     {
-      "name": "Malik Ashgrove",
-      "punkte": 215.6,
-      "spiele": 4
-     },
-     {
-      "name": "Rasmus Kowal",
-      "punkte": 186.3,
-      "spiele": 4
-     },
-     {
-      "name": "Tarek Lindqvist",
-      "punkte": 157.1,
-      "spiele": 4
-     }
-    ],
-    "score": 1607.6,
-    "schnitt": 34.2
-   },
-   "unentschieden": false,
-   "mehrSpiele": 6,
-   "kippt": false
-  },
-  {
-   "a": {
-    "id": 9,
-    "spiele": 39,
+    "id": 2,
+    "spiele": 30,
     "bank": 0.0,
     "bestes": {
-     "name": "Ivo Thornbury",
-     "punkte": 65.3
+     "name": "Victor Wembanyama",
+     "punkte": 57.2
     },
     "top": [
      {
-      "name": "Ivo Thornbury",
-      "punkte": 211.3,
-      "spiele": 4
+      "name": "Darryn Peterson",
+      "punkte": 109.6,
+      "spiele": 3
      },
      {
-      "name": "Luka Redfern",
-      "punkte": 185.0,
-      "spiele": 4
+      "name": "Victor Wembanyama",
+      "punkte": 105.9,
+      "spiele": 2
      },
      {
-      "name": "Rasmus Redfern",
-      "punkte": 148.3,
-      "spiele": 4
+      "name": "Ace Bailey",
+      "punkte": 102.8,
+      "spiele": 3
      }
     ],
-    "score": 1352.2,
-    "schnitt": 34.67
+    "score": 953.9,
+    "schnitt": 31.8
    },
    "b": {
-    "id": 5,
-    "spiele": 35,
-    "bank": 321.2,
+    "id": 3,
+    "spiele": 23,
+    "bank": 178.4,
     "bestes": {
-     "name": "Malik Petrovski",
-     "punkte": 67.8
+     "name": "Luka Doncic",
+     "punkte": 75.4
     },
     "top": [
      {
-      "name": "Cedric Vandermeer",
-      "punkte": 147.6,
+      "name": "Luka Doncic",
+      "punkte": 134.6,
       "spiele": 3
      },
      {
-      "name": "Terrell Szabo",
-      "punkte": 115.3,
+      "name": "Ausar Thompson",
+      "punkte": 105.0,
       "spiele": 3
      },
      {
-      "name": "Malik Petrovski",
-      "punkte": 110.8,
-      "spiele": 2
+      "name": "Jarrett Allen",
+      "punkte": 100.6,
+      "spiele": 3
      }
     ],
-    "score": 1065.1,
-    "schnitt": 30.43
+    "score": 705.6,
+    "schnitt": 30.68
    },
    "unentschieden": false,
-   "mehrSpiele": 9,
-   "kippt": false
-  },
-  {
-   "a": {
-    "id": 1,
-    "spiele": 39,
-    "bank": 0.0,
-    "bestes": {
-     "name": "Quincy Fairweather",
-     "punkte": 91.2
-    },
-    "top": [
-     {
-      "name": "Luka Lindqvist",
-      "punkte": 199.7,
-      "spiele": 4
-     },
-     {
-      "name": "Quincy Fairweather",
-      "punkte": 198.7,
-      "spiele": 3
-     },
-     {
-      "name": "Jonas Lindqvist",
-      "punkte": 178.5,
-      "spiele": 4
-     }
-    ],
-    "score": 1437.2,
-    "schnitt": 36.85
-   },
-   "b": {
-    "id": 7,
-    "spiele": 32,
-    "bank": 191.0,
-    "bestes": {
-     "name": "Jonas Szabo",
-     "punkte": 71.6
-    },
-    "top": [
-     {
-      "name": "Marquis Osterholt",
-      "punkte": 135.2,
-      "spiele": 4
-     },
-     {
-      "name": "Luka Szabo",
-      "punkte": 113.5,
-      "spiele": 4
-     },
-     {
-      "name": "Jonas Szabo",
-      "punkte": 100.5,
-      "spiele": 2
-     }
-    ],
-    "score": 1071.1,
-    "schnitt": 33.47
-   },
-   "unentschieden": false,
-   "mehrSpiele": 1,
+   "mehrSpiele": 2,
    "kippt": false
   }
  ],
  "alle": {
-  "2": {
-   "siege": 7,
-   "niederlagen": 2,
+  "7": {
+   "siege": 4,
+   "niederlagen": 5,
    "unentschieden": 0
   },
-  "3": {
+  "1": {
+   "siege": 1,
+   "niederlagen": 8,
+   "unentschieden": 0
+  },
+  "6": {
    "siege": 6,
    "niederlagen": 3,
    "unentschieden": 0
   },
-  "4": {
-   "siege": 3,
-   "niederlagen": 6,
-   "unentschieden": 0
-  },
-  "10": {
+  "5": {
    "siege": 2,
    "niederlagen": 7,
    "unentschieden": 0
   },
-  "8": {
-   "siege": 9,
-   "niederlagen": 0,
-   "unentschieden": 0
-  },
-  "6": {
+  "10": {
    "siege": 8,
    "niederlagen": 1,
    "unentschieden": 0
   },
   "9": {
-   "siege": 4,
-   "niederlagen": 5,
-   "unentschieden": 0
-  },
-  "5": {
-   "siege": 0,
-   "niederlagen": 9,
-   "unentschieden": 0
-  },
-  "1": {
    "siege": 5,
    "niederlagen": 4,
    "unentschieden": 0
   },
-  "7": {
-   "siege": 1,
-   "niederlagen": 8,
+  "4": {
+   "siege": 7,
+   "niederlagen": 2,
+   "unentschieden": 0
+  },
+  "11": {
+   "siege": 0,
+   "niederlagen": 9,
+   "unentschieden": 0
+  },
+  "2": {
+   "siege": 9,
+   "niederlagen": 0,
+   "unentschieden": 0
+  },
+  "3": {
+   "siege": 3,
+   "niederlagen": 6,
    "unentschieden": 0
   }
  },
@@ -366,60 +366,60 @@
   {
    "art": "team",
    "titel": "Team der Woche",
-   "wer": "Pick and Stroll",
-   "wert": "1.659,3",
-   "text": "Punkte, 38,6 pro Spiel"
+   "wer": "Collecting Hoopers",
+   "wert": "953,9",
+   "text": "Punkte, 31,8 pro Spiel"
   },
   {
    "art": "pech",
    "titel": "Pechvogel",
-   "wer": "Zonenverteidiger",
-   "wert": "8 von 9",
+   "wer": "David's Loser trupp",
+   "wert": "5 von 9",
    "text": "So viele Gegner wären schlagbar gewesen, nur der eigene nicht"
   },
   {
    "art": "glueck",
    "titel": "Glückspilz",
-   "wer": "Crunchtime Clowns",
-   "wert": "3 von 9",
+   "wer": "Oskar's Otherworldly Team",
+   "wert": "4 von 9",
    "text": "So wenige Gegner wären schlagbar gewesen, einer reicht"
   },
   {
    "art": "krimi",
    "titel": "Krimi der Woche",
-   "wer": "Brettcenter gegen Bankwärmer 05",
-   "wert": "11,7",
+   "wer": "Oskar's Otherworldly Team gegen 13 Angry Men",
+   "wert": "50,8",
    "text": "Punkte Unterschied"
   },
   {
    "art": "klatsche",
    "titel": "Klatsche der Woche",
-   "wer": "Airball United gegen Freiwurf Fiasko",
-   "wert": "366,1",
+   "wer": "Collecting Hoopers gegen LeShaqs Hodensack",
+   "wert": "248,3",
    "text": "Punkte Unterschied"
   },
   {
    "art": "spieler",
    "titel": "Spieler der Woche",
-   "wer": "Malik Ashgrove",
-   "wert": "215,6",
-   "text": "Punkte in 4 Spielen für Zonenverteidiger"
+   "wer": "Nikola Jokic",
+   "wert": "152,3",
+   "text": "Punkte in 3 Spielen für Valentin's Spirited Team"
   },
   {
    "art": "spiel",
    "titel": "Bestes Einzelspiel",
-   "wer": "Rasmus Fairweather",
-   "wert": "91,3",
-   "text": "Punkte an einem Abend für Pick and Stroll"
+   "wer": "Luka Doncic",
+   "wert": "75,4",
+   "text": "Punkte an einem Abend für LeShaqs Hodensack"
   },
   {
    "art": "bank",
    "titel": "Vergoldete Bank",
-   "wer": "Rebound Rentner",
-   "wert": "321,2",
+   "wer": "LeShaqs Hodensack",
+   "wert": "178,4",
    "text": "Punkte auf der Bank liegen lassen"
   }
  ],
- "schlagzeile": "Nur 11,7 Punkte zwischen Brettcenter und Bankwärmer 05",
- "text": "Am Ende steht es 1.559,7 zu 1.548,0. Am deutlichsten wurde es bei Airball United gegen Freiwurf Fiasko mit 366,1 Punkten Unterschied. Bei gleicher Spielzahl hätte Ohne Abwehr gegen Crunchtime Clowns gewonnen."
+ "schlagzeile": "Klatsche der Woche: Collecting Hoopers gegen LeShaqs Hodensack, 953,9 zu 705,6",
+ "text": "2 von 5 Matchups wären bei gleicher Spielzahl andersherum ausgegangen."
 }

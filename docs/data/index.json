@@ -1,49 +1,49 @@
 {
- "beispiel": true,
- "liga": "Beispiel-Liga",
+ "beispiel": false,
+ "liga": "NBA Fantasy",
  "saison": 2027,
- "stand": "2026-12-26T14:37+00:00",
+ "stand": "2026-12-26T14:51+00:00",
  "typ": "punkte",
  "teams": {
   "1": {
-   "name": "Airball United",
-   "kurz": "AIR"
+   "name": "13 Angry Men",
+   "kurz": "13AM"
   },
   "2": {
-   "name": "Brettcenter",
-   "kurz": "BRE"
+   "name": "Collecting Hoopers",
+   "kurz": "JMG"
   },
   "3": {
-   "name": "Bankwärmer 05",
-   "kurz": "BNK"
+   "name": "LeShaqs Hodensack",
+   "kurz": "MWB"
   },
   "4": {
-   "name": "Crunchtime Clowns",
-   "kurz": "CLO"
+   "name": "Fabian's Fantastic Team",
+   "kurz": "FFT"
   },
   "5": {
-   "name": "Rebound Rentner",
-   "kurz": "REN"
+   "name": "Valentin's Spirited Team",
+   "kurz": "VST"
   },
   "6": {
-   "name": "Zonenverteidiger",
-   "kurz": "ZON"
+   "name": "Julius verfickter burger",
+   "kurz": "JVB"
   },
   "7": {
-   "name": "Freiwurf Fiasko",
-   "kurz": "FIA"
-  },
-  "8": {
-   "name": "Pick and Stroll",
-   "kurz": "PNS"
+   "name": "Oskar's Otherworldly Team",
+   "kurz": "OOT"
   },
   "9": {
-   "name": "Korbflechter",
-   "kurz": "KOR"
+   "name": "David's Loser trupp",
+   "kurz": "DDT"
   },
   "10": {
-   "name": "Ohne Abwehr",
-   "kurz": "OHN"
+   "name": "WINsanity Monkeys",
+   "kurz": "WIN"
+  },
+  "11": {
+   "name": "Felix Curry",
+   "kurz": "FFT"
   }
  },
  "wochen": [
@@ -94,23 +94,23 @@
   }
  ],
  "check": {
-  "gesamt": 42,
-  "gewonnen": 36,
+  "gesamt": 40,
+  "gewonnen": 31,
   "stufen": [
    {
     "name": "1 bis 2 Spiele mehr",
-    "gesamt": 16,
-    "gewonnen": 12
+    "gesamt": 9,
+    "gewonnen": 6
    },
    {
     "name": "3 bis 4 Spiele mehr",
-    "gesamt": 8,
-    "gewonnen": 7
+    "gesamt": 14,
+    "gewonnen": 9
    },
    {
     "name": "5 oder mehr",
-    "gesamt": 18,
-    "gewonnen": 17
+    "gesamt": 17,
+    "gewonnen": 16
    }
   ]
  },
@@ -121,293 +121,734 @@
    "siege": 8,
    "niederlagen": 1,
    "unentschieden": 0,
-   "soll": 7.67,
+   "soll": 6.39,
    "ist": 8.0,
-   "glueck": 0.33
+   "glueck": 1.61
   },
   {
-   "id": 1,
+   "id": 10,
    "platz": 2,
    "siege": 7,
    "niederlagen": 2,
    "unentschieden": 0,
-   "soll": 4.0,
+   "soll": 8.22,
    "ist": 7.0,
-   "glueck": 3.0
-  },
-  {
-   "id": 3,
-   "platz": 3,
-   "siege": 6,
-   "niederlagen": 3,
-   "unentschieden": 0,
-   "soll": 6.78,
-   "ist": 6.0,
-   "glueck": -0.78
-  },
-  {
-   "id": 8,
-   "platz": 4,
-   "siege": 6,
-   "niederlagen": 3,
-   "unentschieden": 0,
-   "soll": 5.67,
-   "ist": 6.0,
-   "glueck": 0.33
-  },
-  {
-   "id": 10,
-   "platz": 5,
-   "siege": 5,
-   "niederlagen": 4,
-   "unentschieden": 0,
-   "soll": 5.78,
-   "ist": 5.0,
-   "glueck": -0.78
-  },
-  {
-   "id": 6,
-   "platz": 6,
-   "siege": 3,
-   "niederlagen": 6,
-   "unentschieden": 0,
-   "soll": 5.44,
-   "ist": 3.0,
-   "glueck": -2.44
-  },
-  {
-   "id": 4,
-   "platz": 7,
-   "siege": 3,
-   "niederlagen": 6,
-   "unentschieden": 0,
-   "soll": 3.22,
-   "ist": 3.0,
-   "glueck": -0.22
+   "glueck": -1.22
   },
   {
    "id": 9,
-   "platz": 8,
-   "siege": 3,
-   "niederlagen": 6,
+   "platz": 3,
+   "siege": 5,
+   "niederlagen": 4,
    "unentschieden": 0,
-   "soll": 3.0,
-   "ist": 3.0,
-   "glueck": -0.0
+   "soll": 5.22,
+   "ist": 5.0,
+   "glueck": -0.22
+  },
+  {
+   "id": 4,
+   "platz": 4,
+   "siege": 5,
+   "niederlagen": 4,
+   "unentschieden": 0,
+   "soll": 6.0,
+   "ist": 5.0,
+   "glueck": -1.0
+  },
+  {
+   "id": 5,
+   "platz": 5,
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0,
+   "soll": 4.78,
+   "ist": 4.0,
+   "glueck": -0.78
+  },
+  {
+   "id": 1,
+   "platz": 6,
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0,
+   "soll": 2.78,
+   "ist": 4.0,
+   "glueck": 1.22
+  },
+  {
+   "id": 3,
+   "platz": 7,
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0,
+   "soll": 3.44,
+   "ist": 4.0,
+   "glueck": 0.56
+  },
+  {
+   "id": 6,
+   "platz": 8,
+   "siege": 4,
+   "niederlagen": 5,
+   "unentschieden": 0,
+   "soll": 3.39,
+   "ist": 4.0,
+   "glueck": 0.61
   },
   {
    "id": 7,
    "platz": 9,
-   "siege": 3,
-   "niederlagen": 6,
+   "siege": 4,
+   "niederlagen": 5,
    "unentschieden": 0,
-   "soll": 3.11,
-   "ist": 3.0,
-   "glueck": -0.11
+   "soll": 2.78,
+   "ist": 4.0,
+   "glueck": 1.22
   },
   {
-   "id": 5,
+   "id": 11,
    "platz": 10,
-   "siege": 1,
-   "niederlagen": 8,
+   "siege": 0,
+   "niederlagen": 9,
    "unentschieden": 0,
-   "soll": 0.33,
-   "ist": 1.0,
-   "glueck": 0.67
+   "soll": 2.0,
+   "ist": 0.0,
+   "glueck": -2.0
   }
  ],
  "trades": [
   {
-   "datum": "2026-12-16",
-   "woche": 9,
+   "datum": "2026-12-26",
+   "woche": null,
    "vorlaeufig": true,
-   "groesse": 68.69,
+   "groesse": 48.68,
    "seiten": [
-    {
-     "id": 10,
-     "note": 2,
-     "anteil": 0.548,
-     "bilanz": 26.57,
-     "bekommt": [
-      {
-       "name": "Tarek Petrovski",
-       "vorher": 43.8,
-       "seit": 61.8,
-       "spiele": 1
-      }
-     ]
-    },
     {
      "id": 5,
-     "note": 4,
-     "anteil": 0.452,
-     "bilanz": -26.57,
-     "bekommt": [
-      {
-       "name": "Bastian Osterholt",
-       "vorher": 46.28,
-       "seit": 22.1,
-       "spiele": 2
-      }
-     ]
-    }
-   ],
-   "text": "Leichter Vorteil für Ohne Abwehr, aber Rebound Rentner kann das noch drehen."
-  },
-  {
-   "datum": "2026-12-05",
-   "woche": 7,
-   "vorlaeufig": false,
-   "groesse": 53.7,
-   "seiten": [
-    {
-     "id": 3,
      "note": 2,
-     "anteil": 0.585,
-     "bilanz": 70.97,
+     "anteil": 0.625,
+     "bilanz": 11.19,
      "bekommt": [
       {
-       "name": "Malik Osterholt",
-       "vorher": 38.94,
-       "seit": 43.73,
-       "spiele": 7
+       "name": "Dejounte Murray",
+       "vorher": 18.28,
+       "seit": null,
+       "spiele": 0
+      },
+      {
+       "name": "Jalen Brunson",
+       "vorher": 27.06,
+       "seit": null,
+       "spiele": 0
       }
      ]
     },
     {
-     "id": 8,
-     "note": 4,
-     "anteil": 0.415,
-     "bilanz": -70.97,
+     "id": 2,
+     "note": 5,
+     "anteil": 0.375,
+     "bilanz": -11.19,
      "bekommt": [
       {
-       "name": "Bastian Vandermeer",
-       "vorher": 36.15,
-       "seit": 37.95,
-       "spiele": 6
-      }
-     ]
-    }
-   ],
-   "text": "Leichter Vorteil für Bankwärmer 05, aber Pick and Stroll kann das noch drehen."
-  },
-  {
-   "datum": "2026-11-26",
-   "woche": 6,
-   "vorlaeufig": false,
-   "groesse": 70.32,
-   "seiten": [
-    {
-     "id": 6,
-     "note": 1,
-     "anteil": 0.777,
-     "bilanz": 298.29,
-     "bekommt": [
+       "name": "Naz Reid",
+       "vorher": 23.74,
+       "seit": null,
+       "spiele": 0
+      },
       {
-       "name": "Malik Ashgrove",
-       "vorher": 46.24,
-       "seit": 45.93,
-       "spiele": 12
-      }
-     ]
-    },
-    {
-     "id": 1,
-     "note": 6,
-     "anteil": 0.223,
-     "bilanz": -298.29,
-     "bekommt": [
-      {
-       "name": "Ivo Petrovski",
-       "vorher": 45.47,
+       "name": "Jrue Holiday",
+       "vorher": 22.56,
        "seit": null,
        "spiele": 0
       }
      ]
     }
    ],
-   "text": "Zonenverteidiger profitiert auch vom Pech der anderen Seite: Ivo Petrovski stand seitdem nicht auf dem Feld."
+   "text": "Seit dem Trade hat noch niemand gespielt. Die Noten beruhen auf den Leistungen davor."
   },
   {
-   "datum": "2026-11-12",
-   "woche": 4,
-   "vorlaeufig": false,
-   "groesse": 123.96,
+   "datum": "2026-12-25",
+   "woche": null,
+   "vorlaeufig": true,
+   "groesse": 60.3,
    "seiten": [
     {
      "id": 2,
-     "note": 2,
-     "anteil": 0.573,
-     "bilanz": 269.81,
+     "note": 3,
+     "anteil": 0.533,
+     "bilanz": 9.28,
      "bekommt": [
       {
-       "name": "Deshon Szabo",
-       "vorher": 52.48,
-       "seit": 46.57,
-       "spiele": 11
-      },
-      {
-       "name": "Bastian Castellan",
-       "vorher": 48.13,
-       "seit": 51.94,
-       "spiele": 16
+       "name": "Anthony Edwards",
+       "vorher": 36.45,
+       "seit": null,
+       "spiele": 0
       }
      ]
     },
     {
-     "id": 9,
-     "note": 4,
-     "anteil": 0.427,
-     "bilanz": -269.81,
+     "id": 1,
+     "note": 3,
+     "anteil": 0.467,
+     "bilanz": -9.28,
      "bekommt": [
       {
-       "name": "Ivo Thornbury",
-       "vorher": 55.43,
-       "seit": 53.75,
-       "spiele": 19
+       "name": "Jaden McDaniels",
+       "vorher": 29.13,
+       "seit": null,
+       "spiele": 0
+      },
+      {
+       "name": "Onyeka Okongwu",
+       "vorher": 26.95,
+       "seit": null,
+       "spiele": 0
       }
      ]
     }
    ],
-   "text": "Leichter Vorteil für Brettcenter, aber Korbflechter kann das noch drehen.",
-   "blockbuster": true
+   "text": "Seit dem Trade hat noch niemand gespielt. Die Noten beruhen auf den Leistungen davor."
   },
   {
-   "datum": "2026-10-31",
-   "woche": 2,
-   "vorlaeufig": false,
-   "groesse": 59.83,
+   "datum": "2026-12-23",
+   "woche": null,
+   "vorlaeufig": true,
+   "groesse": 25.6,
    "seiten": [
     {
-     "id": 7,
+     "id": 1,
      "note": 1,
-     "anteil": 0.778,
-     "bilanz": 430.53,
+     "anteil": 1.0,
+     "bilanz": 22.51,
      "bekommt": [
       {
-       "name": "Rasmus Ashgrove",
-       "vorher": 44.3,
-       "seit": 40.17,
-       "spiele": 26
+       "name": "OG Anunoby",
+       "vorher": 23.44,
+       "seit": 15.7,
+       "spiele": 1
+      },
+      {
+       "name": "Derrick White",
+       "vorher": 23.64,
+       "seit": 29.2,
+       "spiele": 1
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "note": 6,
+     "anteil": 0.0,
+     "bilanz": -22.51,
+     "bekommt": [
+      {
+       "name": "Kon Knueppel",
+       "vorher": 0.0,
+       "seit": null,
+       "spiele": 0
+      }
+     ]
+    }
+   ],
+   "text": "13 Angry Men profitiert auch vom Pech der anderen Seite: Kon Knueppel stand seitdem nicht auf dem Feld."
+  },
+  {
+   "datum": "2026-12-22",
+   "woche": null,
+   "vorlaeufig": true,
+   "groesse": 46.63,
+   "seiten": [
+    {
+     "id": 3,
+     "note": 2,
+     "anteil": 0.566,
+     "bilanz": 12.64,
+     "bekommt": [
+      {
+       "name": "James Harden",
+       "vorher": 28.66,
+       "seit": 39.4,
+       "spiele": 1
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 4,
+     "anteil": 0.434,
+     "bilanz": -12.64,
+     "bekommt": [
+      {
+       "name": "Zach LaVine",
+       "vorher": 24.17,
+       "seit": 27.4,
+       "spiele": 1
+      },
+      {
+       "name": "Jaylen Brown",
+       "vorher": 26.02,
+       "seit": 21.05,
+       "spiele": 2
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für LeShaqs Hodensack, aber WINsanity Monkeys kann das noch drehen."
+  },
+  {
+   "datum": "2026-12-01",
+   "woche": 7,
+   "vorlaeufig": false,
+   "groesse": 113.76,
+   "seiten": [
+    {
+     "id": 2,
+     "note": 2,
+     "anteil": 0.588,
+     "bilanz": 92.08,
+     "bekommt": [
+      {
+       "name": "Dejounte Murray",
+       "vorher": 23.36,
+       "seit": 12.57,
+       "spiele": 8
+      },
+      {
+       "name": "Derrick White",
+       "vorher": 21.19,
+       "seit": 29.7,
+       "spiele": 9
+      },
+      {
+       "name": "Ace Bailey",
+       "vorher": 21.83,
+       "seit": 23.77,
+       "spiele": 9
+      },
+      {
+       "name": "Shai Gilgeous-Alexander",
+       "vorher": 33.96,
+       "seit": 36.45,
+       "spiele": 10
       }
      ]
     },
     {
      "id": 4,
-     "note": 6,
-     "anteil": 0.222,
-     "bilanz": -430.53,
+     "note": 4,
+     "anteil": 0.412,
+     "bilanz": -92.08,
      "bekommt": [
       {
-       "name": "Amadou Thornbury",
-       "vorher": 36.91,
-       "seit": 25.03,
-       "spiele": 26
+       "name": "Tyrese Haliburton",
+       "vorher": 34.6,
+       "seit": 27.97,
+       "spiele": 3
+      },
+      {
+       "name": "Trey Murphy III",
+       "vorher": 25.62,
+       "seit": 22.23,
+       "spiele": 8
+      },
+      {
+       "name": "Stephon Castle",
+       "vorher": 28.39,
+       "seit": 28.34,
+       "spiele": 10
       }
      ]
     }
    ],
-   "text": "Das war Diebstahl bei Tageslicht. Freiwurf Fiasko sagt danke, Crunchtime Clowns sollte die Trade-Anfragen erst mal stummschalten."
+   "text": "Leichter Vorteil für Collecting Hoopers, aber Fabian's Fantastic Team kann das noch drehen.",
+   "blockbuster": true
+  },
+  {
+   "datum": "2026-11-29",
+   "woche": 6,
+   "vorlaeufig": false,
+   "groesse": 61.63,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 3,
+     "anteil": 0.51,
+     "bilanz": 6.09,
+     "bekommt": [
+      {
+       "name": "Alex Sarr",
+       "vorher": 21.81,
+       "seit": 20.55,
+       "spiele": 11
+      },
+      {
+       "name": "Zion Williamson",
+       "vorher": 30.37,
+       "seit": 31.99,
+       "spiele": 10
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 3,
+     "anteil": 0.49,
+     "bilanz": -6.09,
+     "bekommt": [
+      {
+       "name": "Pascal Siakam",
+       "vorher": 26.56,
+       "seit": 26.81,
+       "spiele": 10
+      },
+      {
+       "name": "Josh Giddey",
+       "vorher": 25.86,
+       "seit": 25.77,
+       "spiele": 10
+      }
+     ]
+    }
+   ],
+   "text": "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
+  },
+  {
+   "datum": "2026-11-21",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 64.89,
+   "seiten": [
+    {
+     "id": 11,
+     "note": 2,
+     "anteil": 0.646,
+     "bilanz": 67.94,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 27.23,
+       "seit": 27.97,
+       "spiele": 15
+      },
+      {
+       "name": "Kyrie Irving",
+       "vorher": 28.62,
+       "seit": 19.87,
+       "spiele": 7
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 5,
+     "anteil": 0.354,
+     "bilanz": -67.94,
+     "bekommt": [
+      {
+       "name": "Pascal Siakam",
+       "vorher": 28.63,
+       "seit": 24.52,
+       "spiele": 14
+      },
+      {
+       "name": "De'Aaron Fox",
+       "vorher": 23.38,
+       "seit": 20.62,
+       "spiele": 6
+      }
+     ]
+    }
+   ],
+   "text": "Vorteil Felix Curry. WINsanity Monkeys braucht von den neuen Spielern deutlich mehr."
+  },
+  {
+   "datum": "2026-11-17",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 57.96,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 0.728,
+     "bilanz": 156.78,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 26.82,
+       "seit": 28.2,
+       "spiele": 17
+      },
+      {
+       "name": "Josh Giddey",
+       "vorher": 23.05,
+       "seit": 28.24,
+       "spiele": 15
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 6,
+     "anteil": 0.272,
+     "bilanz": -156.78,
+     "bekommt": [
+      {
+       "name": "Miles Bridges",
+       "vorher": 26.02,
+       "seit": 23.85,
+       "spiele": 17
+      },
+      {
+       "name": "Wendell Carter Jr.",
+       "vorher": 25.04,
+       "seit": 22.32,
+       "spiele": 15
+      }
+     ]
+    }
+   ],
+   "text": "Das war Diebstahl bei Tageslicht. WINsanity Monkeys sagt danke, 13 Angry Men sollte die Trade-Anfragen erst mal stummschalten."
+  },
+  {
+   "datum": "2026-11-17",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 38.92,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 2,
+     "anteil": 0.555,
+     "bilanz": 22.0,
+     "bekommt": [
+      {
+       "name": "Yaxel Lendeborg",
+       "vorher": 28.88,
+       "seit": 25.87,
+       "spiele": 17
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 4,
+     "anteil": 0.445,
+     "bilanz": -22.0,
+     "bekommt": [
+      {
+       "name": "Davion Mitchell",
+       "vorher": 31.52,
+       "seit": 23.94,
+       "spiele": 16
+      }
+     ]
+    }
+   ],
+   "text": "Leichter Vorteil für WINsanity Monkeys, aber Valentin's Spirited Team kann das noch drehen."
+  },
+  {
+   "datum": "2026-11-16",
+   "woche": 5,
+   "vorlaeufig": false,
+   "groesse": 80.91,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 3,
+     "anteil": 0.526,
+     "bilanz": 35.11,
+     "bekommt": [
+      {
+       "name": "Domantas Sabonis",
+       "vorher": 33.72,
+       "seit": 28.69,
+       "spiele": 16
+      },
+      {
+       "name": "James Harden",
+       "vorher": 25.82,
+       "seit": 32.03,
+       "spiele": 15
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "note": 3,
+     "anteil": 0.474,
+     "bilanz": -35.11,
+     "bekommt": [
+      {
+       "name": "Scottie Barnes",
+       "vorher": 33.72,
+       "seit": 41.11,
+       "spiele": 11
+      },
+      {
+       "name": "Paul George",
+       "vorher": 30.62,
+       "seit": 21.38,
+       "spiele": 13
+      }
+     ]
+    }
+   ],
+   "text": "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
+  },
+  {
+   "datum": "2026-11-11",
+   "woche": 4,
+   "vorlaeufig": false,
+   "groesse": 48.81,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 0.669,
+     "bilanz": 176.12,
+     "bekommt": [
+      {
+       "name": "Jamal Murray",
+       "vorher": 36.85,
+       "seit": 36.56,
+       "spiele": 18
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "note": 5,
+     "anteil": 0.331,
+     "bilanz": -176.12,
+     "bekommt": [
+      {
+       "name": "Stephen Curry",
+       "vorher": 33.44,
+       "seit": 35.51,
+       "spiele": 8
+      }
+     ]
+    }
+   ],
+   "text": "Klarer Gewinner: WINsanity Monkeys. Für 13 Angry Men hat sich der Deal bisher nicht gelohnt."
+  },
+  {
+   "datum": "2026-10-31",
+   "woche": 2,
+   "vorlaeufig": false,
+   "groesse": 46.78,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.716,
+     "bilanz": 248.3,
+     "bekommt": [
+      {
+       "name": "Julius Randle",
+       "vorher": 27.32,
+       "seit": 27.66,
+       "spiele": 25
+      },
+      {
+       "name": "Cedric Coward",
+       "vorher": 26.62,
+       "seit": 29.28,
+       "spiele": 26
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "note": 5,
+     "anteil": 0.284,
+     "bilanz": -248.3,
+     "bekommt": [
+      {
+       "name": "Jalen Brunson",
+       "vorher": 25.07,
+       "seit": 27.56,
+       "spiele": 24
+      }
+     ]
+    }
+   ],
+   "text": "Klarer Gewinner: 13 Angry Men. Für Collecting Hoopers hat sich der Deal bisher nicht gelohnt."
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 26.88,
+   "seiten": [
+    {
+     "id": 1,
+     "note": 1,
+     "anteil": 0.95,
+     "bilanz": 178.79,
+     "bekommt": [
+      {
+       "name": "Isaiah Hartenstein",
+       "vorher": 26.48,
+       "seit": 27.54,
+       "spiele": 27
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "note": 6,
+     "anteil": 0.05,
+     "bilanz": -178.79,
+     "bekommt": [
+      {
+       "name": "Myles Turner",
+       "vorher": 21.88,
+       "seit": 21.95,
+       "spiele": 17
+      }
+     ]
+    }
+   ],
+   "text": "Das war Diebstahl bei Tageslicht. 13 Angry Men sagt danke, WINsanity Monkeys sollte die Trade-Anfragen erst mal stummschalten."
+  },
+  {
+   "datum": "2026-10-23",
+   "woche": 1,
+   "vorlaeufig": false,
+   "groesse": 43.09,
+   "seiten": [
+    {
+     "id": 10,
+     "note": 1,
+     "anteil": 0.722,
+     "bilanz": 122.05,
+     "bekommt": [
+      {
+       "name": "Kevin Durant",
+       "vorher": 27.78,
+       "seit": 27.45,
+       "spiele": 28
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 6,
+     "anteil": 0.278,
+     "bilanz": -122.05,
+     "bekommt": [
+      {
+       "name": "Paolo Banchero",
+       "vorher": 36.8,
+       "seit": null,
+       "spiele": 0
+      }
+     ]
+    }
+   ],
+   "text": "WINsanity Monkeys profitiert auch vom Pech der anderen Seite: Paolo Banchero stand seitdem nicht auf dem Feld."
   }
  ],
  "tradeFehler": false
