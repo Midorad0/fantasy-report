@@ -1156,8 +1156,8 @@ async function glockeFehler(fehler) {
   const mit = (text, code) => `${text} (Fehler: ${code})`;
   if (!navigator.onLine) return 'Du bist gerade offline. Versuch es noch einmal, sobald du wieder Internet hast.';
   if ((await Promise.all([da(pushSkript), da(einstellungen)])).includes(false)) return mit(/Firefox/.test(navigator.userAgent)
-    ? 'Firefox blockiert OneSignal, den Dienst hinter den Nachrichten. Meist ist das sein eigener Schutz vor Aktivitätenverfolgung, auch ohne Werbeblocker. Klick links neben der Adresse auf das Schild und schalte den Schutz für diese Seite aus. In einem privaten Fenster geht es nicht.'
-    : 'Etwas blockiert OneSignal, den Dienst hinter den Nachrichten. Das kann ein Werbeblocker sein, aber auch der Browser selbst, ein VPN oder das WLAN. Gib diese Seite dort frei oder probier es in Chrome.', 'blockiert');
+    ? 'Firefox blockiert OneSignal, den Dienst hinter den Nachrichten. Meist ist das sein eigener Schutz vor Aktivitätenverfolgung, auch ohne Werbeblocker. Klick links neben der Adresse auf das Schild und schalte den Schutz für diese Seite aus. In einem privaten Fenster geht es nicht. Hilft das nicht, liegt es an einem Werbeblocker oder DNS-Filter wie NextDNS, dann gib dort onesignal.com frei.'
+    : 'Etwas blockiert OneSignal, den Dienst hinter den Nachrichten. Das kann ein Werbeblocker sein, ein DNS-Filter wie NextDNS oder AdGuard, der Browser selbst, ein VPN oder das WLAN. Gib dort onesignal.com frei und tippe noch einmal auf die Glocke.', 'blockiert');
   try {
     const worker = await navigator.serviceWorker.getRegistration(pushOrdner) ?? await navigator.serviceWorker.register(`${pushOrdner}OneSignalSDKWorker.js?appId=${I.push}`, {scope: pushOrdner});
     for (let i = 0; i < 20 && !worker.active; i++) await new Promise(r => setTimeout(r, 250));
