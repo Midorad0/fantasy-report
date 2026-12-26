@@ -409,7 +409,7 @@
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen 13 Angry Men, 1.189,5 zu 874,1",
  "text": "Am engsten war es bei Collecting Hoopers gegen Julius verfickter burger mit 60,8 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen Valentin's Spirited Team gewonnen.",
  "hauptspiel": 4,
- "version": 5,
+ "version": 6,
  "check": {
   "gesamt": 15,
   "gewonnen": 11,
@@ -760,7 +760,7 @@
     "gesundPlatz": 1,
     "formPlatz": 5,
     "platz": 4,
-    "urteil": "Gesund wäre das der Kader auf Platz 1, im Moment bremsen die Ausfälle. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
+    "urteil": "Gesund wäre dieser Kader einer der besten, im Moment bremsen die Ausfälle. Es fehlen Tyrese Haliburton und Kawhi Leonard.",
     "vorher": 4
    },
    {
@@ -786,7 +786,7 @@
     "gesundPlatz": 5,
     "formPlatz": 3,
     "platz": 5,
-    "urteil": "Gesund wäre das der Kader auf Platz 5, im Moment bremsen die Ausfälle. Es fehlt Jalen Duren.",
+    "urteil": "Gesund wäre dieser Kader deutlich stärker, im Moment bremsen die Ausfälle. Es fehlt Jalen Duren.",
     "vorher": 2
    },
    {
@@ -903,7 +903,7 @@
     "gesundPlatz": 7,
     "formPlatz": 10,
     "platz": 10,
-    "urteil": "Gesund wäre das der Kader auf Platz 7, im Moment bremsen die Ausfälle.",
+    "urteil": "Gesund wäre dieser Kader deutlich stärker, im Moment bremsen die Ausfälle.",
     "vorher": 7
    }
   ]

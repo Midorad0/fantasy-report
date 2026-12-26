@@ -423,7 +423,7 @@
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen LeShaqs Hodensack, 1.230,4 zu 852,3",
  "text": "Am engsten war es bei 13 Angry Men gegen Julius verfickter burger mit 131,6 Punkten Unterschied. Bei gleicher Spielzahl hätte Felix Curry gegen Oskar's Otherworldly Team gewonnen.",
  "hauptspiel": 4,
- "version": 5,
+ "version": 6,
  "check": {
   "gesamt": 23,
   "gewonnen": 16,
@@ -1083,7 +1083,7 @@
     "gesundPlatz": 3,
     "formPlatz": 5,
     "platz": 6,
-    "urteil": "Gesund wäre das der Kader auf Platz 3, im Moment bremsen die Ausfälle. Es fehlen Paolo Banchero und Caleb Wilson.",
+    "urteil": "Gesund wäre dieser Kader einer der besten, im Moment bremsen die Ausfälle. Es fehlen Paolo Banchero und Caleb Wilson.",
     "vorher": 2
    },
    {
@@ -1191,7 +1191,7 @@
     "gesundPlatz": 7,
     "formPlatz": 8,
     "platz": 10,
-    "urteil": "Gesund wäre das der Kader auf Platz 7, im Moment bremsen die Ausfälle. Es fehlen Anthony Edwards und Chet Holmgren. Stephen Curry kam erst am 11. November und fehlt noch.",
+    "urteil": "Gesund wäre dieser Kader deutlich stärker, im Moment bremsen die Ausfälle. Es fehlen Anthony Edwards und Chet Holmgren. Stephen Curry kam erst am 11. November und fehlt noch.",
     "vorher": 6
    }
   ]

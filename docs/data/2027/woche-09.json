@@ -423,7 +423,7 @@
  "schlagzeile": "Klatsche der Woche: WINsanity Monkeys gegen Felix Curry, 1.333,5 zu 768,6",
  "text": "Am engsten war es bei Fabian's Fantastic Team gegen Collecting Hoopers mit 122,8 Punkten Unterschied. Bei gleicher Spielzahl hätte Oskar's Otherworldly Team gegen David's Loser trupp gewonnen.",
  "hauptspiel": 4,
- "version": 5,
+ "version": 6,
  "check": {
   "gesamt": 40,
   "gewonnen": 31,
@@ -1199,7 +1199,7 @@
     "gesundPlatz": 4,
     "formPlatz": 5,
     "platz": 6,
-    "urteil": "Gesund wäre das der Kader auf Platz 4, im Moment bremsen die Ausfälle. Es fehlen Anthony Edwards und Chet Holmgren.",
+    "urteil": "Gesund wäre dieser Kader deutlich stärker, im Moment bremsen die Ausfälle. Es fehlen Anthony Edwards und Chet Holmgren.",
     "vorher": 6
    },
    {
@@ -1250,7 +1250,7 @@
     "gesundPlatz": 6,
     "formPlatz": 7,
     "platz": 8,
-    "urteil": "Gesund wäre das der Kader auf Platz 6, im Moment bremsen die Ausfälle. Es fehlen Jalen Johnson und Ty Jerome.",
+    "urteil": "Gesund wäre dieser Kader deutlich stärker, im Moment bremsen die Ausfälle. Es fehlen Jalen Johnson und Ty Jerome.",
     "vorher": 7
    },
    {
@@ -1291,7 +1291,7 @@
     "gesundPlatz": 3,
     "formPlatz": 9,
     "platz": 9,
-    "urteil": "Gesund wäre das der Kader auf Platz 3, im Moment bremsen die Ausfälle. Es fehlen Franz Wagner, Paolo Banchero und 2 weitere.",
+    "urteil": "Gesund wäre dieser Kader einer der besten, im Moment bremsen die Ausfälle. Es fehlen Franz Wagner, Paolo Banchero und 2 weitere.",
     "vorher": 8
    },
    {
@@ -1322,7 +1322,7 @@
     "gesundPlatz": 1,
     "formPlatz": 10,
     "platz": 10,
-    "urteil": "Gesund wäre das der Kader auf Platz 1, im Moment bremsen die Ausfälle. Es fehlen Cade Cunningham und Cameron Boozer.",
+    "urteil": "Gesund wäre dieser Kader einer der besten, im Moment bremsen die Ausfälle. Es fehlen Cade Cunningham und Cameron Boozer.",
     "vorher": 9
    }
   ]
