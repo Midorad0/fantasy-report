@@ -2,7 +2,7 @@
  "beispiel": false,
  "liga": "NBA Fantasy",
  "saison": 2027,
- "stand": "2026-12-26T14:51+00:00",
+ "stand": "2026-12-26T14:53+00:00",
  "typ": "punkte",
  "teams": {
   "1": {
@@ -221,43 +221,47 @@
    "datum": "2026-12-26",
    "woche": null,
    "vorlaeufig": true,
-   "groesse": 48.68,
+   "groesse": 55.13,
    "seiten": [
     {
-     "id": 5,
-     "note": 2,
-     "anteil": 0.625,
-     "bilanz": 11.19,
-     "bekommt": [
-      {
-       "name": "Dejounte Murray",
-       "vorher": 18.28,
-       "seit": null,
-       "spiele": 0
-      },
-      {
-       "name": "Jalen Brunson",
-       "vorher": 27.06,
-       "seit": null,
-       "spiele": 0
-      }
-     ]
-    },
-    {
      "id": 2,
-     "note": 5,
-     "anteil": 0.375,
-     "bilanz": -11.19,
+     "note": 3,
+     "anteil": 0.526,
+     "bilanz": 4.82,
      "bekommt": [
       {
        "name": "Naz Reid",
        "vorher": 23.74,
+       "prognose": false,
        "seit": null,
        "spiele": 0
       },
       {
        "name": "Jrue Holiday",
        "vorher": 22.56,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "note": 3,
+     "anteil": 0.474,
+     "bilanz": -4.82,
+     "bekommt": [
+      {
+       "name": "Dejounte Murray",
+       "vorher": 18.28,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0
+      },
+      {
+       "name": "Jalen Brunson",
+       "vorher": 27.06,
+       "prognose": false,
        "seit": null,
        "spiele": 0
       }
@@ -270,37 +274,40 @@
    "datum": "2026-12-25",
    "woche": null,
    "vorlaeufig": true,
-   "groesse": 60.3,
+   "groesse": 65.14,
    "seiten": [
-    {
-     "id": 2,
-     "note": 3,
-     "anteil": 0.533,
-     "bilanz": 9.28,
-     "bekommt": [
-      {
-       "name": "Anthony Edwards",
-       "vorher": 36.45,
-       "seit": null,
-       "spiele": 0
-      }
-     ]
-    },
     {
      "id": 1,
      "note": 3,
-     "anteil": 0.467,
-     "bilanz": -9.28,
+     "anteil": 0.518,
+     "bilanz": 6.83,
      "bekommt": [
       {
        "name": "Jaden McDaniels",
        "vorher": 29.13,
+       "prognose": false,
        "seit": null,
        "spiele": 0
       },
       {
        "name": "Onyeka Okongwu",
        "vorher": 26.95,
+       "prognose": false,
+       "seit": null,
+       "spiele": 0
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "note": 3,
+     "anteil": 0.482,
+     "bilanz": -6.83,
+     "bekommt": [
+      {
+       "name": "Anthony Edwards",
+       "vorher": 36.45,
+       "prognose": false,
        "seit": null,
        "spiele": 0
       }
@@ -313,23 +320,25 @@
    "datum": "2026-12-23",
    "woche": null,
    "vorlaeufig": true,
-   "groesse": 25.6,
+   "groesse": 46.75,
    "seiten": [
     {
      "id": 1,
-     "note": 1,
-     "anteil": 1.0,
-     "bilanz": 22.51,
+     "note": 2,
+     "anteil": 0.582,
+     "bilanz": 17.17,
      "bekommt": [
       {
        "name": "OG Anunoby",
        "vorher": 23.44,
+       "prognose": false,
        "seit": 15.7,
        "spiele": 1
       },
       {
        "name": "Derrick White",
        "vorher": 23.64,
+       "prognose": false,
        "seit": 29.2,
        "spiele": 1
       }
@@ -337,97 +346,105 @@
     },
     {
      "id": 2,
-     "note": 6,
-     "anteil": 0.0,
-     "bilanz": -22.51,
+     "note": 4,
+     "anteil": 0.418,
+     "bilanz": -17.17,
      "bekommt": [
       {
        "name": "Kon Knueppel",
-       "vorher": 0.0,
+       "vorher": 27.06,
+       "prognose": true,
        "seit": null,
        "spiele": 0
       }
      ]
     }
    ],
-   "text": "13 Angry Men profitiert auch vom Pech der anderen Seite: Kon Knueppel stand seitdem nicht auf dem Feld."
+   "text": "Noch zu früh für ein Urteil. Bisher zählen vor allem die Leistungen vor dem Trade."
   },
   {
    "datum": "2026-12-22",
    "woche": null,
    "vorlaeufig": true,
-   "groesse": 46.63,
+   "groesse": 51.47,
    "seiten": [
     {
-     "id": 3,
-     "note": 2,
-     "anteil": 0.566,
-     "bilanz": 12.64,
-     "bekommt": [
-      {
-       "name": "James Harden",
-       "vorher": 28.66,
-       "seit": 39.4,
-       "spiele": 1
-      }
-     ]
-    },
-    {
      "id": 10,
-     "note": 4,
-     "anteil": 0.434,
-     "bilanz": -12.64,
+     "note": 3,
+     "anteil": 0.532,
+     "bilanz": 9.92,
      "bekommt": [
       {
        "name": "Zach LaVine",
        "vorher": 24.17,
+       "prognose": false,
        "seit": 27.4,
        "spiele": 1
       },
       {
        "name": "Jaylen Brown",
        "vorher": 26.02,
+       "prognose": false,
        "seit": 21.05,
        "spiele": 2
       }
      ]
+    },
+    {
+     "id": 3,
+     "note": 3,
+     "anteil": 0.468,
+     "bilanz": -9.92,
+     "bekommt": [
+      {
+       "name": "James Harden",
+       "vorher": 28.66,
+       "prognose": false,
+       "seit": 39.4,
+       "spiele": 1
+      }
+     ]
     }
    ],
-   "text": "Leichter Vorteil für LeShaqs Hodensack, aber WINsanity Monkeys kann das noch drehen."
+   "text": "Noch zu früh für ein Urteil. Bisher zählen vor allem die Leistungen vor dem Trade."
   },
   {
    "datum": "2026-12-01",
    "woche": 7,
    "vorlaeufig": false,
-   "groesse": 113.76,
+   "groesse": 125.03,
    "seiten": [
     {
      "id": 2,
      "note": 2,
-     "anteil": 0.588,
-     "bilanz": 92.08,
+     "anteil": 0.574,
+     "bilanz": 114.64,
      "bekommt": [
       {
        "name": "Dejounte Murray",
        "vorher": 23.36,
+       "prognose": false,
        "seit": 12.57,
        "spiele": 8
       },
       {
        "name": "Derrick White",
        "vorher": 21.19,
+       "prognose": false,
        "seit": 29.7,
        "spiele": 9
       },
       {
        "name": "Ace Bailey",
        "vorher": 21.83,
+       "prognose": false,
        "seit": 23.77,
        "spiele": 9
       },
       {
        "name": "Shai Gilgeous-Alexander",
        "vorher": 33.96,
+       "prognose": false,
        "seit": 36.45,
        "spiele": 10
       }
@@ -436,24 +453,27 @@
     {
      "id": 4,
      "note": 4,
-     "anteil": 0.412,
-     "bilanz": -92.08,
+     "anteil": 0.426,
+     "bilanz": -114.64,
      "bekommt": [
       {
        "name": "Tyrese Haliburton",
        "vorher": 34.6,
+       "prognose": false,
        "seit": 27.97,
        "spiele": 3
       },
       {
        "name": "Trey Murphy III",
        "vorher": 25.62,
+       "prognose": false,
        "seit": 22.23,
        "spiele": 8
       },
       {
        "name": "Stephon Castle",
        "vorher": 28.39,
+       "prognose": false,
        "seit": 28.34,
        "spiele": 10
       }
@@ -467,23 +487,25 @@
    "datum": "2026-11-29",
    "woche": 6,
    "vorlaeufig": false,
-   "groesse": 61.63,
+   "groesse": 68.07,
    "seiten": [
     {
      "id": 10,
      "note": 3,
-     "anteil": 0.51,
-     "bilanz": 6.09,
+     "anteil": 0.501,
+     "bilanz": 0.63,
      "bekommt": [
       {
        "name": "Alex Sarr",
        "vorher": 21.81,
+       "prognose": false,
        "seit": 20.55,
        "spiele": 11
       },
       {
        "name": "Zion Williamson",
        "vorher": 30.37,
+       "prognose": false,
        "seit": 31.99,
        "spiele": 10
       }
@@ -492,18 +514,20 @@
     {
      "id": 1,
      "note": 3,
-     "anteil": 0.49,
-     "bilanz": -6.09,
+     "anteil": 0.499,
+     "bilanz": -0.63,
      "bekommt": [
       {
        "name": "Pascal Siakam",
        "vorher": 26.56,
+       "prognose": false,
        "seit": 26.81,
        "spiele": 10
       },
       {
        "name": "Josh Giddey",
        "vorher": 25.86,
+       "prognose": false,
        "seit": 25.77,
        "spiele": 10
       }
@@ -516,23 +540,25 @@
    "datum": "2026-11-21",
    "woche": 5,
    "vorlaeufig": false,
-   "groesse": 64.89,
+   "groesse": 71.34,
    "seiten": [
     {
      "id": 11,
      "note": 2,
-     "anteil": 0.646,
-     "bilanz": 67.94,
+     "anteil": 0.586,
+     "bilanz": 74.38,
      "bekommt": [
       {
        "name": "Julius Randle",
        "vorher": 27.23,
+       "prognose": false,
        "seit": 27.97,
        "spiele": 15
       },
       {
        "name": "Kyrie Irving",
        "vorher": 28.62,
+       "prognose": false,
        "seit": 19.87,
        "spiele": 7
       }
@@ -540,48 +566,52 @@
     },
     {
      "id": 10,
-     "note": 5,
-     "anteil": 0.354,
-     "bilanz": -67.94,
+     "note": 4,
+     "anteil": 0.414,
+     "bilanz": -74.38,
      "bekommt": [
       {
        "name": "Pascal Siakam",
        "vorher": 28.63,
+       "prognose": false,
        "seit": 24.52,
        "spiele": 14
       },
       {
        "name": "De'Aaron Fox",
        "vorher": 23.38,
+       "prognose": false,
        "seit": 20.62,
        "spiele": 6
       }
      ]
     }
    ],
-   "text": "Vorteil Felix Curry. WINsanity Monkeys braucht von den neuen Spielern deutlich mehr."
+   "text": "Leichter Vorteil für Felix Curry, aber WINsanity Monkeys kann das noch drehen."
   },
   {
    "datum": "2026-11-17",
    "woche": 5,
    "vorlaeufig": false,
-   "groesse": 57.96,
+   "groesse": 64.4,
    "seiten": [
     {
      "id": 10,
-     "note": 1,
-     "anteil": 0.728,
+     "note": 2,
+     "anteil": 0.628,
      "bilanz": 156.78,
      "bekommt": [
       {
        "name": "Julius Randle",
        "vorher": 26.82,
+       "prognose": false,
        "seit": 28.2,
        "spiele": 17
       },
       {
        "name": "Josh Giddey",
        "vorher": 23.05,
+       "prognose": false,
        "seit": 28.24,
        "spiele": 15
       }
@@ -589,42 +619,45 @@
     },
     {
      "id": 1,
-     "note": 6,
-     "anteil": 0.272,
+     "note": 5,
+     "anteil": 0.372,
      "bilanz": -156.78,
      "bekommt": [
       {
        "name": "Miles Bridges",
        "vorher": 26.02,
+       "prognose": false,
        "seit": 23.85,
        "spiele": 17
       },
       {
        "name": "Wendell Carter Jr.",
        "vorher": 25.04,
+       "prognose": false,
        "seit": 22.32,
        "spiele": 15
       }
      ]
     }
    ],
-   "text": "Das war Diebstahl bei Tageslicht. WINsanity Monkeys sagt danke, 13 Angry Men sollte die Trade-Anfragen erst mal stummschalten."
+   "text": "Vorteil WINsanity Monkeys. 13 Angry Men braucht von den neuen Spielern deutlich mehr."
   },
   {
    "datum": "2026-11-17",
    "woche": 5,
    "vorlaeufig": false,
-   "groesse": 38.92,
+   "groesse": 42.14,
    "seiten": [
     {
      "id": 10,
-     "note": 2,
-     "anteil": 0.555,
-     "bilanz": 22.0,
+     "note": 3,
+     "anteil": 0.537,
+     "bilanz": 25.22,
      "bekommt": [
       {
        "name": "Yaxel Lendeborg",
        "vorher": 28.88,
+       "prognose": false,
        "seit": 25.87,
        "spiele": 17
       }
@@ -632,42 +665,45 @@
     },
     {
      "id": 5,
-     "note": 4,
-     "anteil": 0.445,
-     "bilanz": -22.0,
+     "note": 3,
+     "anteil": 0.463,
+     "bilanz": -25.22,
      "bekommt": [
       {
        "name": "Davion Mitchell",
        "vorher": 31.52,
+       "prognose": false,
        "seit": 23.94,
        "spiele": 16
       }
      ]
     }
    ],
-   "text": "Leichter Vorteil für WINsanity Monkeys, aber Valentin's Spirited Team kann das noch drehen."
+   "text": "Fairer Tausch: Beide Seiten bekommen ungefähr das, was sie abgegeben haben."
   },
   {
    "datum": "2026-11-16",
    "woche": 5,
    "vorlaeufig": false,
-   "groesse": 80.91,
+   "groesse": 87.36,
    "seiten": [
     {
      "id": 10,
      "note": 3,
-     "anteil": 0.526,
-     "bilanz": 35.11,
+     "anteil": 0.531,
+     "bilanz": 57.67,
      "bekommt": [
       {
        "name": "Domantas Sabonis",
        "vorher": 33.72,
+       "prognose": false,
        "seit": 28.69,
        "spiele": 16
       },
       {
        "name": "James Harden",
        "vorher": 25.82,
+       "prognose": false,
        "seit": 32.03,
        "spiele": 15
       }
@@ -676,18 +712,20 @@
     {
      "id": 6,
      "note": 3,
-     "anteil": 0.474,
-     "bilanz": -35.11,
+     "anteil": 0.469,
+     "bilanz": -57.67,
      "bekommt": [
       {
        "name": "Scottie Barnes",
        "vorher": 33.72,
+       "prognose": false,
        "seit": 41.11,
        "spiele": 11
       },
       {
        "name": "Paul George",
        "vorher": 30.62,
+       "prognose": false,
        "seit": 21.38,
        "spiele": 13
       }
@@ -700,17 +738,18 @@
    "datum": "2026-11-11",
    "woche": 4,
    "vorlaeufig": false,
-   "groesse": 48.81,
+   "groesse": 52.03,
    "seiten": [
     {
      "id": 10,
      "note": 1,
-     "anteil": 0.669,
-     "bilanz": 176.12,
+     "anteil": 0.664,
+     "bilanz": 208.34,
      "bekommt": [
       {
        "name": "Jamal Murray",
        "vorher": 36.85,
+       "prognose": false,
        "seit": 36.56,
        "spiele": 18
       }
@@ -719,12 +758,13 @@
     {
      "id": 1,
      "note": 5,
-     "anteil": 0.331,
-     "bilanz": -176.12,
+     "anteil": 0.336,
+     "bilanz": -208.34,
      "bekommt": [
       {
        "name": "Stephen Curry",
        "vorher": 33.44,
+       "prognose": false,
        "seit": 35.51,
        "spiele": 8
       }
@@ -737,23 +777,25 @@
    "datum": "2026-10-31",
    "woche": 2,
    "vorlaeufig": false,
-   "groesse": 46.78,
+   "groesse": 51.62,
    "seiten": [
     {
      "id": 1,
      "note": 1,
-     "anteil": 0.716,
-     "bilanz": 248.3,
+     "anteil": 0.703,
+     "bilanz": 351.42,
      "bekommt": [
       {
        "name": "Julius Randle",
        "vorher": 27.32,
+       "prognose": false,
        "seit": 27.66,
        "spiele": 25
       },
       {
        "name": "Cedric Coward",
        "vorher": 26.62,
+       "prognose": false,
        "seit": 29.28,
        "spiele": 26
       }
@@ -762,12 +804,13 @@
     {
      "id": 2,
      "note": 5,
-     "anteil": 0.284,
-     "bilanz": -248.3,
+     "anteil": 0.297,
+     "bilanz": -351.42,
      "bekommt": [
       {
        "name": "Jalen Brunson",
        "vorher": 25.07,
+       "prognose": false,
        "seit": 27.56,
        "spiele": 24
       }
@@ -780,17 +823,18 @@
    "datum": "2026-10-23",
    "woche": 1,
    "vorlaeufig": false,
-   "groesse": 26.88,
+   "groesse": 30.1,
    "seiten": [
     {
      "id": 1,
      "note": 1,
-     "anteil": 0.95,
-     "bilanz": 178.79,
+     "anteil": 0.783,
+     "bilanz": 211.01,
      "bekommt": [
       {
        "name": "Isaiah Hartenstein",
        "vorher": 26.48,
+       "prognose": false,
        "seit": 27.54,
        "spiele": 27
       }
@@ -799,12 +843,13 @@
     {
      "id": 10,
      "note": 6,
-     "anteil": 0.05,
-     "bilanz": -178.79,
+     "anteil": 0.217,
+     "bilanz": -211.01,
      "bekommt": [
       {
        "name": "Myles Turner",
        "vorher": 21.88,
+       "prognose": false,
        "seit": 21.95,
        "spiele": 17
       }
@@ -817,17 +862,18 @@
    "datum": "2026-10-23",
    "woche": 1,
    "vorlaeufig": false,
-   "groesse": 43.09,
+   "groesse": 40.47,
    "seiten": [
     {
      "id": 10,
      "note": 1,
-     "anteil": 0.722,
-     "bilanz": 122.05,
+     "anteil": 0.828,
+     "bilanz": 241.52,
      "bekommt": [
       {
        "name": "Kevin Durant",
        "vorher": 27.78,
+       "prognose": false,
        "seit": 27.45,
        "spiele": 28
       }
@@ -836,12 +882,13 @@
     {
      "id": 5,
      "note": 6,
-     "anteil": 0.278,
-     "bilanz": -122.05,
+     "anteil": 0.172,
+     "bilanz": -241.52,
      "bekommt": [
       {
        "name": "Paolo Banchero",
-       "vorher": 36.8,
+       "vorher": 30.95,
+       "prognose": true,
        "seit": null,
        "spiele": 0
       }
